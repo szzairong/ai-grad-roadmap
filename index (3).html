@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 대학원생 3주 기초 완성 가이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --sidebar-bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --code-bg: #18181B;
+      --code-header: #27272A;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --accent: #2451FF;
+      --accent-soft: #EEF2FF;
+      --accent-hover: #1D44D8;
+      --danger: #DC2626;
+      --success: #059669;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sidebar-width: 360px;
+      --header-height: 70px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    html[data-scale="sm"] { font-size: 14px; }
+    html[data-scale="md"] { font-size: 16px; }
+    html[data-scale="lg"] { font-size: 18px; }
+    html[data-scale="xl"] { font-size: 20px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 40;
+      gap: 1rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: #F3F4F6;
+      border-color: var(--border);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sep {
+      color: var(--border-strong);
+      margin: 0 0.35rem;
+      font-weight: 400;
+    }
+    .brand-loc {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-right: 0.3rem;
+    }
+    .progress-pill strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .scale-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .scale-btn {
+      padding: 0.38rem 0.68rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s;
+    }
+    .scale-btn:last-child { border-right: none; }
+    .scale-btn:hover { background: #F9FAFB; color: var(--ink); }
+    .scale-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #FFFFFF;
+    }
+    .timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .timer-dot.running {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .timer-label {
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+    }
+    .timer-display {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.92rem;
+      min-width: 3.2rem;
+      text-align: center;
+    }
+    .timer-ctrl {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+    }
+    .timer-ctrl:hover { background: #F3F4F6; color: var(--ink); }
+
+    .header-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.44rem 0.85rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .header-action-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .header-action-btn.api-btn {
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-weight: 500;
+      padding: 0.44rem 0.72rem;
+    }
+    .header-action-btn.api-btn:hover {
+      background: #F3F4F6;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .api-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D1D5DB;
+    }
+    .api-dot.ready { background: var(--success); }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      padding-top: var(--header-height);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      transition: transform 0.22s ease;
+    }
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-head {
+      padding: 1.25rem 1.35rem 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #FFFFFF;
+    }
+    .sidebar-head-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .sidebar-head-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0.85rem 1.25rem;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 6px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 3px; }
+
+    .week-block {
+      margin-bottom: 1.35rem;
+    }
+    .week-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 0.55rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+    }
+    .week-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .week-title {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.62rem 0.65rem;
+      border-radius: 8px;
+      text-align: left;
+      margin-bottom: 0.2rem;
+      transition: background 0.12s;
+    }
+    .day-item:hover { background: #EFEFF2; }
+    .day-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .day-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .day-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+    .day-item.active .day-num { color: var(--accent); }
+    .day-name {
+      font-size: 0.93rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .day-item.active .day-name {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .day-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-top: 0.14rem;
+    }
+    .day-item.done .day-count {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sidebar-foot {
+      padding: 0.9rem 1.05rem 1rem;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .rules-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.75rem;
+      background: #FAFAFA;
+    }
+    .rules-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .rule-row {
+      display: flex;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .rule-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .foot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .foot-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .text-btn {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding: 0.2rem 0.25rem;
+      border-radius: 4px;
+    }
+    .text-btn:hover { color: var(--ink); background: #F3F4F6; }
+    .text-btn.danger:hover { color: var(--danger); }
+
+    /* Main content */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      transition: margin-left 0.22s ease;
+      padding: 2.75rem 3.25rem 5rem;
+      min-width: 0;
+    }
+    body.sidebar-collapsed .main-wrap {
+      margin-left: 0;
+    }
+
+    .content-container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Day Header */
+    .day-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.55rem;
+    }
+    .day-kicker span {
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-weight: 500;
+    }
+
+    .day-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .day-h1 {
+      font-size: 2.45rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    /* Circular DONE Stamp */
+    .done-stamp {
+      display: none;
+      width: 4.7rem;
+      height: 4.7rem;
+      border: 2.5px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-10deg);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .done-stamp.visible { display: flex; }
+    .done-stamp-top {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+    .done-stamp-line {
+      width: 2.4rem;
+      height: 1.5px;
+      background: var(--accent);
+      margin: 0.25rem 0;
+    }
+    .done-stamp-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .goal-bar {
+      border-left: 3.5px solid var(--accent);
+      padding: 0.45rem 0 0.45rem 1.2rem;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 2.6rem;
+    }
+    .goal-bar strong {
+      color: var(--ink);
+      margin-right: 0.55rem;
+      font-weight: 700;
+    }
+
+    /* Section */
+    .section {
+      padding-top: 2.1rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 2.8rem;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .section-hint {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Concepts 2-col Editorial Grid */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem 2.8rem;
+    }
+    .concepts-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .concept-item h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.7rem;
+      color: var(--ink);
+    }
+    .concept-item p {
+      font-size: 1.12rem;
+      line-height: 1.82;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .concept-item code,
+    .checklist-text code,
+    .done-criteria code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      padding: 0.12em 0.42em;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    /* Code Blocks */
+    .code-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+    .code-card {
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid #27272A;
+    }
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 1.2rem;
+      background: var(--code-header);
+      border-bottom: 1px solid #3F3F46;
+      gap: 1rem;
+    }
+    .code-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #A1A1AA;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .code-title {
+      font-size: 0.92rem;
+      color: #E4E4E7;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copy-btn {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #D4D4D8;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #52525B;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover {
+      background: #3F3F46;
+      color: #FFFFFF;
+    }
+    .copy-btn.copied {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .code-pre {
+      padding: 1.25rem 1.35rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #F4F4F5;
+      tab-size: 4;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-row:hover {
+      border-color: var(--border-strong);
+      background: #FAFAFA;
+    }
+    .check-row.checked {
+      background: #F8FAFF;
+      border-color: #C7D2FE;
+    }
+    .check-box {
+      width: 1.55rem;
+      height: 1.55rem;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      background: #FFFFFF;
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .check-row.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+    .check-box svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      stroke: #FFFFFF;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .check-row.checked .check-box svg { opacity: 1; }
+
+    .checklist-text {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .check-row.checked .checklist-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: #9CA3AF;
+    }
+
+    .done-criteria {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      background: #F8FAFF;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+    .done-criteria strong {
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* Notepad with Peeking Cat */
+    .notepad-wrap {
+      position: relative;
+      margin-top: 1.8rem;
+    }
+    .peeking-cat {
+      position: absolute;
+      top: -26px;
+      right: 24px;
+      pointer-events: none;
+    }
+    .notepad {
+      width: 100%;
+      min-height: 9.5rem;
+      padding: 1.15rem 1.25rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--ink);
+      resize: vertical;
+      background: #FFFFFF;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .notepad:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .notepad::placeholder { color: #9CA3AF; }
+
+    /* Prev / Next Footer */
+    .day-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+    .nav-day-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.15rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .nav-day-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-day-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Floating Drag-to-Ask Button */
+    .ask-float-btn {
+      position: fixed;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.95rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.22);
+      z-index: 60;
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .ask-float-btn:hover {
+      background: var(--accent);
+    }
+    .ask-float-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Tutor Slide-over Drawer (젬민이) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.22);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tutor-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(470px, 100vw);
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.08);
+    }
+    .tutor-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .drawer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .drawer-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .drawer-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .drawer-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .quote-banner {
+      display: none;
+      padding: 0.85rem 1.25rem;
+      background: #F8FAFF;
+      border-bottom: 1px solid #DBEAFE;
+    }
+    .quote-banner.visible { display: block; }
+    .quote-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .quote-text {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      border-left: 2.5px solid var(--accent);
+      padding-left: 0.65rem;
+      max-height: 4.5rem;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .chip-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid #BFDBFE;
+      background: #FFFFFF;
+      color: var(--accent);
+      transition: all 0.15s;
+    }
+    .chip-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 92%;
+    }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot { align-self: flex-start; align-items: flex-start; }
+
+    .msg-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.28rem;
+    }
+    .msg-bubble {
+      padding: 0.82rem 1rem;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      word-break: keep-all;
+      white-space: pre-wrap;
+    }
+    .msg.user .msg-bubble {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot .msg-bubble {
+      background: #F3F4F6;
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.bot .msg-bubble code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #E5E7EB;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+
+    .api-warn-card {
+      padding: 0.9rem 1rem;
+      border: 1px solid #FDE68A;
+      background: #FFFBEB;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #92400E;
+      line-height: 1.55;
+    }
+    .api-warn-card button {
+      margin-top: 0.55rem;
+      padding: 0.4rem 0.8rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chat-input-bar {
+      padding: 0.9rem 1.15rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-end;
+      background: #FFFFFF;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.68rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      resize: none;
+      max-height: 7rem;
+      min-height: 2.7rem;
+    }
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .chat-send-btn {
+      padding: 0.68rem 1.05rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .chat-send-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Modal (API Key Settings) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: min(500px, 100%);
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.55rem 1.65rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+    .modal-desc a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      background: #FFFFFF;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .modal-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.55rem;
+    }
+    .btn-secondary {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .btn-secondary:hover { background: #F3F4F6; }
+    .btn-primary {
+      padding: 0.6rem 1.15rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 0.65rem 1.15rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 120;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .concepts-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .main-wrap { padding: 2.2rem 2rem 4rem; }
+    }
+    @media (max-width: 960px) {
+      :root { --sidebar-width: 310px; }
+      .main-wrap { margin-left: 0; padding: 1.75rem 1.25rem 4rem; }
+      .sidebar { transform: translateX(-100%); box-shadow: 12px 0 30px rgba(0,0,0,0.08); }
+      body.mobile-sidebar-open .sidebar { transform: translateX(0); }
+      .progress-pill, .timer-label, .brand-sep, .brand-loc { display: none; }
+      .day-h1 { font-size: 1.9rem; }
+    }
+    @media (max-width: 640px) {
+      .scale-group { display: none; }
+      .topbar { padding: 0 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="toggleSidebarBtn" title="사이드바 열기/닫기" aria-label="사이드바 토글">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand-title">
+        AI 대학원생 3주 기초 완성 가이드
+        <span class="brand-sep">/</span>
+        <span class="brand-loc" id="headerLoc">WEEK 01 · DAY 01</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="progress-pill">
+        진도 <strong id="totalPct">0%</strong> <span id="totalFraction">(0/47)</span>
+      </div>
+
+      <div class="scale-group" role="group" aria-label="글자 크기 조절">
+        <button class="scale-btn" data-scale="sm">작게</button>
+        <button class="scale-btn active" data-scale="md">보통</button>
+        <button class="scale-btn" data-scale="lg">크게</button>
+        <button class="scale-btn" data-scale="xl">아주 크게</button>
+      </div>
+
+      <div class="timer-box" title="에러가 나면 15분 먼저 혼자 읽어보기">
+        <span class="timer-dot" id="timerDot"></span>
+        <span class="timer-label">15분 타이머</span>
+        <span class="timer-display" id="timerDisplay">15:00</span>
+        <button class="timer-ctrl" id="timerToggleBtn" title="시작/일시정지">▶</button>
+        <button class="timer-ctrl" id="timerResetBtn" title="초기화">↻</button>
+      </div>
+
+      <button class="header-action-btn api-btn" id="openApiModalBtn" title="Gemini API 키 설정">
+        <span class="api-dot" id="apiStatusDot"></span>
+        API 키
+      </button>
+
+      <button class="header-action-btn" id="openTutorBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10L4 4l5 3a9.5 9.5 0 0 1 6 0l5-3-1 6a7.5 7.5 0 0 1-14 0Z"/>
+          <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"/>
+          <circle cx="14.5" cy="11.5" r="0.8" fill="currentColor"/>
+          <path d="M10.5 14.5c.8.6 2.2.6 3 0"/>
+        </svg>
+        젬민이
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 13L5.5 5.5L12 9.5C14.5 8.8 17.5 8.8 20 9.5L26.5 5.5L25 13C26.5 15 27 17.2 26.5 19.5C25.5 24 21.5 26.5 16 26.5C10.5 26.5 6.5 24 5.5 19.5C5 17.2 5.5 15 7 13Z"/>
+          <circle cx="12" cy="16.5" r="2.2"/>
+          <circle cx="20" cy="16.5" r="2.2"/>
+          <path d="M14.2 16.5H17.8"/>
+          <path d="M14.8 21C15.5 21.6 16.5 21.6 17.2 21"/>
+        </svg>
+        <div>
+          <div class="sidebar-head-title">15일 실전 핸드북</div>
+          <div class="sidebar-head-sub">LLM Inference &amp; LRM</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-foot">
+        <div class="rules-box">
+          <div class="rules-title">AI 의존도 줄이는 3원칙</div>
+          <div class="rule-row"><span class="rule-num">01</span><span>에러 나면 15분 먼저 읽기</span></div>
+          <div class="rule-row"><span class="rule-num">02</span><span>복붙 대신 직접 타이핑하기</span></div>
+          <div class="rule-row"><span class="rule-num">03</span><span>끝나고 내 말로 3줄 요약</span></div>
+        </div>
+        <div class="foot-actions">
+          <div class="foot-links">
+            <button class="text-btn" id="exportBtn">백업(.json)</button>
+            <span>|</span>
+            <button class="text-btn" id="importBtn">복원</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </div>
+          <button class="text-btn danger" id="resetProgressBtn">초기화</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrap" id="mainWrap">
+      <div class="content-container" id="dayContent"></div>
+    </main>
+  </div>
+
+  <!-- Floating Drag-to-Ask Button -->
+  <button class="ask-float-btn" id="askFloatBtn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 10L4 4l5 3a9.5 9.5 0 0 1 6 0l5-3-1 6a7.5 7.5 0 0 1-14 0Z"/>
+      <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"/>
+      <circle cx="14.5" cy="11.5" r="0.8" fill="currentColor"/>
+    </svg>
+    젬민이에게 묻기
+  </button>
+
+  <!-- Tutor Drawer Backdrop & Panel -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="tutor-drawer" id="tutorDrawer" aria-label="젬민이 과외쌤">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 13L5.5 5.5L12 9.5C14.5 8.8 17.5 8.8 20 9.5L26.5 5.5L25 13C26.5 15 27 17.2 26.5 19.5C25.5 24 21.5 26.5 16 26.5C10.5 26.5 6.5 24 5.5 19.5C5 17.2 5.5 15 7 13Z"/>
+          <circle cx="12" cy="16.5" r="2"/>
+          <circle cx="20" cy="16.5" r="2"/>
+          <path d="M14 16.5H18"/>
+        </svg>
+        <div>
+          <div class="drawer-title">젬민이</div>
+          <div class="drawer-sub" id="tutorDayContext">현재 Day 문맥 자동 인식</div>
+        </div>
+      </div>
+      <div class="drawer-head-actions">
+        <button class="icon-btn" id="drawerApiBtn" title="API 키 설정">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="clearChatBtn" title="대화 비우기">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="closeTutorBtn" title="닫기">✕</button>
+      </div>
+    </div>
+
+    <div class="quote-banner" id="quoteBanner">
+      <div class="quote-top">
+        <span>선택한 내용</span>
+        <button class="text-btn" id="clearQuoteBtn">지우기</button>
+      </div>
+      <div class="quote-text" id="quoteText"></div>
+      <div class="quick-chips">
+        <button class="chip-btn" data-quick="쉽게 설명해줘">쉽게 설명해줘</button>
+        <button class="chip-btn" data-quick="왜 중요한가요?">왜 중요한가요?</button>
+        <button class="chip-btn" data-quick="간단한 예시로 알려줘">간단한 예시</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-input-bar">
+      <textarea class="chat-input" id="chatInput" rows="1" placeholder="젬민이에게 궁금한 점을 물어보세요... (Enter 전송)"></textarea>
+      <button class="chat-send-btn" id="chatSendBtn">전송</button>
+    </div>
+  </aside>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">젬민이 API 키 설정</div>
+        <button class="icon-btn" id="closeApiModalBtn">✕</button>
+      </div>
+      <p class="modal-desc">
+        GitHub Pages 등 독립 사이트에서 <strong>젬민이에게 묻기</strong> 기능을 쓰려면 무료 Gemini API 키가 필요합니다.
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>에서 무료로 발급받아 아래에 붙여넣으세요.
+      </p>
+      <label class="field-label" for="apiKeyInput">Gemini API Key</label>
+      <input class="field-input" id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
+
+      <label class="field-label" for="modelSelect">사용할 모델</label>
+      <select class="field-select" id="modelSelect">
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (추천 · 최신 무료)</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash (최신 표준)</option>
+        <option value="gemini-3.5-pro">gemini-3.5-pro (깊은 추론)</option>
+      </select>
+
+      <div class="modal-note">
+        🔒 입력한 API 키는 <strong>내 브라우저(localStorage)에만 저장</strong>되며, GitHub 코드나 외부 서버로 절대 전송되지 않습니다. (요청 시 Google 공식 API로만 직접 통신)
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="removeApiKeyBtn">키 삭제</button>
+        <button class="btn-primary" id="saveApiKeyBtn">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CURRICULUM = [
+      {
+        day: 1, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
+        title: "원격 서버 접속과 프로세스 관리",
+        goal: "내 노트북이 꺼지거나 SSH 연결이 끊겨도 연구실 GPU 서버에서 실험이 안전하게 계속 돌아가도록 관리한다.",
+        concepts: [
+          {
+            title: "왜 tmux를 써야 할까?",
+            body: "일반 SSH 터미널에서 학습이나 추론을 돌리다가 노트북을 덮거나 와이파이가 끊기면, 실행 중이던 파이썬 프로세스도 같이 종료됩니다. <strong>tmux</strong>는 서버 안에 '가상 터미널 세션'을 띄워두는 도구입니다. 세션에서 빠져나와도(<code>Detach</code>) 서버 안에서는 작업이 계속 돌아가고, 나중에 다시 접속(<code>Attach</code>)해 로그를 볼 수 있습니다."
+          },
+          {
+            title: "kill -TERM vs kill -9 (공유 서버 매너)",
+            body: "프로세스를 끌 때 습관적으로 <code>kill -9</code>(강제 종료)를 쓰면 GPU 메모리나 임시 파일이 제대로 정리되지 않고 좀비 프로세스가 남을 수 있습니다. 먼저 <code>kill -TERM &lt;PID&gt;</code>(정상 종료 요청)을 보내고, 5~10초 뒤에도 안 꺼질 때만 <code>kill -9</code>를 사용하세요. <strong>항상 <code>ps</code>나 <code>htop</code>에서 본인 계정(USER)의 PID인지 확인하는 습관이 필수입니다.</strong>"
+          }
+        ],
+        codes: [
+          {
+            lang: "BASH", title: "SSH 키 설정 및 VS Code Remote-SSH",
+            code: `# 1. SSH 키 쌍 생성 (엔터 3번으로 기본 경로 생성)
+ssh-keygen -t ed25519 -C "my_grad_laptop"
+
+# 2. 공개키를 연구실 서버에 복사 (이후 비밀번호 없이 접속)
+ssh-copy-id -p <포트번호> <유저명>@<서버IP>
+
+# 3. VS Code에서 'Remote - SSH' 확장 설치 후 ~/.ssh/config 예시
+# Host lab-gpu
+#     HostName <서버IP>
+#     Port <포트번호>
+#     User <유저명>`
+          },
+          {
+            lang: "BASH", title: "tmux 핵심 명령어 & 프로세스/GPU 모니터링",
+            code: `# 새 세션 생성 및 접속
+tmux new -s exp1
+
+# 세션에서 빠져나오기 (작업은 백그라운드 유지)
+# 키보드: Ctrl + b 누르고 뗀 뒤, d
+
+# 실행 중인 세션 목록 확인 / 재접속
+tmux ls
+tmux attach -t exp1
+
+# GPU 상태 1초마다 실시간 감시
+watch -n 1 nvidia-smi
+
+# 내 파이썬 프로세스(PID) 확인 후 안전하게 종료
+ps aux | grep python | grep $USER
+kill -TERM <PID>`
+          }
+        ],
+        checklist: [
+          "SSH 키를 등록하고 VS Code Remote-SSH로 비밀번호 없이 서버에 접속했다.",
+          "tmux 세션(exp1)을 만들고, 60초 sleep 스크립트를 돌린 뒤 Detach했다.",
+          "htop, ps aux, nvidia-smi로 내 프로세스의 PID와 GPU 점유를 확인했다.",
+          "kill -TERM으로 본인 프로세스만 안전하게 종료해 보았다."
+        ],
+        doneCriteria: "VS Code를 완전히 껐다 켜도 tmux 안에서 실행 중이던 스크립트가 끊기지 않고 살아있음을 확인한다."
+      },
+      {
+        day: 2, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
+        title: "환경 분리와 로그·디스크 관리",
+        goal: "프로젝트별 패키지 충돌을 원천 차단하고, 장시간 실험 로그와 공유 서버 디스크 용량을 스스로 관리한다.",
+        concepts: [
+          {
+            title: "Conda 환경 분리와 재현성",
+            body: "<code>base</code> 환경에 모든 패키지를 깔면 vLLM, PyTorch, Transformers 버전이 꼬여 기존 실험 코드가 갑자기 깨집니다. 연구 주제나 프로젝트마다 <strong>독립된 Conda 환경</strong>을 만들고, 실험이 잘 돌아가는 시점에 <code>pip freeze</code>로 패키지 버전을 기록해 두어야 합니다."
+          },
+          {
+            title: "표준 출력/에러 로그 저장과 캐시 폭탄 주의",
+            body: "LLM 모델을 몇 개만 받아도 <code>~/.cache/huggingface</code> 폴더가 수십~수백 GB를 차지해 서버 디스크가 꽉 찰 수 있습니다. <code>df -h</code>로 전체 여유 공간을 보고, 대용량 캐시는 연구실 공용 데이터 디스크(예: <code>HF_HOME=/data/...</code>)로 경로를 돌려두는 것이 좋습니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "BASH", title: "Conda 환경 생성 및 패키지 스냅샷",
+            code: `# 독립 환경 생성 (Python 3.10 예시)
+conda create -n study_llm python=3.10 -y
+conda activate study_llm
+
+# 현재 설치된 패키지 버전 기록
+pip freeze > requirements.txt`
+          },
+          {
+            lang: "BASH", title: "로그 동시 저장(tee) 및 디스크 용량 확인",
+            code: `# 표준출력(1)과 에러(2)를 화면과 파일(run.log)에 동시 출력
+python run.py 2>&1 | tee run.log
+
+# 다른 터미널에서 로그 실시간 추적
+tail -f run.log
+
+# 전체 디스크 여유 공간 & 내 폴더별 용량 확인
+df -h
+du -sh ~/* ~/.cache/* 2>/dev/null | sort -hr | head -n 10`
+          }
+        ],
+        checklist: [
+          "study_llm 이름으로 독립 Conda 환경을 생성하고 활성화했다.",
+          "pip freeze > requirements.txt로 현재 패키지 목록을 저장해 보았다.",
+          "python 스크립트 실행 출력을 2>&1 | tee run.log로 저장하고 tail -f로 확인했다.",
+          "df -h와 du -sh로 서버 남은 용량과 내 ~/.cache 용량을 점검했다."
+        ],
+        doneCriteria: "실행 로그를 파일로 남기면서 터미널에서도 실시간으로 확인할 수 있고, 내 디스크 사용량을 파악한다."
+      },
+      {
+        day: 3, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
+        title: "Tokenizer와 Chat Template 해부",
+        goal: "자연어 문장이 모델 입력 텐서(input_ids, attention_mask)로 변환되는 과정과 패딩 방향의 차이를 정확히 이해한다.",
+        concepts: [
+          {
+            title: "Tokenizer와 Chat Template의 역할",
+            body: "Instruction/Chat 모델은 학습 당시 정해진 특수 토큰 형식(예: <code>&lt;|im_start|&gt;user</code>)을 그대로 지켜줘야 제 성능이 나옵니다. 문자열을 직접 이어 붙이지 말고 항상 <code>tokenizer.apply_chat_template()</code>을 쓰세요. <code>tokenize=False</code>로 먼저 출력해 눈으로 확인하는 습관이 중요합니다."
+          },
+          {
+            title: "Left Padding vs Right Padding",
+            body: "Decoder-only 모델의 <strong>배치 추론(Batch Generation)</strong>에서는 마지막 위치의 Logits로 다음 토큰을 뽑기 때문에, 실제 문장의 끝이 오른쪽 끝에 정렬되도록 <strong>왼쪽 패딩(<code>padding_side='left'</code>)</strong>을 주로 씁니다. 반면 <strong>학습(Training)</strong>에서는 오른쪽 패딩을 쓰는 경우도 일반적이므로 'Causal LM = 무조건 왼쪽 패딩'으로 외우면 안 됩니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "Chat Template & 좌/우 패딩 비교 실습",
+            code: `from transformers import AutoTokenizer
+
+model_id = "Qwen/Qwen2.5-1.5B-Instruct"  # 연구실 서버에 있는 소형 모델로 교체 가능
+tok = AutoTokenizer.from_pretrained(model_id)
+
+messages = [{"role": "user", "content": "LLM에서 KV Cache가 뭐야?"}]
+prompt_str = tok.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True
+)
+print("=== Formatted Prompt ===\\n", prompt_str)
+
+texts = ["안녕", "인공지능 대학원에서 추론 효율화를 연구합니다."]
+
+for side in ["right", "left"]:
+    tok.padding_side = side
+    batch = tok(texts, padding=True, return_tensors="pt")
+    print(f"\\n--- padding_side={side} ---")
+    print("input_ids:\\n", batch["input_ids"])
+    print("attention_mask:\\n", batch["attention_mask"])`
+          }
+        ],
+        checklist: [
+          "apply_chat_template(tokenize=False)로 실제 모델에 들어가는 특수 토큰을 눈으로 확인했다.",
+          "길이가 다른 두 문장을 padding_side='left'와 'right'로 각각 토큰화해 비교했다.",
+          "BOS, EOS, PAD 토큰의 ID와 역할을 출력해 확인했다."
+        ],
+        doneCriteria: "학습에서는 오른쪽 패딩을 흔히 쓰지만, 디코더 모델 배치 추론에서는 왼쪽 패딩을 쓰는 이유를 자기 말로 설명할 수 있다."
+      },
+      {
+        day: 4, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
+        title: "모델 내부 텐서 흐름 추적하기",
+        goal: "model(input_ids) 한 줄 안에서 텐서 Shape이 Embedding → Attention → LM Head를 거치며 어떻게 변하는지 확인한다.",
+        concepts: [
+          {
+            title: "핵심 텐서 Shape 변화 4단계",
+            body: "1) 입력 <code>input_ids</code>: <code>(B, S)</code><br>2) Embedding 통과: <code>(B, S, H)</code><br>3) Multi-Head Attention 분리: <code>(B, Num_heads, S, Head_dim)</code> (여기서 <code>H = Num_heads * Head_dim</code>)<br>4) LM Head 통과 후 <code>logits</code>: <code>(B, S, Vocab_size)</code>"
+          },
+          {
+            title: "logits[0, -1, :]의 의미",
+            body: "<code>logits</code>의 shape이 <code>(B, S, V)</code>일 때, <code>logits[0, -1, :]</code>는 <strong>첫 번째 배치 샘플(0)의 마지막 토큰 위치(-1)에서 전체 어휘 사전(V) 중 다음 토큰으로 나올 각 단어의 점수(미정규화 확률)</strong>를 뜻합니다. 여기에 <code>argmax()</code>를 취하면 Greedy Decoding이 됩니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "Forward Hook으로 레이어별 Tensor Shape 추적",
+            code: `import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_id = "Qwen/Qwen2.5-1.5B-Instruct"
+tok = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id, torch_dtype=torch.bfloat16, device_map="auto"
+)
+
+def make_hook(name):
+    def hook(module, inp, out):
+        tensor = out[0] if isinstance(out, tuple) else out
+        print(f"[{name}] output shape: {tuple(tensor.shape)}")
+    return hook
+
+# Embedding, 0번 Transformer Layer, LM Head에 Hook 등록
+h1 = model.model.embed_tokens.register_forward_hook(make_hook("embed_tokens"))
+h2 = model.model.layers[0].self_attn.register_forward_hook(make_hook("layer0.self_attn"))
+h3 = model.lm_head.register_forward_hook(make_hook("lm_head"))
+
+inputs = tok("Hello, AI graduate school!", return_tensors="pt").to(model.device)
+print("input_ids shape:", tuple(inputs["input_ids"].shape))
+
+with torch.no_grad():
+    out = model(**inputs)
+
+print("final logits shape:", tuple(out.logits.shape))
+next_token_id = out.logits[0, -1, :].argmax().item()
+print("예측된 다음 토큰:", repr(tok.decode([next_token_id])))
+
+h1.remove(); h2.remove(); h3.remove()`
+          }
+        ],
+        checklist: [
+          "print(model)로 모델의 전체 계층 구조(embed_tokens, layers, norm, lm_head)를 확인했다.",
+          "register_forward_hook으로 Embedding, Self-Attention, LM Head 출력 Shape을 직접 찍어보았다.",
+          "logits[0, -1, :].argmax()로 다음 토큰 1개를 직접 디코딩해 보았다."
+        ],
+        doneCriteria: "logits[0, -1, :]가 무엇을 의미하는지 3초 안에 말로 설명할 수 있다."
+      },
+      {
+        day: 5, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
+        title: "학습 루프와 추론 루프 직접 짜보기",
+        goal: "model.generate()와 Trainer 없이 바닥부터 Greedy Decoding과 기본 학습 스텝을 직접 구현한다.",
+        concepts: [
+          {
+            title: "Autoregressive Generation 원리",
+            body: "LLM의 텍스트 생성은 마법이 아니라 단순한 <code>for</code> 루프입니다. 현재 <code>input_ids</code>를 모델에 넣고 → 마지막 위치의 <code>logits</code>에서 다음 토큰 1개를 뽑고 → 기존 <code>input_ids</code> 뒤에 이어 붙여(<code>torch.cat</code>) 다시 모델에 넣는 과정을 EOS 토큰이 나오거나 최대 길이에 도달할 때까지 반복합니다."
+          },
+          {
+            title: "labels와 -100 마스킹, 그리고 Backward 순서",
+            body: "Hugging Face 모델에서 <code>outputs.loss</code>를 얻으려면 반드시 <code>labels</code>를 함께 넘겨야 합니다. PyTorch CrossEntropyLoss는 기본값으로 <strong><code>-100</code>인 위치를 손실 계산에서 무시</strong>하므로, 패딩이나 질문(프롬프트) 부분은 <code>-100</code>으로 마스킹합니다. 학습 스텝은 항상 <code>zero_grad() → backward() → clip_grad_norm_() → step()</code> 순서를 지킵니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "generate() 없이 Greedy Decoding 직접 구현",
+            code: `import torch
+
+@torch.no_grad()
+def greedy_generate(model, tok, prompt, max_new_tokens=25):
+    input_ids = tok(prompt, return_tensors="pt").input_ids.to(model.device)
+    for _ in range(max_new_tokens):
+        logits = model(input_ids).logits
+        next_id = logits[:, -1, :].argmax(dim=-1, keepdim=True)  # (B, 1)
+        input_ids = torch.cat([input_ids, next_id], dim=-1)
+        if next_id.item() == tok.eos_token_id:
+            break
+    return tok.decode(input_ids[0], skip_special_tokens=True)`
+          },
+          {
+            lang: "PYTHON", title: "미니 학습 루프 (labels 마스킹 + Gradient Clipping)",
+            code: `model.train()
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5)
+
+text = "Q: 2+2=?\\nA: 4"
+batch = tok(text, return_tensors="pt").to(model.device)
+labels = batch["input_ids"].clone()
+labels[:, :5] = -100  # 앞쪽 프롬프트 토큰은 Loss 계산에서 제외
+
+for step in range(3):
+    optimizer.zero_grad()
+    outputs = model(input_ids=batch["input_ids"], labels=labels)
+    loss = outputs.loss
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+    optimizer.step()
+    print(f"Step {step+1} | Loss: {loss.item():.4f}")`
+          }
+        ],
+        checklist: [
+          "model.generate()를 쓰지 않고 for문으로 Greedy Decoding을 구현해 문장을 생성했다.",
+          "labels에서 프롬프트 부분을 -100으로 마스킹하고 outputs.loss가 정상 계산됨을 확인했다.",
+          "zero_grad → backward → clip_grad_norm_ → step 순서로 3스텝 돌려 Loss 감소를 확인했다."
+        ],
+        doneCriteria: "generate() 없이 내가 직접 짠 15줄짜리 for문 코드가 자연스럽게 문장을 이어서 생성한다."
+      },
+      {
+        day: 6, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
+        title: "정밀도(FP32/FP16/BF16)와 GPU 메모리 계산",
+        goal: "OOM(Out of Memory) 에러가 터지기 전에 모델 크기와 데이터 타입만 보고 GPU 점유량을 암산할 수 있다.",
+        concepts: [
+          {
+            title: "FP32 vs FP16 vs BF16",
+            body: "<code>FP32</code>는 파라미터당 4바이트, <code>FP16/BF16</code>은 2바이트를 씁니다. RTX 4090 같은 최신 GPU에서는 <strong>BF16(Brain Float 16)</strong>이 FP32와 동일한 지수(Exponent) 범위를 가져 Overflow/NaN이 훨씬 덜 나므로 학습과 추론 모두에서 표준처럼 쓰입니다."
+          },
+          {
+            title: "가중치 외 추가 메모리 (왜 이론보다 더 먹을까?)",
+            body: "모델 가중치 크기 = <code>파라미터 수 × 바이트 수</code> (예: 7B 모델 BF16 ≈ 14GB). 하지만 실제 추론에서는 여기에 <strong>KV Cache + 중간 활성화 값(Activations) + CUDA 컨텍스트(약 0.5~1GB)</strong>가 더해집니다. 학습 시에는 Adam 옵티마이저 상태와 Gradient까지 더해져 가중치의 4배 이상 필요합니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "정밀도별 실제 GPU 메모리 점유량 측정",
+            code: `import gc, torch
+from transformers import AutoModelForCausalLM
+
+model_id = "Qwen/Qwen2.5-1.5B-Instruct"
+
+for name, dtype in [("FP32", torch.float32), ("FP16", torch.float16), ("BF16", torch.bfloat16)]:
+    torch.cuda.empty_cache()
+    torch.cuda.reset_peak_memory_stats()
+    m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).to("cuda")
+    alloc_gb = torch.cuda.memory_allocated() / (1024 ** 3)
+    num_params = sum(p.numel() for p in m.parameters()) / 1e9
+    print(f"{name:4s} | Params: {num_params:.2f}B | Allocated: {alloc_gb:.2f} GB")
+    del m
+    gc.collect()
+    torch.cuda.empty_cache()`
+          }
+        ],
+        checklist: [
+          "동일한 모델을 FP32, FP16, BF16으로 각각 로드해 메모리 점유량을 비교했다.",
+          "파라미터 수 × 바이트 수 이론값과 실제 memory_allocated() 값의 차이를 확인했다.",
+          "24GB GPU(예: RTX 4090)에 7B/14B 모델을 BF16으로 올릴 수 있는지 암산해 보았다."
+        ],
+        doneCriteria: "모델 파라미터 수와 데이터 타입만 보고 내 GPU에 올라갈지 안 올라갈지 OOM 전에 암산할 수 있다."
+      },
+      {
+        day: 7, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
+        title: "Prefill, Decode 그리고 KV Cache",
+        goal: "LLM 추론의 두 단계(Prefill vs Decode)의 병목 차이와 KV Cache의 속도 향상 효과를 숫자로 체감한다.",
+        concepts: [
+          {
+            title: "Prefill(연산 병목) vs Decode(메모리 대역폭 병목)",
+            body: "<strong>Prefill</strong>은 사용자가 입력한 프롬프트 전체를 한 번에 병렬 행렬곱으로 처리해 첫 토큰을 만드는 단계(<strong>TTFT</strong>: Time To First Token)로 GPU 연산량(Compute-bound)이 중요합니다. <strong>Decode</strong>는 토큰을 1개씩 순차 생성하는 단계(<strong>TPOT</strong>: Time Per Output Token)로, 매 스텝마다 전체 모델 가중치와 KV Cache를 VRAM에서 읽어와야 해 메모리 대역폭(Memory-bound)이 병목이 됩니다."
+          },
+          {
+            title: "KV Cache의 원리와 트레이드오프",
+            body: "이전 토큰들의 Key, Value 행렬을 매 스텝 다시 계산하지 않고 GPU 메모리에 저장해 재사용하는 기법입니다. 연산량을 <code>O(N²) → O(N)</code>으로 극적으로 줄여주지만, 시퀀스 길이와 배치 크기가 커질수록 <strong>KV Cache가 VRAM을 빠르게 잡아먹는 주범</strong>이 됩니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "KV Cache 유무에 따른 200토큰 생성 속도 비교",
+            code: `import time, torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_id = "Qwen/Qwen2.5-1.5B-Instruct"
+tok = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id, torch_dtype=torch.bfloat16, device_map="auto"
+)
+
+inputs = tok("Explain why KV cache speeds up LLM inference in detail:", return_tensors="pt").to("cuda")
+
+for use_cache in [True, False]:
+    torch.cuda.synchronize()
+    t0 = time.perf_counter()
+    with torch.no_grad():
+        out = model.generate(**inputs, max_new_tokens=200, do_sample=False, use_cache=use_cache)
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter() - t0
+    gen_tokens = out.shape[1] - inputs["input_ids"].shape[1]
+    print(f"use_cache={str(use_cache):5s} | {gen_tokens} tokens | {elapsed:.2f}s ({gen_tokens/elapsed:.1f} tok/s)")`
+          }
+        ],
+        checklist: [
+          "use_cache=True vs False로 200토큰 생성 시간을 재고 속도 배수를 기록했다.",
+          "입력 프롬프트 길이를 50토큰 → 1000토큰으로 늘렸을 때 첫 토큰 시간(TTFT) 변화를 측정했다.",
+          "torch.cuda.synchronize()를 시간 측정 전후에 넣어야 하는 이유(GPU 비동기 실행)를 이해했다."
+        ],
+        doneCriteria: "Prefill은 Compute-bound, Decode는 Memory-bandwidth-bound라는 개념을 내 실험 숫자와 연결해 설명할 수 있다."
+      },
+      {
+        day: 8, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
+        title: "vLLM 실행 구조와 Continuous Batching",
+        goal: "연구실 표준 추론 엔진인 vLLM의 핵심 구조(PagedAttention, Continuous Batching)와 주요 옵션을 자유롭게 다룬다.",
+        concepts: [
+          {
+            title: "vLLM이 Hugging Face generate()보다 훨씬 빠른 이유",
+            body: "1) <strong>PagedAttention</strong>: 운영체제 가상메모리처럼 KV Cache를 작은 블록 단위로 쪼개 관리해 메모리 낭비를 없애고 더 큰 배치를 태웁니다.<br>2) <strong>Continuous Batching</strong>: 배치 안의 한 문장이 먼저 끝나면 다른 문장을 기다리지 않고 즉시 새 요청을 끼워 넣어 GPU 유휴 시간을 최소화합니다."
+          },
+          {
+            title: "vLLM OOM 대처 핵심 파라미터 3가지",
+            body: "vLLM은 시작 시 VRAM의 <code>gpu_memory_utilization</code>(기본 0.9)을 미리 예약합니다. OOM이 나면 ① <code>max_model_len</code>을 실제 필요한 길이(예: 4096)로 낮추고, ② <code>gpu_memory_utilization</code>을 조정하고, ③ 동시 처리 수 <code>max_num_seqs</code>를 줄여서 KV Cache 요구량을 제어하세요."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "vLLM 오프라인 배치 추론 & 옵션 관찰",
+            code: `import time
+from vllm import LLM, SamplingParams
+
+llm = LLM(
+    model="Qwen/Qwen2.5-1.5B-Instruct",
+    dtype="bfloat16",
+    gpu_memory_utilization=0.80,
+    max_model_len=4096,
+    max_num_seqs=64,
+)
+
+prompts = [f"Solve step by step: What is {i} * 17 + 5?" for i in range(1, 51)]
+params = SamplingParams(temperature=0.0, max_tokens=256)
+
+t0 = time.perf_counter()
+outputs = llm.generate(prompts, params)
+elapsed = time.perf_counter() - t0
+
+total_tokens = sum(len(o.outputs[0].token_ids) for o in outputs)
+print(f"50 requests | {elapsed:.2f}s | Throughput: {total_tokens/elapsed:.1f} tok/s")`
+          }
+        ],
+        checklist: [
+          "vLLM으로 50개 프롬프트를 한 번에 추론하고 초당 생성 토큰 수(tok/s)를 확인했다.",
+          "gpu_memory_utilization(0.7 vs 0.9)과 max_model_len을 바꿀 때 시작 로그의 KV Cache 블록 수 변화를 관찰했다.",
+          "Hugging Face generate() 대비 vLLM의 속도 차이를 체감했다."
+        ],
+        doneCriteria: "vLLM 실행 시 OOM이 나면 어떤 파라미터(max_model_len, gpu_memory_utilization, max_num_seqs)를 건드려야 하는지 바로 안다."
+      },
+      {
+        day: 9, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
+        title: "Generation 설정과 Stopping Criteria 제어",
+        goal: "샘플링 하이퍼파라미터와 중단 조건(Stopping Criteria)을 정밀하게 제어해 원하는 시점에 추론을 끊는다.",
+        concepts: [
+          {
+            title: "Temperature, Top-p 그리고 Greedy(temp=0)",
+            body: "<code>temperature=0.0</code>은 항상 확률이 가장 높은 토큰을 고르는 결정적(Deterministic) 디코딩으로 벤치마크 Baseline에 적합합니다. <code>temperature=0.6~0.7, top_p=0.95</code>는 다양한 추론 경로를 탐색할 때(예: Self-Consistency, Pass@k) 사용합니다."
+          },
+          {
+            title: "Stopping Criteria와 finish_reason 기록",
+            body: "LRM 추론 효율화 연구에서는 모델이 <strong>왜 멈췄는지(<code>finish_reason</code>: <code>stop</code> vs <code>length</code>)</strong>를 구분하는 것이 매우 중요합니다. vLLM의 <code>stop</code> 문자열/<code>stop_token_ids</code>나 Hugging Face의 커스텀 <code>StoppingCriteria</code>를 활용하면 특정 추론 태그(예: <code>&lt;/think&gt;</code>) 시점에 즉시 생성을 제어할 수 있습니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "vLLM stop 문자열 및 finish_reason 확인",
+            code: `from vllm import SamplingParams
+
+params = SamplingParams(
+    temperature=0.0,
+    max_tokens=512,
+    stop=["</think>", "\\n\\nFinal Answer:"],
+    include_stop_str_in_output=True,
+)
+# outputs = llm.generate(prompts, params)
+# for o in outputs:
+#     res = o.outputs[0]
+#     print(res.finish_reason, len(res.token_ids), res.text[:80])`
+          },
+          {
+            lang: "PYTHON", title: "Hugging Face 커스텀 StoppingCriteria 구현",
+            code: `from transformers import StoppingCriteria, StoppingCriteriaList
+
+class StopOnTokenId(StoppingCriteria):
+    def __init__(self, target_id: int, min_new_tokens: int = 10):
+        self.target_id = target_id
+        self.min_new_tokens = min_new_tokens
+        self.start_len = None
+
+    def __call__(self, input_ids, scores, **kwargs):
+        if self.start_len is None:
+            self.start_len = input_ids.shape[1] - 1
+        generated = input_ids.shape[1] - self.start_len
+        if generated < self.min_new_tokens:
+            return False
+        return input_ids[0, -1].item() == self.target_id
+
+# 사용 예시:
+# criteria = StoppingCriteriaList([StopOnTokenId(target_id=tok.eos_token_id)])
+# model.generate(**inputs, stopping_criteria=criteria)`
+          }
+        ],
+        checklist: [
+          "temperature=0.0과 0.7로 같은 질문을 3번씩 돌려 출력 일관성 차이를 확인했다.",
+          "vLLM의 stop 옵션으로 특정 문자열이 나오면 즉시 멈추게 하고 finish_reason을 출력했다.",
+          "Hugging Face StoppingCriteria를 상속해 커스텀 중단 클래스를 직접 작성해 보았다."
+        ],
+        doneCriteria: "원하는 문자열이나 토큰 시점에서 생성을 정확히 끊고, finish_reason(stop vs length)을 결과에 구분해 저장할 수 있다."
+      },
+      {
+        day: 10, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
+        title: "추론 성능 벤치마킹 & Tensor Parallelism 이해",
+        goal: "Batch Size에 따른 Throughput과 Latency의 트레이드오프를 측정하고, DDP와 Tensor Parallelism의 차이를 명확히 구분한다.",
+        concepts: [
+          {
+            title: "Latency vs Throughput 트레이드오프",
+            body: "<strong>Latency</strong>는 요청 1개가 끝나는 데 걸리는 시간(초), <strong>Throughput</strong>은 시스템 전체가 초당 처리하는 총 토큰 수(tok/s)입니다. Batch Size를 키우면 GPU 활용률이 올라 Throughput은 크게 증가하지만, 개별 요청의 Latency도 조금씩 늘어납니다. 연구 목적(실시간 서비스 vs 대량 오프라인 평가)에 따라 어떤 지표가 우선인지 구분해야 합니다."
+          },
+          {
+            title: "DDP vs Tensor Parallelism(TP)",
+            body: "<strong>DDP(Data Parallel)</strong>는 여러 GPU에 <strong>같은 모델 전체를 복제</strong>해 놓고 데이터를 나눠 처리(주로 학습, 또는 독립 추론)하는 방식입니다. <strong>Tensor Parallelism(TP)</strong>은 <strong>하나의 거대한 모델 행렬을 여러 GPU에 쪼개</strong> 올려 함께 연산하는 방식입니다. GPU가 2장 있다고 무조건 TP를 쓰기보다, 1장에 올라가는 모델이라면 GPU별로 데이터를 반씩 나눠 돌리는(Data Parallel) 게 통신 오버헤드가 없어 더 빠를 수 있습니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "Batch Size별 Latency & Throughput 측정 스크립트",
+            code: `import time
+from vllm import LLM, SamplingParams
+
+llm = LLM(model="Qwen/Qwen2.5-1.5B-Instruct", dtype="bfloat16", max_model_len=2048)
+params = SamplingParams(temperature=0.0, max_tokens=128)
+base_prompt = "Explain the difference between DDP and Tensor Parallelism."
+
+for bs in [1, 8, 32, 64]:
+    prompts = [base_prompt] * bs
+    t0 = time.perf_counter()
+    outs = llm.generate(prompts, params)
+    dt = time.perf_counter() - t0
+    tot_toks = sum(len(o.outputs[0].token_ids) for o in outs)
+    print(f"BS={bs:2d} | Total: {dt:5.2f}s | Latency/req: {dt/bs:5.3f}s | Throughput: {tot_toks/dt:7.1f} tok/s")
+
+# 멀티 GPU Tensor Parallelism 실행 예시 (GPU 2장 이상일 때):
+# CUDA_VISIBLE_DEVICES=0,1 python run.py  (내부에서 tensor_parallel_size=2)`
+          }
+        ],
+        checklist: [
+          "Batch Size 1, 8, 32, 64에 대해 Throughput(tok/s)과 요청당 Latency를 표로 정리했다.",
+          "DDP와 Tensor Parallelism의 차이를 노트에 그림이나 2줄 요약으로 정리했다.",
+          "(GPU 2장 이상 환경이라면) CUDA_VISIBLE_DEVICES=0,1과 tensor_parallel_size=2로 메모리 분산을 확인했다."
+        ],
+        doneCriteria: "Batch Size를 키우면 Throughput과 개별 Latency가 각각 어떻게 변하는지 내 측정 숫자로 보여줄 수 있다."
+      },
+      {
+        day: 11, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+        title: "설정 분리, Seed 고정, Git 실험 기록",
+        goal: "코드 수정 없이 설정만으로 실험을 돌리고, 실행 시점의 Git Commit과 하이퍼파라미터를 자동 기록하는 뼈대를 만든다.",
+        concepts: [
+          {
+            title: "재현성의 3요소: Config · Seed · Git Commit",
+            body: "논문 쓸 때 가장 끔찍한 상황은 '2주 전에 잘 나왔던 그 숫자가 어떤 코드와 설정이었는지 모르는 것'입니다. 실험을 돌릴 때마다 결과 폴더에 <strong>① 사용된 설정(argparse/YAML), ② Random Seed, ③ 현재 Git Commit 해시(<code>git rev-parse HEAD</code>)</strong>를 <code>meta.json</code>으로 자동 저장하는 습관을 들이세요."
+          },
+          {
+            title: "Hydra보다 argparse부터",
+            body: "처음부터 무거운 설정 프레임워크(Hydra 등)를 익히느라 시간을 쓰지 말고, 파이썬 기본 <code>argparse</code>로 모델명·온도·최대 토큰·출력 폴더를 분리하는 것부터 완벽히 익히세요. 설정이 20개 이상으로 커질 때 YAML/Hydra로 넘어가도 충분합니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "Seed 고정 & 실험 메타데이터(meta.json) 자동 저장 유틸",
+            code: `import argparse, json, os, random, subprocess, time
+import numpy as np, torch
+
+def set_seed(seed: int):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+def get_git_hash():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    except Exception:
+        return "no-git"
+
+def save_meta(out_dir: str, args):
+    os.makedirs(out_dir, exist_ok=True)
+    meta = {
+        "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "git_commit": get_git_hash(),
+        "args": vars(args),
+    }
+    with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
+    p.add_argument("--max_tokens", type=int, default=512)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--out_dir", default="results/exp_test")
+    args = p.parse_args()
+    set_seed(args.seed)
+    save_meta(args.out_dir, args)
+    print("Saved meta.json to", args.out_dir)`
+          }
+        ],
+        checklist: [
+          "하드코딩된 모델명·temperature·max_tokens를 argparse 인자로 분리했다.",
+          "Python, NumPy, PyTorch Seed를 한 번에 고정하는 set_seed() 함수를 작성했다.",
+          "실행 시 Git commit 해시와 설정이 meta.json으로 자동 저장되도록 만들었다."
+        ],
+        doneCriteria: "코드를 한 줄도 고치지 않고 터미널 인자만 바꿔서 다른 조건의 실험을 돌리고 meta.json이 남는다."
+      },
+      {
+        day: 12, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+        title: "평가(Evaluation) 파이프라인과 JSONL 로깅",
+        goal: "추론(infer.py)과 채점(eval.py)을 분리하고, 문제별 원문·토큰 수·지연시간을 JSONL로 빠짐없이 저장한다.",
+        concepts: [
+          {
+            title: "왜 추론과 평가를 반드시 분리해야 할까?",
+            body: "정답 파싱(예: 정규식으로 최종 숫자 추출) 버그는 연구 중에 수없이 발견됩니다. 추론과 평가를 한 파일에 묶어두면 파싱 코드 한 줄 고칠 때마다 GPU 추론을 처음부터 다시 돌려야 합니다. <strong><code>infer.py</code>는 모델 원문과 토큰 수를 <code>outputs.jsonl</code>에 저장만 하고, <code>eval.py</code>가 그 파일을 읽어 채점</strong>하도록 분리하세요."
+          },
+          {
+            title: "JSONL(JSON Lines) 포맷의 장점",
+            body: "한 줄에 샘플 1개의 JSON 객체가 들어가는 포맷입니다. 중간에 서버가 꺼져도 이미 저장된 줄은 살아있고(append 가능), <code>pandas.read_json(..., lines=True)</code> 한 줄로 바로 표로 불러와 분석할 수 있어 LLM 연구의 사실상 표준입니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "outputs.jsonl 저장 스키마 & 분리된 평가 스크립트 예시",
+            code: `import json, re
+
+# 1) infer.py에서 문제 1개마다 아래 딕셔너리를 한 줄씩 기록
+record = {
+    "id": 0,
+    "prompt": "If John has 3 apples and buys 5 more...",
+    "response": "Step 1: 3 + 5 = 8. #### 8",
+    "ground_truth": "8",
+    "prompt_tokens": 24,
+    "generated_tokens": 14,
+    "latency_sec": 0.31,
+    "finish_reason": "stop",
+}
+with open("outputs.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps(record, ensure_ascii=False) + "\\n")
+
+# 2) eval.py: 추론을 다시 돌리지 않고 파싱/채점만 재실행
+def extract_answer(text: str):
+    m = re.findall(r"[-+]?\\d*\\.\\d+|\\d+", text.replace(",", ""))
+    return m[-1] if m else None
+
+rows = [json.loads(line) for line in open("outputs.jsonl", encoding="utf-8")]
+correct = sum(extract_answer(r["response"]) == str(r["ground_truth"]).strip() for r in rows)
+avg_tok = sum(r["generated_tokens"] for r in rows) / len(rows)
+print(f"Acc: {correct/len(rows)*100:.1f}% | Avg Gen Tokens: {avg_tok:.1f}")`
+          }
+        ],
+        checklist: [
+          "공개 벤치마크(예: GSM8K 또는 MATH)에서 100~200개 샘플을 고정 테스트셋으로 추출했다.",
+          "infer.py에서 id, prompt, response, ground_truth, generated_tokens, finish_reason을 JSONL로 저장했다.",
+          "eval.py를 별도로 만들어 추론 재실행 없이 정확도와 평균 토큰 수를 계산했다."
+        ],
+        doneCriteria: "추론 스크립트(infer.py)와 평가 스크립트(eval.py)가 분리되어 있고, outputs.jsonl에 모든 핵심 지표가 들어있다."
+      },
+      {
+        day: 13, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+        title: "미니 실험 1 — Baseline 실행 및 오답·토큰 분석",
+        goal: "기준점(Baseline) 성능을 측정하고, 숫자가 아닌 '실제 모델 출력'을 눈으로 읽어 개선 가설을 찾는다.",
+        concepts: [
+          {
+            title: "연구자의 진짜 실력은 Error Analysis에서 나온다",
+            body: "정확도 72.5%라는 숫자 하나만 보고 끝내면 아무런 아이디어를 얻을 수 없습니다. <strong>① 틀린 문제 10개</strong>와 <strong>② 토큰을 가장 많이 쓴 문제 10개</strong>를 직접 출력해서 읽어보세요. '불필요한 재검증 루프', 'max_tokens로 인한 잘림(length)', '파싱 실패' 같은 진짜 원인이 눈에 보입니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "Pandas로 Baseline 지표 요약 & 상위 토큰 낭비 케이스 조회",
+            code: `import pandas as pd
+
+df = pd.read_json("results/baseline/outputs.jsonl", lines=True)
+
+print("=== Baseline Summary ===")
+print(f"Count        : {len(df)}")
+print(f"Accuracy     : {df['is_correct'].mean()*100:.2f}%")
+print(f"Avg Tokens   : {df['generated_tokens'].mean():.1f}")
+print(f"Median Tokens: {df['generated_tokens'].median():.1f}")
+print("Finish Reason:\\n", df["finish_reason"].value_counts())
+
+print("\\n=== 토큰을 가장 많이 쓴 오답 Top 5 ===")
+worst = df[~df["is_correct"]].sort_values("generated_tokens", ascending=False).head(5)
+for _, r in worst.iterrows():
+    print(f"[ID {r['id']}] tokens={r['generated_tokens']} reason={r['finish_reason']}")
+    print(r["response"][-300:], "\\n" + "-"*50)`
+          }
+        ],
+        checklist: [
+          "Day 11~12 파이프라인으로 Baseline 실험을 100~200문제 전체에 대해 완주했다.",
+          "정확도, 평균/중앙값 생성 토큰 수, finish_reason 분포를 표로 정리했다.",
+          "오답 10개와 토큰 상위 10개를 직접 읽어보고 실패/낭비 패턴 2~3가지를 메모했다."
+        ],
+        doneCriteria: "Baseline 숫자와 함께 '모델이 어디서 토큰을 낭비하거나 틀리는지' 구체적인 관찰 2~3가지를 적을 수 있다."
+      },
+      {
+        day: 14, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+        title: "미니 실험 2 — 변수 하나만 바꾼 대조 실험",
+        goal: "통제된 변인(Controlled Experiment) 원칙을 지켜 딱 하나의 조건만 바꾼 실험으로 가설을 검증한다.",
+        concepts: [
+          {
+            title: "변수는 반드시 한 번에 하나만(One-Variable-at-a-Time)",
+            body: "프롬프트도 바꾸고, temperature도 바꾸고, max_tokens도 같이 바꾸면 성능이 좋아져도 <strong>무엇 때문에 좋아졌는지 증명할 수 없습니다.</strong> 모델, 데이터셋, Seed, 평가 로직을 Baseline과 100% 동일하게 고정하고 <strong>가설에 해당하는 변수 딱 1개만</strong> 변경해 별도 폴더에 저장하세요."
+          },
+          {
+            title: "대조 실험 아이디어 예시 (택 1)",
+            body: "• <strong>프롬프트 제어</strong>: '불필요한 반복 검증 없이 핵심 수식만 간결하게 답하라' 지시 추가<br>• <strong>예산/중단 제어</strong>: <code>max_tokens</code> 제한 변경 또는 특정 전환어/반복 감지 시 조기 종료<br>• <strong>디코딩 변경</strong>: <code>temperature=0.0</code> vs <code>0.6</code> 비교"
+          }
+        ],
+        codes: [
+          {
+            lang: "BASH", title: "Baseline과 완벽히 동일한 조건에서 변수 1개만 바꿔 실행",
+            code: `# Baseline (이미 실행 완료)
+python infer.py \\
+  --model Qwen/Qwen2.5-1.5B-Instruct \\
+  --seed 42 \\
+  --max_tokens 1024 \\
+  --prompt_style default \\
+  --out_dir results/exp01_baseline
+
+# 대조 실험 (prompt_style 딱 하나만 변경)
+python infer.py \\
+  --model Qwen/Qwen2.5-1.5B-Instruct \\
+  --seed 42 \\
+  --max_tokens 1024 \\
+  --prompt_style concise \\
+  --out_dir results/exp02_concise`
+          }
+        ],
+        checklist: [
+          "Day 13 관찰을 바탕으로 검증할 가설 1문장을 세웠다.",
+          "Seed, 데이터셋, 모델을 완벽히 고정한 채 변수 딱 1개만 바꾼 실험을 실행했다.",
+          "별도 폴더(results/exp02_...)에 meta.json과 outputs.jsonl을 저장하고 eval.py로 채점했다."
+        ],
+        doneCriteria: "Baseline과 대조 실험이 완전히 동일한 스키마로 저장되어 스크립트 한 번으로 바로 비교 가능한 상태다."
+      },
+      {
+        day: 15, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+        title: "결과 비교·시각화 및 재현 문서(README) 완성",
+        goal: "두 실험의 트레이드오프를 표와 그래프로 시각화하고, 누구나 재현할 수 있는 README.md와 함께 Git으로 마무리한다.",
+        concepts: [
+          {
+            title: "가설이 틀려도 훌륭한 실험이다",
+            body: "연구에서 대조 실험이 Baseline보다 안 좋게 나오는 건 아주 흔합니다. 중요한 건 '왜 안 됐는지(예: 토큰을 30% 줄였지만 어려운 문제에서 풀이 중간에 끊겨 정확도가 4%p 떨어짐)'를 <strong>데이터와 함께 정확히 해석하고 한계점을 적는 것</strong>입니다."
+          },
+          {
+            title: "나만의 연구 보일러플레이트 완성",
+            body: "오늘 정리한 폴더 구조(<code>infer.py</code>, <code>eval.py</code>, <code>compare.py</code>, <code>requirements.txt</code>, <code>README.md</code>)를 Git에 최종 Commit해 두면, 앞으로 대학원에서 새로운 논문 실험을 시작할 때마다 그대로 복사해 쓰는 든든한 자산이 됩니다."
+          }
+        ],
+        codes: [
+          {
+            lang: "PYTHON", title: "Baseline vs 대조 실험 비교표 & 토큰 분포 히스토그램",
+            code: `import pandas as pd
+import matplotlib.pyplot as plt
+
+b = pd.read_json("results/exp01_baseline/outputs.jsonl", lines=True)
+c = pd.read_json("results/exp02_concise/outputs.jsonl", lines=True)
+
+tok_save = (1 - c["generated_tokens"].mean() / b["generated_tokens"].mean()) * 100
+print(f"Baseline | Acc: {b['is_correct'].mean()*100:.2f}% | Avg Tok: {b['generated_tokens'].mean():.1f}")
+print(f"Concise  | Acc: {c['is_correct'].mean()*100:.2f}% | Avg Tok: {c['generated_tokens'].mean():.1f} ({tok_save:+.1f}% saved)")
+
+plt.figure(figsize=(8, 4.5))
+plt.hist(b["generated_tokens"], bins=25, alpha=0.55, label="Baseline")
+plt.hist(c["generated_tokens"], bins=25, alpha=0.55, label="Concise")
+plt.xlabel("Generated Tokens")
+plt.ylabel("Number of Problems")
+plt.title("Token Usage Distribution: Baseline vs Concise")
+plt.legend()
+plt.tight_layout()
+plt.savefig("results/token_comparison.png", dpi=150)
+print("Saved results/token_comparison.png")`
+          }
+        ],
+        checklist: [
+          "Baseline vs 대조 실험 비교표(정확도, 평균 토큰 수, 토큰 절감률)와 분포 그래프를 생성했다.",
+          "가설 검증 결과와 한계점을 반 페이지 분량으로 정리했다.",
+          "README.md에 환경 설치 방법, 실행 명령어, 결과 요약표를 쓰고 git commit으로 마무리했다."
+        ],
+        doneCriteria: "다른 사람(혹은 3개월 뒤의 나)이 이 폴더와 README만 보고 똑같은 실험 결과를 재현할 수 있다."
+      }
+    ];
+
+    // State keys
+    const KEY_PROGRESS = "ai_grad_progress_v1";
+    const KEY_NOTES = "ai_grad_notes_v1";
+    const KEY_SCALE = "ai_grad_scale_v1";
+    const KEY_LAST_DAY = "ai_grad_last_day_v1";
+    const KEY_API = "ai_grad_gemini_api_key";
+    const KEY_MODEL = "ai_grad_gemini_model";
+
+    let progress = JSON.parse(localStorage.getItem(KEY_PROGRESS) || "{}");
+    let notes = JSON.parse(localStorage.getItem(KEY_NOTES) || "{}");
+    let currentDay = Number(localStorage.getItem(KEY_LAST_DAY) || 1);
+    if (currentDay < 1 || currentDay > 15) currentDay = 1;
+
+    // Elements
+    const sidebarNav = document.getElementById("sidebarNav");
+    const dayContent = document.getElementById("dayContent");
+    const headerLoc = document.getElementById("headerLoc");
+    const totalPct = document.getElementById("totalPct");
+    const totalFraction = document.getElementById("totalFraction");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function getDayStats(dayObj) {
+      const total = dayObj.checklist.length;
+      let done = 0;
+      for (let i = 0; i < total; i++) {
+        if (progress[`d${dayObj.day}_${i}`]) done++;
+      }
+      return { done, total, isComplete: done === total && total > 0 };
+    }
+
+    function updateGlobalProgress() {
+      let done = 0, total = 0;
+      CURRICULUM.forEach(d => {
+        const s = getDayStats(d);
+        done += s.done;
+        total += s.total;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      totalPct.textContent = `${pct}%`;
+      totalFraction.textContent = `(${done}/${total})`;
+    }
+
+    function renderSidebar() {
+      const weeks = [1, 2, 3];
+      sidebarNav.innerHTML = weeks.map(w => {
+        const days = CURRICULUM.filter(d => d.week === w);
+        const itemsHtml = days.map(d => {
+          const s = getDayStats(d);
+          const active = d.day === currentDay ? "active" : "";
+          const doneCls = s.isComplete ? "done" : "";
+          const numStr = String(d.day).padStart(2, "0");
+          return `
+            <button class="day-item ${active} ${doneCls}" data-day="${d.day}">
+              <span class="day-item-left">
+                <span class="day-num">${numStr}</span>
+                <span class="day-name">${d.title}</span>
+              </span>
+              <span class="day-count">${s.done}/${s.total}</span>
+            </button>
+          `;
+        }).join("");
+        return `
+          <div class="week-block">
+            <div class="week-label">
+              <span class="week-code">WEEK 0${w}</span>
+              <span class="week-title">${days[0].weekTitle}</span>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+
+      sidebarNav.querySelectorAll(".day-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectDay(Number(btn.dataset.day));
+          document.body.classList.remove("mobile-sidebar-open");
+        });
+      });
+    }
+
+    function renderDay() {
+      const d = CURRICULUM.find(x => x.day === currentDay);
+      const stats = getDayStats(d);
+      const dayPad = String(d.day).padStart(2, "0");
+
+      headerLoc.textContent = `WEEK 0${d.week} · DAY ${dayPad}`;
+      document.getElementById("tutorDayContext").textContent = `Day ${d.day} · ${d.title}`;
+
+      const conceptsHtml = d.concepts.map(c => `
+        <article class="concept-item">
+          <h3>${c.title}</h3>
+          <p>${c.body}</p>
+        </article>
+      `).join("");
+
+      const codesHtml = d.codes.map((c, idx) => `
+        <div class="code-card">
+          <div class="code-card-head">
+            <div class="code-meta">
+              <span class="code-lang">${c.lang}</span>
+              <span class="code-title">${c.title}</span>
+            </div>
+            <button class="copy-btn" data-code-idx="${idx}">복사</button>
+          </div>
+          <pre class="code-pre"><code>${escapeHtml(c.code)}</code></pre>
+        </div>
+      `).join("");
+
+      const checksHtml = d.checklist.map((item, idx) => {
+        const key = `d${d.day}_${idx}`;
+        const checked = !!progress[key];
+        return `
+          <div class="check-row ${checked ? "checked" : ""}" data-key="${key}" role="checkbox" aria-checked="${checked}" tabindex="0">
+            <span class="check-box">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="checklist-text">${item}</span>
+          </div>
+        `;
+      }).join("");
+
+      const savedNote = notes[`d${d.day}`] || "";
+
+      dayContent.innerHTML = `
+        <div class="day-kicker">WEEK 0${d.week} · DAY ${dayPad} <span>— ${d.weekTitle}</span></div>
+
+        <div class="day-title-row">
+          <h1 class="day-h1">${d.title}</h1>
+          <div class="done-stamp ${stats.isComplete ? "visible" : ""}" id="doneStamp" aria-label="완료 도장">
+            <span class="done-stamp-top">DONE</span>
+            <span class="done-stamp-line"></span>
+            <span class="done-stamp-sub">완료</span>
+          </div>
+        </div>
+
+        <div class="goal-bar">
+          <strong>오늘의 목표</strong>${d.goal}
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">01</span> 개념</h2>
+            <span class="section-hint">궁금한 용어를 드래그해 젬민이에게 물어보세요</span>
+          </div>
+          <div class="concepts-grid ${d.concepts.length === 1 ? "single" : ""}">
+            ${conceptsHtml}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">02</span> 실습</h2>
+            <span class="section-hint">복사 후 붙여넣기보다 직접 타이핑하며 주석을 달아보세요</span>
+          </div>
+          <div class="code-stack">
+            ${codesHtml}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">03</span> 체크리스트</h2>
+            <span class="section-hint" id="dayCheckProgress">${stats.done} / ${stats.total} 완료</span>
+          </div>
+          <div class="checklist">
+            ${checksHtml}
+          </div>
+          <div class="done-criteria">
+            <strong>완료 기준</strong>${d.doneCriteria}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">04</span> 오늘의 3줄 요약</h2>
+            <span class="section-hint">입력하면 브라우저에 자동 저장됩니다</span>
+          </div>
+          <div class="notepad-wrap">
+            <svg class="peeking-cat" width="54" height="30" viewBox="0 0 54 30" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 29C8 22 10 16 12 13L11 5L18 10C22 8.8 32 8.8 36 10L43 5L42 13C44 16 46 22 46 29" fill="#FFFFFF"/>
+              <circle cx="20" cy="18" r="1.4" fill="#111827"/>
+              <circle cx="34" cy="18" r="1.4" fill="#111827"/>
+              <path d="M25.5 21.5C26.5 22.3 27.5 22.3 28.5 21.5"/>
+              <path d="M13 28.5C15 26 17 26 18 28.5" fill="#FFFFFF"/>
+              <path d="M36 28.5C37 26 39 26 41 28.5" fill="#FFFFFF"/>
+            </svg>
+            <textarea class="notepad" id="dayNote" placeholder="1. 오늘 새로 알게 된 핵심 개념&#10;2. 실습 중 막혔던 에러와 해결 방법&#10;3. 내 연구에 바로 써먹을 포인트">${escapeHtml(savedNote)}</textarea>
+          </div>
+        </section>
+
+        <div class="day-nav-footer">
+          <button class="nav-day-btn" id="prevDayBtn" ${d.day === 1 ? "disabled" : ""}>← 이전 Day</button>
+          <button class="nav-day-btn" id="nextDayBtn" ${d.day === 15 ? "disabled" : ""}>다음 Day →</button>
+        </div>
+      `;
+
+      // Bind copy buttons
+      dayContent.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = d.codes[Number(btn.dataset.codeIdx)].code;
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = "복사됨";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = "복사";
+              btn.classList.remove("copied");
+            }, 1400);
+          });
+        });
+      });
+
+      // Bind checklist
+      dayContent.querySelectorAll(".check-row").forEach(row => {
+        const toggle = () => {
+          const k = row.dataset.key;
+          progress[k] = !progress[k];
+          localStorage.setItem(KEY_PROGRESS, JSON.stringify(progress));
+          row.classList.toggle("checked", progress[k]);
+          row.setAttribute("aria-checked", String(progress[k]));
+
+          const ns = getDayStats(d);
+          document.getElementById("dayCheckProgress").textContent = `${ns.done} / ${ns.total} 완료`;
+          document.getElementById("doneStamp").classList.toggle("visible", ns.isComplete);
+          updateGlobalProgress();
+          renderSidebar();
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", e => {
+          if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+        });
+      });
+
+      // Bind notepad
+      const noteEl = document.getElementById("dayNote");
+      noteEl.addEventListener("input", () => {
+        notes[`d${d.day}`] = noteEl.value;
+        localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
+      });
+
+      // Bind prev/next
+      document.getElementById("prevDayBtn").addEventListener("click", () => {
+        if (currentDay > 1) selectDay(currentDay - 1);
+      });
+      document.getElementById("nextDayBtn").addEventListener("click", () => {
+        if (currentDay < 15) selectDay(currentDay + 1);
+      });
+    }
+
+    function selectDay(dayNum) {
+      currentDay = dayNum;
+      localStorage.setItem(KEY_LAST_DAY, String(dayNum));
+      renderSidebar();
+      renderDay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Sidebar toggle
+    document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
+      if (window.innerWidth <= 960) {
+        document.body.classList.toggle("mobile-sidebar-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    // Font Scale
+    function applyScale(scale) {
+      document.documentElement.setAttribute("data-scale", scale);
+      localStorage.setItem(KEY_SCALE, scale);
+      document.querySelectorAll(".scale-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.scale === scale);
+      });
+    }
+    document.querySelectorAll(".scale-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyScale(btn.dataset.scale));
+    });
+    applyScale(localStorage.getItem(KEY_SCALE) || "md");
+
+    // 15-min Debugging Timer
+    let timerSec = 15 * 60;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+    const timerDot = document.getElementById("timerDot");
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggleBtn.textContent = "▶";
+        timerDot.classList.remove("running");
+      } else {
+        if (timerSec <= 0) timerSec = 15 * 60;
+        timerToggleBtn.textContent = "❚❚";
+        timerDot.classList.add("running");
+        timerInterval = setInterval(() => {
+          timerSec--;
+          renderTimer();
+          if (timerSec <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerToggleBtn.textContent = "▶";
+            timerDot.classList.remove("running");
+            showToast("15분 완료! 이제 젬민이에게 물어보거나 검색해 보세요.");
+          }
+        }, 1000);
+      }
+    });
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSec = 15 * 60;
+      timerToggleBtn.textContent = "▶";
+      timerDot.classList.remove("running");
+      renderTimer();
+    });
+
+    // Export / Import / Reset
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), progress, notes };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai-grad-roadmap-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("백업 파일(.json)이 다운로드되었습니다.");
+    });
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.progress) progress = data.progress;
+          if (data.notes) notes = data.notes;
+          localStorage.setItem(KEY_PROGRESS, JSON.stringify(progress));
+          localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
+          updateGlobalProgress();
+          renderSidebar();
+          renderDay();
+          showToast("진도와 메모를 성공적으로 복원했습니다!");
+        } catch {
+          showToast("올바른 백업 JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("모든 체크리스트 진도와 3줄 요약 메모를 초기화할까요?")) return;
+      progress = {};
+      notes = {};
+      localStorage.removeItem(KEY_PROGRESS);
+      localStorage.removeItem(KEY_NOTES);
+      updateGlobalProgress();
+      renderSidebar();
+      renderDay();
+      showToast("초기화되었습니다.");
+    });
+
+    // API Key Modal
+    const apiModal = document.getElementById("apiModal");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const modelSelect = document.getElementById("modelSelect");
+    const apiStatusDot = document.getElementById("apiStatusDot");
+
+    function updateApiIndicator() {
+      const hasKey = !!(localStorage.getItem(KEY_API) || "").trim();
+      apiStatusDot.classList.toggle("ready", hasKey);
+    }
+
+    function openApiModal() {
+      apiKeyInput.value = localStorage.getItem(KEY_API) || "";
+      modelSelect.value = localStorage.getItem(KEY_MODEL) || "gemini-3.5-flash-lite";
+      apiModal.classList.add("open");
+      setTimeout(() => apiKeyInput.focus(), 50);
+    }
+    function closeApiModal() {
+      apiModal.classList.remove("open");
+    }
+
+    document.getElementById("openApiModalBtn").addEventListener("click", openApiModal);
+    document.getElementById("drawerApiBtn").addEventListener("click", openApiModal);
+    document.getElementById("closeApiModalBtn").addEventListener("click", closeApiModal);
+    apiModal.addEventListener("click", e => { if (e.target === apiModal) closeApiModal(); });
+
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      const key = apiKeyInput.value.trim();
+      const model = modelSelect.value;
+      if (key) localStorage.setItem(KEY_API, key);
+      else localStorage.removeItem(KEY_API);
+      localStorage.setItem(KEY_MODEL, model);
+      updateApiIndicator();
+      closeApiModal();
+      showToast(key ? "Gemini API 키가 저장되었습니다." : "API 키가 비워졌습니다.");
+    });
+
+    document.getElementById("removeApiKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(KEY_API);
+      apiKeyInput.value = "";
+      updateApiIndicator();
+      closeApiModal();
+      showToast("API 키를 삭제했습니다.");
+    });
+
+    // Tutor (젬민이) & Drag-to-Ask
+    const askFloatBtn = document.getElementById("askFloatBtn");
+    const tutorDrawer = document.getElementById("tutorDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const quoteBanner = document.getElementById("quoteBanner");
+    const quoteTextEl = document.getElementById("quoteText");
+    const chatMessagesEl = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const chatSendBtn = document.getElementById("chatSendBtn");
+
+    let activeQuote = "";
+    let chatHistory = [];
+    let isAsking = false;
+
+    function openTutor() {
+      tutorDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      if (chatMessagesEl.children.length === 0) {
+        addBotMessage("안녕! AI 대학원 선배 젬민이야. 본문이나 코드에서 헷갈리는 부분을 드래그하거나 아래에 바로 질문해 봐.");
+      }
+    }
+    function closeTutor() {
+      tutorDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("openTutorBtn").addEventListener("click", openTutor);
+    document.getElementById("closeTutorBtn").addEventListener("click", closeTutor);
+    drawerBackdrop.addEventListener("click", closeTutor);
+
+    document.getElementById("clearQuoteBtn").addEventListener("click", () => {
+      activeQuote = "";
+      quoteBanner.classList.remove("visible");
+    });
+
+    document.getElementById("clearChatBtn").addEventListener("click", () => {
+      chatHistory = [];
+      chatMessagesEl.innerHTML = "";
+      addBotMessage("대화를 새로 시작했어! 지금 보고 있는 Day에서 궁금한 게 있으면 편하게 물어봐.");
+    });
+
+    // Detect text selection in main content
+    document.addEventListener("mouseup", () => {
+      setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) {
+          askFloatBtn.classList.remove("visible");
+          return;
+        }
+        const text = sel.toString().trim();
+        if (text.length < 2 || text.length > 600) {
+          askFloatBtn.classList.remove("visible");
+          return;
+        }
+        const anchorNode = sel.anchorNode;
+        const container = anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode;
+        if (!container || !document.getElementById("mainWrap").contains(container)) {
+          askFloatBtn.classList.remove("visible");
+          return;
+        }
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+
+        askFloatBtn.style.left = `${Math.min(Math.max(rect.left + rect.width / 2, 90), window.innerWidth - 90)}px`;
+        askFloatBtn.style.top = `${Math.max(rect.top - 10, 60)}px`;
+        askFloatBtn.dataset.selected = text;
+        askFloatBtn.classList.add("visible");
+      }, 10);
+    });
+
+    document.addEventListener("mousedown", e => {
+      if (!askFloatBtn.contains(e.target)) {
+        askFloatBtn.classList.remove("visible");
+      }
+    });
+
+    askFloatBtn.addEventListener("click", () => {
+      activeQuote = askFloatBtn.dataset.selected || "";
+      askFloatBtn.classList.remove("visible");
+      if (activeQuote) {
+        quoteTextEl.textContent = activeQuote;
+        quoteBanner.classList.add("visible");
+      }
+      openTutor();
+      chatInput.focus();
+    });
+
+    document.querySelectorAll(".chip-btn").forEach(chip => {
+      chip.addEventListener("click", () => {
+        sendToGemmini(chip.dataset.quick);
+      });
+    });
+
+    function addUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.innerHTML = `<div class="msg-label">나</div><div class="msg-bubble">${escapeHtml(text)}</div>`;
+      chatMessagesEl.appendChild(div);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function formatSimpleMarkdown(text) {
+      let html = escapeHtml(text);
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return html;
+    }
+
+    function addBotMessage(text) {
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML = `<div class="msg-label">젬민이</div><div class="msg-bubble">${formatSimpleMarkdown(text)}</div>`;
+      chatMessagesEl.appendChild(div);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      return div;
+    }
+
+    async function sendToGemmini(userText) {
+      if (isAsking) return;
+      const q = (userText || chatInput.value).trim();
+      if (!q) return;
+
+      const apiKey = (localStorage.getItem(KEY_API) || "").trim();
+      if (!apiKey) {
+        const warn = document.createElement("div");
+        warn.className = "api-warn-card";
+        warn.innerHTML = `
+          <div><strong>Gemini API 키가 아직 설정되지 않았어요.</strong><br/>Google AI Studio에서 무료 키를 발급받아 등록하면 바로 질문할 수 있습니다.</div>
+          <button type="button">API 키 설정하기</button>
+        `;
+        warn.querySelector("button").addEventListener("click", openApiModal);
+        chatMessagesEl.appendChild(warn);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        return;
+      }
+
+      const displayPrompt = activeQuote ? `[선택: "${activeQuote.slice(0, 80)}${activeQuote.length > 80 ? "..." : ""}"]\n${q}` : q;
+      addUserMessage(displayPrompt);
+      chatInput.value = "";
+      chatInput.style.height = "auto";
+
+      const d = CURRICULUM.find(x => x.day === currentDay);
+      const systemText = `너는 AI 대학원(LLM 추론 효율화 및 LRM 연구)에 막 입학한 후배를 도와주는 친절하고 명쾌한 대학원 선배 '젬민이'야.
+현재 후배가 공부 중인 커리큘럼은 [Day ${d.day}: ${d.title}] (목표: ${d.goal})이야.
+답변 규칙:
+1. 한국어로 친근하지만 핵심만 정확하게 설명해줘.
+2. 불필요하게 길게 쓰지 말고 3~6문장 또는 짧은 불릿으로 직관적으로 답해줘.
+3. 개념을 설명할 때는 실제 파이토치/vLLM 실험 상황에서 왜 중요한지 한 줄 덧붙여줘.`;
+
+      const fullUserMsg = activeQuote
+        ? `후배가 본문/코드에서 드래그한 내용: "${activeQuote}"\n후배의 질문: ${q}`
+        : q;
+
+      chatHistory.push({ role: "user", parts: [{ text: fullUserMsg }] });
+      activeQuote = "";
+      quoteBanner.classList.remove("visible");
+
+      isAsking = true;
+      chatSendBtn.disabled = true;
+      const loadingEl = addBotMessage("젬민이가 답변을 정리하고 있어요...");
+
+      try {
+        let model = localStorage.getItem(KEY_MODEL) || "gemini-3.5-flash-lite"; if (model.startsWith("gemini-2.5")) { model = "gemini-3.5-flash-lite"; localStorage.setItem(KEY_MODEL, model); }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemText }] },
+            contents: chatHistory.slice(-10),
+            generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "답변을 생성하지 못했어요. 다시 시도해 줄래?";
+        loadingEl.querySelector(".msg-bubble").innerHTML = formatSimpleMarkdown(reply);
+        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+      } catch (err) {
+        chatHistory.pop();
+        loadingEl.querySelector(".msg-bubble").innerHTML =
+          `오류가 발생했어요: <code>${escapeHtml(err.message)}</code><br/>API 키가 올바른지 우측 상단 <strong>API 키</strong> 버튼에서 확인해 주세요.`;
+      } finally {
+        isAsking = false;
+        chatSendBtn.disabled = false;
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+    }
+
+    chatSendBtn.addEventListener("click", () => sendToGemmini());
+    chatInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendToGemmini();
+      }
+    });
+
+    // Init
+    updateApiIndicator();
+    updateGlobalProgress();
+    renderSidebar();
+    renderDay();
+  </script>
+</body>
+</html>
