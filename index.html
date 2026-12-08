@@ -1172,6 +1172,260 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    
+    /* Interactive Code Drill (빈칸 직접 쳐보기) */
+    .drill-card {
+      margin-top: 1.65rem;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #141418;
+      border: 1.5px solid #2E3244;
+    }
+    .drill-card.solved {
+      border-color: var(--success);
+    }
+    .drill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.78rem 1.2rem;
+      background: #1E2028;
+      border-bottom: 1px solid #2E3244;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .drill-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .drill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    .drill-card.solved .drill-badge {
+      background: var(--success);
+    }
+    .drill-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #F4F4F5;
+    }
+    .drill-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .drill-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.34rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid #3F3F46;
+      color: #E4E4E7;
+      background: #27272A;
+      transition: all 0.15s;
+    }
+    .drill-btn:hover { background: #3F3F46; color: #FFFFFF; }
+    .drill-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .drill-btn.primary:hover { background: var(--accent-hover); }
+
+    .drill-body {
+      padding: 1.35rem 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      line-height: 2.05;
+      color: #E4E4E7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .blank-input {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      background: #272730;
+      border: 1.5px solid #525266;
+      border-radius: 6px;
+      padding: 0.14rem 0.5rem;
+      margin: 0 0.12rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .blank-input:focus {
+      border-color: #60A5FA;
+      background: #1F2433;
+      box-shadow: 0 0 0 3px rgba(36, 81, 255, 0.25);
+    }
+    .blank-input.correct {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.18);
+      color: #A7F3D0;
+    }
+    .blank-input.wrong {
+      border-color: #F87171;
+      background: rgba(239, 68, 68, 0.18);
+      color: #FECACA;
+      animation: shakeX 0.28s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .drill-foot {
+      padding: 0.78rem 1.25rem;
+      background: #1A1C23;
+      border-top: 1px solid #2E3244;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: #A1A1AA;
+      flex-wrap: wrap;
+    }
+    .drill-feedback.ok { color: #34D399; font-weight: 600; }
+    .drill-feedback.err { color: #FCA5A5; font-weight: 600; }
+    .drill-hint-box {
+      display: none;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background: #232634;
+      border-left: 3px solid #60A5FA;
+      border-radius: 6px;
+      color: #D4D4D8;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: normal;
+      font-family: var(--font-sans);
+    }
+    .drill-hint-box.visible { display: block; }
+
+    /* Concept Quiz (03 이해도 퀴즈) */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.45rem;
+    }
+    @media (max-width: 1180px) {
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1.35rem 1.4rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .quiz-card.answered-correct {
+      border-color: #A7F3D0;
+      background: #FBFFFD;
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+    .quiz-q-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .quiz-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .quiz-status.ok { color: var(--success); }
+    .quiz-status.err { color: var(--danger); }
+
+    .quiz-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 0.95rem;
+      word-break: keep-all;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      background: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: all 0.14s;
+      word-break: keep-all;
+    }
+    .quiz-opt:hover {
+      border-color: var(--accent);
+      background: #F8FAFF;
+      color: var(--ink);
+    }
+    .quiz-opt-idx {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 0.08rem;
+      flex-shrink: 0;
+    }
+    .quiz-opt.is-correct {
+      border-color: var(--success);
+      background: #ECFDF5;
+      color: #065F46;
+      font-weight: 600;
+    }
+    .quiz-opt.is-correct .quiz-opt-idx { color: var(--success); }
+    .quiz-opt.is-wrong {
+      border-color: #FCA5A5;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+    .quiz-opt.is-wrong .quiz-opt-idx { color: var(--danger); }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 0.4rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: #F9FAFB;
+      border-left: 3px solid var(--accent);
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .quiz-explain.visible { display: block; }
+    .quiz-explain.ok { border-left-color: var(--success); background: #F0FDF4; }
+    .quiz-explain.err { border-left-color: var(--danger); background: #FEF2F2; }
+
     /* Responsive */
     @media (max-width: 1180px) {
       .concepts-grid { grid-template-columns: 1fr; gap: 1.8rem; }
@@ -2128,9 +2382,782 @@ print("Saved results/token_comparison.png")`
       }
     ];
 
+    const INTERACTIVE_DATA = {
+  "1": {
+    "drill": {
+      "title": "직접 쳐보기 · tmux 세션 생성 & 안전한 프로세스 종료",
+      "template": "# 1) exp1 이름의 새 tmux 세션 생성\n{{0}} new -s exp1\n\n# 2) 내 계정 파이썬 프로세스 확인 후 정상 종료 요청\nps aux | grep python | grep $USER\nkill {{1}} 12345\n\n# 3) GPU 상태 1초마다 실시간 확인\nwatch -n 1 {{2}}",
+      "blanks": [
+        {
+          "answers": [
+            "tmux"
+          ],
+          "placeholder": "가상터미널",
+          "hint": "노트북을 덮어도 서버 작업을 유지하는 가상 터미널 도구 이름(4글자)"
+        },
+        {
+          "answers": [
+            "-TERM",
+            "-15",
+            "-SIGTERM"
+          ],
+          "placeholder": "종료신호",
+          "hint": "강제 종료(-9) 대신 먼저 보내야 하는 정상 종료 신호 (예: -TERM)"
+        },
+        {
+          "answers": [
+            "nvidia-smi"
+          ],
+          "placeholder": "GPU명령어",
+          "hint": "NVIDIA GPU 메모리와 사용률을 확인하는 명령어"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "공유 GPU 서버에서 내 파이썬 실험이 멈췄을 때 가장 먼저 해야 할 올바른 순서는?",
+        "options": [
+          "바로 kill -9 로 모든 파이썬 프로세스를 강제 종료한다.",
+          "ps/htop에서 내 계정(USER)의 PID를 확인한 뒤 kill -TERM을 먼저 보낸다.",
+          "SSH 창을 그냥 닫으면 서버 프로세스도 깔끔하게 정리된다."
+        ],
+        "answer": 1,
+        "explain": "공유 서버에서는 다른 사람 프로세스를 건드리지 않도록 본인 USER의 PID를 먼저 확인하고, GPU 메모리 정리를 위해 kill -TERM을 우선 사용해야 합니다."
+      },
+      {
+        "q": "tmux 세션 안에서 학습을 돌린 뒤, 작업을 살려둔 채 세션 밖으로 나오는(Detach) 단축키는?",
+        "options": [
+          "Ctrl + c",
+          "Ctrl + b 누르고 뗀 뒤, d",
+          "Ctrl + d"
+        ],
+        "answer": 1,
+        "explain": "Ctrl+c는 실행 중인 프로세스를 중단하고, Ctrl+d는 세션 자체를 종료합니다. Detach는 프리픽스(Ctrl+b) 후 d입니다."
+      }
+    ]
+  },
+  "2": {
+    "drill": {
+      "title": "직접 쳐보기 · Conda 환경 분리 & 로그 동시 저장",
+      "template": "# 1) python 3.10 기반 study_llm 환경 생성\nconda {{0}} -n study_llm python=3.10 -y\n\n# 2) 표준출력+에러를 화면과 run.log 파일에 동시에 저장\npython run.py {{1}} | {{2}} run.log\n\n# 3) 전체 디스크 여유 공간 확인\n{{3}} -h",
+      "blanks": [
+        {
+          "answers": [
+            "create"
+          ],
+          "placeholder": "생성명령",
+          "hint": "conda 새 환경을 만드는 서브커맨드"
+        },
+        {
+          "answers": [
+            "2>&1"
+          ],
+          "placeholder": "에러리다이렉트",
+          "hint": "표준에러(2)를 표준출력(1)으로 합치는 리다이렉션 문법"
+        },
+        {
+          "answers": [
+            "tee"
+          ],
+          "placeholder": "동시출력",
+          "hint": "터미널 화면과 파일 양쪽에 동시에 출력해 주는 리눅스 명령어"
+        },
+        {
+          "answers": [
+            "df"
+          ],
+          "placeholder": "디스크확인",
+          "hint": "disk free의 약자 (2글자)"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "연구실 서버에서 내 홈 디렉토리 용량이 갑자기 100GB 넘게 차올랐을 때 가장 먼저 의심해 봐야 할 폴더는?",
+        "options": [
+          "~/.ssh",
+          "~/.cache/huggingface",
+          "/tmp"
+        ],
+        "answer": 1,
+        "explain": "Hugging Face에서 모델 가중치와 데이터셋을 내려받으면 기본적으로 ~/.cache/huggingface에 쌓이므로, HF_HOME 환경변수로 공용 디스크에 옮겨두는 것이 좋습니다."
+      },
+      {
+        "q": "프로젝트마다 별도 Conda 환경을 만들고 pip freeze > requirements.txt를 남기는 가장 큰 이유는?",
+        "options": [
+          "GPU 연산 속도가 빨라지기 때문이다.",
+          "패키지 버전 충돌을 막고, 나중에 동일한 실험 환경을 재현하기 위해서다.",
+          "Conda base 환경에서는 PyTorch 설치가 불가능하기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "vLLM, PyTorch, Transformers는 버전 의존성이 민감해 환경을 분리하고 스냅샷을 남겨야 재현성이 보장됩니다."
+      }
+    ]
+  },
+  "3": {
+    "drill": {
+      "title": "직접 쳐보기 · Chat Template 적용 & 배치 추론 패딩",
+      "template": "# 1) 특수 토큰이 잘 들어갔는지 문자열로 먼저 눈으로 확인\nprompt = tok.{{0}}(messages, tokenize={{1}}, add_generation_prompt=True)\n\n# 2) Decoder-only 배치 추론을 위한 패딩 방향 설정\ntok.{{2}} = \"left\"",
+      "blanks": [
+        {
+          "answers": [
+            "apply_chat_template"
+          ],
+          "placeholder": "템플릿메서드",
+          "hint": "messages 리스트를 모델 전용 프롬프트 형식으로 바꿔주는 토크나이저 메서드"
+        },
+        {
+          "answers": [
+            "False"
+          ],
+          "placeholder": "토큰화여부",
+          "hint": "숫자 ID 대신 사람이 읽을 수 있는 문자열로 확인하려면 True / False 중?"
+        },
+        {
+          "answers": [
+            "padding_side"
+          ],
+          "placeholder": "패딩방향속성",
+          "hint": "왼쪽/오른쪽 패딩을 지정하는 tokenizer 속성명"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "Decoder-only 모델의 배치 추론(Batch Generation)에서 왼쪽 패딩(padding_side='left')을 주로 쓰는 이유는?",
+        "options": [
+          "오른쪽 패딩은 PyTorch에서 에러가 나기 때문이다.",
+          "모든 샘플의 실제 마지막 토큰이 오른쪽 끝에 정렬되어야 마지막 위치 Logits로 다음 토큰을 이어서 생성할 수 있기 때문이다.",
+          "왼쪽 패딩을 써야 토크나이저 속도가 2배 빨라지기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "배치 추론은 시퀀스의 마지막 위치(-1)에서 다음 토큰을 예측하므로, 실제 문장 끝이 오른쪽 끝에 나란히 맞춰져야 합니다."
+      },
+      {
+        "q": "다음 중 패딩에 대한 설명으로 올바른 것은?",
+        "options": [
+          "Causal LM은 학습이든 추론이든 무조건 왼쪽 패딩만 써야 한다.",
+          "배치 추론에서는 왼쪽 패딩을 많이 쓰지만, 학습에서는 오른쪽 패딩을 쓰는 경우도 일반적이다.",
+          "attention_mask가 있으면 패딩 방향은 추론에서도 전혀 상관없다."
+        ],
+        "answer": 1,
+        "explain": "학습에서는 각 토큰 위치마다 병렬로 loss를 계산하므로 오른쪽 패딩도 흔히 사용합니다."
+      }
+    ]
+  },
+  "4": {
+    "drill": {
+      "title": "직접 쳐보기 · Tensor Shape과 다음 토큰 예측",
+      "template": "# 1) 추론 시 불필요한 그래프 저장을 막아 메모리 절약\nwith torch.{{0}}():\n    out = model(**inputs)\n\n# 2) 첫 번째 샘플의 '마지막 토큰 위치'에서 가장 점수 높은 토큰 ID 추출\nnext_id = out.{{1}}[0, {{2}}, :].{{3}}().item()",
+      "blanks": [
+        {
+          "answers": [
+            "no_grad",
+            "inference_mode"
+          ],
+          "placeholder": "그래프비활성",
+          "hint": "역전파용 gradient 계산을 끄는 컨텍스트 매니저 (no_grad 또는 inference_mode)"
+        },
+        {
+          "answers": [
+            "logits"
+          ],
+          "placeholder": "출력속성",
+          "hint": "(Batch, Seq_len, Vocab_size) 모양을 가지는 모델 출력 필드"
+        },
+        {
+          "answers": [
+            "-1"
+          ],
+          "placeholder": "마지막인덱스",
+          "hint": "파이썬에서 시퀀스의 맨 마지막 위치를 뜻하는 음수 인덱스"
+        },
+        {
+          "answers": [
+            "argmax"
+          ],
+          "placeholder": "최대인덱스",
+          "hint": "가장 큰 값의 인덱스(토큰 ID)를 반환하는 텐서 메서드"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "배치 크기 B=2, 시퀀스 길이 S=10, 어휘 크기 V=151936인 모델의 outputs.logits shape은?",
+        "options": [
+          "(2, 10)",
+          "(2, 10, 151936)",
+          "(2, 151936, 10)"
+        ],
+        "answer": 1,
+        "explain": "LM Head를 통과하면 각 배치(B)의 각 토큰 위치(S)마다 전체 어휘 사전(V) 크기의 점수가 출력됩니다."
+      },
+      {
+        "q": "out.logits[0, -1, :]가 의미하는 것은?",
+        "options": [
+          "첫 번째 샘플의 첫 번째 토큰 임베딩 벡터",
+          "첫 번째 샘플의 마지막 토큰 위치에서 예측한 다음 토큰의 어휘별 점수",
+          "모델 전체의 평균 Loss 값"
+        ],
+        "answer": 1,
+        "explain": "0은 첫 번째 배치 샘플, -1은 시퀀스의 마지막 토큰 위치, :는 전체 Vocab에 대한 점수 분포입니다."
+      }
+    ]
+  },
+  "5": {
+    "drill": {
+      "title": "직접 쳐보기 · labels 마스킹 & 기본 학습 루프 순서",
+      "template": "# 1) 앞쪽 프롬프트 5토큰은 Loss 계산에서 무시하도록 마스킹\nlabels[:, :5] = {{0}}\n\n# 2) 학습 1스텝의 정석 순서\noptimizer.{{1}}()\noutputs = model(input_ids=ids, {{2}}=labels)\noutputs.loss.{{3}}()\noptimizer.step()",
+      "blanks": [
+        {
+          "answers": [
+            "-100"
+          ],
+          "placeholder": "무시값",
+          "hint": "PyTorch CrossEntropyLoss의 기본 ignore_index 값"
+        },
+        {
+          "answers": [
+            "zero_grad"
+          ],
+          "placeholder": "기울기초기화",
+          "hint": "이전 스텝의 gradient가 누적되지 않게 0으로 비우는 메서드"
+        },
+        {
+          "answers": [
+            "labels"
+          ],
+          "placeholder": "정답인자",
+          "hint": "Hugging Face 모델이 내부적으로 loss를 계산하려면 넘겨줘야 하는 키워드 인자"
+        },
+        {
+          "answers": [
+            "backward"
+          ],
+          "placeholder": "역전파",
+          "hint": "Loss로부터 각 파라미터의 기울기(grad)를 계산하는 메서드"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "Hugging Face Causal LM을 호출할 때 outputs.loss가 None이 아니라 정상 숫자로 나오려면 무엇을 전달해야 할까?",
+        "options": [
+          "attention_mask만 넘기면 자동 계산된다.",
+          "labels 인자를 함께 전달해야 한다.",
+          "use_cache=False를 넘겨야 한다."
+        ],
+        "answer": 1,
+        "explain": "labels가 전달되어야 모델 내부의 CrossEntropyLoss가 계산되어 outputs.loss에 담깁니다."
+      },
+      {
+        "q": "학습 루프에서 optimizer.zero_grad()를 빼먹으면 어떤 일이 벌어질까?",
+        "options": [
+          "문법 에러가 즉시 발생한다.",
+          "이전 스텝의 Gradient가 계속 누적(accumulate)되어 학습이 망가진다.",
+          "모델 가중치가 매 스텝 0으로 초기화된다."
+        ],
+        "answer": 1,
+        "explain": "PyTorch는 기본적으로 backward() 시 기존 .grad에 값을 더하므로(Gradient Accumulation 용도), 매 스텝 초기화가 필요합니다."
+      }
+    ]
+  },
+  "6": {
+    "drill": {
+      "title": "직접 쳐보기 · BF16 로드 & GPU 메모리 측정",
+      "template": "# 1) RTX 4090 표준 정밀도(BF16)로 모델 로드\nmodel = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.{{0}})\n\n# 2) 현재 GPU에 할당된 메모리(GB) 확인 및 캐시 비우기\ngb = torch.cuda.{{1}}() / (1024 ** 3)\ntorch.cuda.{{2}}()",
+      "blanks": [
+        {
+          "answers": [
+            "bfloat16"
+          ],
+          "placeholder": "정밀도",
+          "hint": "FP32와 같은 지수 범위를 가지는 16비트 부동소수점 타입"
+        },
+        {
+          "answers": [
+            "memory_allocated"
+          ],
+          "placeholder": "메모리함수",
+          "hint": "현재 텐서들이 실제로 점유 중인 바이트 수를 반환하는 torch.cuda 함수"
+        },
+        {
+          "answers": [
+            "empty_cache"
+          ],
+          "placeholder": "캐시비우기",
+          "hint": "PyTorch 캐시 할당자가 쥐고 있는 미사용 VRAM을 비우는 함수"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "7B(70억) 파라미터 모델을 BF16(2바이트)으로 로드할 때, 순수 모델 가중치만 차지하는 VRAM은 대략 얼마일까?",
+        "options": [
+          "약 3.5 GB",
+          "약 14 GB",
+          "약 28 GB"
+        ],
+        "answer": 1,
+        "explain": "7 × 10^9 × 2 bytes ≈ 14GB입니다. 실제 추론 시에는 여기에 KV Cache와 CUDA 오버헤드가 추가됩니다."
+      },
+      {
+        "q": "최신 GPU에서 FP16보다 BF16을 더 선호하는 핵심 이유는?",
+        "options": [
+          "메모리를 FP16의 절반(1바이트)만 쓰기 때문이다.",
+          "FP32와 동일한 지수(Exponent) 표현 범위를 가져 Overflow/NaN이 훨씬 덜 발생하기 때문이다.",
+          "BF16은 CPU에서만 돌아가기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "BF16은 소수부 정밀도를 조금 양보하는 대신 표현 가능한 숫자 범위(Dynamic Range)를 FP32와 똑같이 유지해 수치적으로 매우 안정적입니다."
+      }
+    ]
+  },
+  "7": {
+    "drill": {
+      "title": "직접 쳐보기 · 정확한 GPU 시간 측정 & KV Cache 비교",
+      "template": "# 1) GPU 비동기 연산이 끝날 때까지 대기한 뒤 시간 측정\ntorch.cuda.{{0}}()\nt0 = time.perf_counter()\nout = model.generate(**inputs, max_new_tokens=200, {{1}}=True)\ntorch.cuda.{{2}}()",
+      "blanks": [
+        {
+          "answers": [
+            "synchronize"
+          ],
+          "placeholder": "동기화함수",
+          "hint": "CPU가 GPU 커널 완료를 기다리게 하는 torch.cuda 함수"
+        },
+        {
+          "answers": [
+            "use_cache"
+          ],
+          "placeholder": "캐시옵션",
+          "hint": "KV Cache 사용 여부를 켜고 끄는 generate() 파라미터"
+        },
+        {
+          "answers": [
+            "synchronize"
+          ],
+          "placeholder": "동기화함수",
+          "hint": "끝나는 시점에도 동일하게 GPU 연산 완료를 기다려야 합니다"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "LLM 추론의 Prefill 단계와 Decode 단계의 병목 특성으로 올바른 짝은?",
+        "options": [
+          "Prefill: 메모리 대역폭 병목 / Decode: 연산 병목",
+          "Prefill: 연산(Compute) 병목 / Decode: 메모리 대역폭(Memory-bandwidth) 병목",
+          "둘 다 CPU 병목이다."
+        ],
+        "answer": 1,
+        "explain": "Prefill은 입력 토큰 전체를 한 번에 행렬곱해 Compute-bound이고, Decode는 토큰 1개 만들 때마다 가중치와 KV Cache를 읽어와 Memory-bound입니다."
+      },
+      {
+        "q": "GPU 추론 시간을 잴 때 time.perf_counter() 앞뒤에 torch.cuda.synchronize()를 안 넣으면 생기는 문제는?",
+        "options": [
+          "코드가 실행되지 않고 에러가 난다.",
+          "GPU 연산이 끝나기도 전에 CPU 타이머가 멈춰 실제보다 훨씬 짧게(잘못) 측정된다.",
+          "KV Cache가 자동으로 꺼진다."
+        ],
+        "answer": 1,
+        "explain": "PyTorch CUDA 호출은 비동기(Asynchronous)이므로, synchronize() 없이는 커널 '실행 요청' 시간만 재게 됩니다."
+      }
+    ]
+  },
+  "8": {
+    "drill": {
+      "title": "직접 쳐보기 · vLLM 엔진 초기화 및 OOM 제어 파라미터",
+      "template": "from vllm import LLM, SamplingParams\n\nllm = LLM(\n    model=\"Qwen/Qwen2.5-1.5B-Instruct\",\n    {{0}}=0.80,   # VRAM 예약 비율\n    {{1}}=4096,   # 최대 시퀀스 길이 제한\n    {{2}}=64,     # 동시 처리 요청 수 제한\n)",
+      "blanks": [
+        {
+          "answers": [
+            "gpu_memory_utilization"
+          ],
+          "placeholder": "메모리비율",
+          "hint": "vLLM이 사용할 GPU 메모리 비율(기본 0.9)"
+        },
+        {
+          "answers": [
+            "max_model_len"
+          ],
+          "placeholder": "최대길이",
+          "hint": "입력+출력 최대 컨텍스트 길이를 제한하는 파라미터"
+        },
+        {
+          "answers": [
+            "max_num_seqs"
+          ],
+          "placeholder": "동시요청수",
+          "hint": "한 이터레이션에 동시에 처리할 최대 시퀀스 개수"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "vLLM이 여러 요청의 길이가 다를 때도 GPU를 놀리지 않고 높은 처리량을 내는 핵심 스케줄링 기법은?",
+        "options": [
+          "Static Padding",
+          "Continuous Batching",
+          "Gradient Checkpointing"
+        ],
+        "answer": 1,
+        "explain": "Continuous Batching은 먼저 끝난 요청 자리에 즉시 새 요청을 투입해 긴 문장을 기다리는 낭비를 없앱니다."
+      },
+      {
+        "q": "24GB GPU에서 vLLM을 띄웠는데 KV Cache 메모리 부족(OOM) 에러가 났다. 가장 효과적인 1차 조치는?",
+        "options": [
+          "temperature를 0.0으로 바꾼다.",
+          "max_model_len을 실제로 필요한 길이(예: 4096)로 낮추고 max_num_seqs를 줄인다.",
+          "top_p를 1.0으로 올린다."
+        ],
+        "answer": 1,
+        "explain": "모델이 지원하는 최대 길이(예: 32K~128K) 그대로 KV Cache를 잡으려다 OOM이 나는 경우가 가장 많으므로 max_model_len 조정이 핵심입니다."
+      }
+    ]
+  },
+  "9": {
+    "drill": {
+      "title": "직접 쳐보기 · vLLM 중단 조건(stop) & 중단 이유 확인",
+      "template": "params = SamplingParams(\n    {{0}}=0.0,               # 결정적(Greedy) 디코딩\n    max_tokens=512,\n    {{1}}=[\"</think>\"],      # 이 문자열이 나오면 즉시 중단\n)\n# 중단 이유('stop' vs 'length') 확인\nprint(output.outputs[0].{{2}})",
+      "blanks": [
+        {
+          "answers": [
+            "temperature"
+          ],
+          "placeholder": "온도파라미터",
+          "hint": "0.0이면 Greedy, 높을수록 다양한 토큰을 샘플링하는 파라미터"
+        },
+        {
+          "answers": [
+            "stop"
+          ],
+          "placeholder": "중단문자열옵션",
+          "hint": "특정 문자열 리스트가 생성되면 즉시 멈추게 하는 SamplingParams 인자"
+        },
+        {
+          "answers": [
+            "finish_reason"
+          ],
+          "placeholder": "중단이유필드",
+          "hint": "정상 종료(stop)인지 길이 제한 잘림(length)인지 알려주는 속성"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "LRM 추론 효율화 실험에서 결과 JSONL에 finish_reason('stop' vs 'length')을 꼭 기록해야 하는 이유는?",
+        "options": [
+          "파일 용량을 늘리기 위해서다.",
+          "모델이 스스로 답을 끝낸 것인지, max_tokens 제한에 걸려 중간에 강제로 잘린 것인지 구분해야 오답 원인을 분석할 수 있기 때문이다.",
+          "vLLM이 finish_reason을 출력하지 않으면 실행이 안 되기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "정확도가 떨어졌을 때 '추론 실패'인지 '토큰 예산 부족으로 인한 잘림(length)'인지 구분하는 가장 기본 지표입니다."
+      },
+      {
+        "q": "Baseline 벤치마크 평가에서 재현성 있는 결정적(Deterministic) 출력을 얻고 싶을 때 보통 설정하는 값은?",
+        "options": [
+          "temperature = 0.0",
+          "temperature = 1.5",
+          "top_p = 0.1, temperature = 2.0"
+        ],
+        "answer": 0,
+        "explain": "temperature=0.0은 매 스텝 확률이 가장 높은 토큰을 선택하는 Greedy Decoding으로 동작합니다."
+      }
+    ]
+  },
+  "10": {
+    "drill": {
+      "title": "직접 쳐보기 · 멀티 GPU 지정 & Tensor Parallelism",
+      "template": "# 1) 0번과 1번 GPU만 보이도록 환경변수 지정\n{{0}}=0,1 python bench.py\n\n# 2) vLLM에서 2장 GPU에 모델 행렬을 쪼개 올리기\nllm = LLM(model=model_id, {{1}}=2)",
+      "blanks": [
+        {
+          "answers": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "placeholder": "GPU환경변수",
+          "hint": "프로세스에 노출할 GPU 번호를 지정하는 대표적인 CUDA 환경변수"
+        },
+        {
+          "answers": [
+            "tensor_parallel_size"
+          ],
+          "placeholder": "TP크기옵션",
+          "hint": "모델을 몇 장의 GPU에 병렬로 쪼갤지 정하는 vLLM 인자"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "RTX 4090(24GB)이 2장 있고, 7B 모델(BF16 ≈ 14GB)로 데이터셋 1,000개를 오프라인 평가하려 한다. 일반적으로 더 빠른 방식은?",
+        "options": [
+          "무조건 tensor_parallel_size=2로 모델을 쪼개서 돌린다.",
+          "GPU 0과 GPU 1에 각각 모델을 1개씩 띄우고 데이터를 500개씩 나눠 돌린다(Data Parallel).",
+          "GPU 1장은 놀리고 1장만 쓰는 게 제일 빠르다."
+        ],
+        "answer": 1,
+        "explain": "단일 GPU에 여유롭게 올라가는 모델이라면 GPU 간 All-Reduce 통신 비용이 드는 TP보다 데이터를 반으로 나누는 Data Parallel이 Throughput 면에서 유리합니다."
+      },
+      {
+        "q": "vLLM에서 Batch Size를 1 → 64로 키울 때 일반적으로 나타나는 변화는?",
+        "options": [
+          "Throughput과 개별 Latency 모두 감소한다.",
+          "전체 Throughput(tok/s)은 크게 증가하지만, 요청당 개별 Latency도 조금씩 늘어난다.",
+          "Batch Size는 Throughput에 전혀 영향을 주지 않는다."
+        ],
+        "answer": 1,
+        "explain": "배치를 키우면 GPU 연산 효율이 높아져 초당 총 토큰 수(Throughput)는 크게 늘지만, 한 번에 처리할 계산량이 늘어 개별 응답 시간(Latency)은 소폭 증가합니다."
+      }
+    ]
+  },
+  "11": {
+    "drill": {
+      "title": "직접 쳐보기 · Git Commit 해시 추출 & PyTorch Seed 고정",
+      "template": "# 1) 현재 실험 코드의 Git Commit 해시를 가져오는 명령어\ngit {{0}} HEAD\n\n# 2) PyTorch CPU & 모든 GPU 시드 고정\ntorch.{{1}}(seed)\ntorch.cuda.{{2}}(seed)",
+      "blanks": [
+        {
+          "answers": [
+            "rev-parse"
+          ],
+          "placeholder": "git서브명령",
+          "hint": "HEAD가 가리키는 커밋 해시 문자열을 출력하는 git 서브커맨드"
+        },
+        {
+          "answers": [
+            "manual_seed"
+          ],
+          "placeholder": "CPU시드",
+          "hint": "PyTorch 기본 난수 시드 설정 함수"
+        },
+        {
+          "answers": [
+            "manual_seed_all"
+          ],
+          "placeholder": "전체GPU시드",
+          "hint": "모든 CUDA 디바이스의 시드를 한 번에 고정하는 함수"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "실험 결과 폴더에 meta.json을 자동 저장할 때 꼭 포함해야 하는 재현성 3요소가 아닌 것은?",
+        "options": [
+          "실행 당시의 Git Commit 해시",
+          "사용된 하이퍼파라미터(args/config)와 Random Seed",
+          "내 노트북의 배터리 잔량"
+        ],
+        "answer": 2,
+        "explain": "코드 상태(Git commit), 설정(Config), 난수(Seed) 3가지만 남아 있으면 몇 달 뒤에도 똑같은 조건으로 실험을 재현할 수 있습니다."
+      },
+      {
+        "q": "실험 설정을 코드에서 분리할 때, 처음부터 가장 가볍고 실용적으로 시작하기 좋은 파이썬 표준 도구는?",
+        "options": [
+          "argparse",
+          "Kubernetes Helm Chart",
+          "코드 안에 직접 주석으로 적어두기"
+        ],
+        "answer": 0,
+        "explain": "처음에는 파이썬 기본 argparse로 핵심 인자를 분리하는 것부터 익히고, 설정이 매우 복잡해질 때 YAML/Hydra를 도입해도 늦지 않습니다."
+      }
+    ]
+  },
+  "12": {
+    "drill": {
+      "title": "직접 쳐보기 · JSONL 읽기 & 저장 핵심 옵션",
+      "template": "# 1) Pandas로 JSONL 파일을 한 줄로 불러오기\ndf = pd.read_json(\"outputs.jsonl\", {{0}}=True)\n\n# 2) 한글이 깨지지 않게(\\uXXXX 방지) JSON 문자열 만들기\nline = json.dumps(record, {{1}}=False)",
+      "blanks": [
+        {
+          "answers": [
+            "lines"
+          ],
+          "placeholder": "줄단위옵션",
+          "hint": "JSON Lines 포맷을 읽을 때 True로 넘겨야 하는 pandas 인자"
+        },
+        {
+          "answers": [
+            "ensure_ascii"
+          ],
+          "placeholder": "한글보존옵션",
+          "hint": "한글을 유니코드 이스케이프 없이 그대로 저장하려면 False로 주는 json.dumps 인자"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "추론 스크립트(infer.py)와 평가 스크립트(eval.py)를 반드시 분리해야 하는 가장 현실적인 이유는?",
+        "options": [
+          "파일이 2개여야 Git에 올라가기 때문이다.",
+          "정답 파싱(Parsing) 규칙을 수정할 때마다 비싼 GPU 추론을 처음부터 다시 돌리지 않기 위해서다.",
+          "eval.py는 GPU가 있어야만 실행되기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "모델 원문(response)을 JSONL로 저장해 두면 파싱 버그를 고친 뒤 CPU에서 1초 만에 재채점할 수 있습니다."
+      },
+      {
+        "q": "일반 JSON 배열([ ... ]) 대신 한 줄당 하나의 JSON 객체를 쓰는 JSONL 포맷이 LLM 실험에 유리한 이유는?",
+        "options": [
+          "샘플이 끝날 때마다 한 줄씩 append할 수 있어, 중간에 서버가 꺼져도 이전 결과가 안전하게 남는다.",
+          "JSONL은 텍스트가 아니라 바이너리 압축 포맷이기 때문이다.",
+          "JSONL은 숫자만 저장할 수 있기 때문이다."
+        ],
+        "answer": 0,
+        "explain": "장시간 추론 중 중단되어도 이미 기록된 줄은 손상되지 않으며, 스트리밍/이어하기(resume) 구현도 훨씬 쉽습니다."
+      }
+    ]
+  },
+  "13": {
+    "drill": {
+      "title": "직접 쳐보기 · Pandas로 오답 중 토큰 낭비 Top 5 뽑기",
+      "template": "# 1) 정확도(%)와 finish_reason 분포 확인\nacc = df[\"is_correct\"].{{0}}() * 100\nprint(df[\"finish_reason\"].{{1}}())\n\n# 2) 오답(~is_correct) 중 생성 토큰이 가장 많은 상위 5개 정렬\nworst = df[~df[\"is_correct\"]].{{2}}(\"generated_tokens\", ascending=False).head(5)",
+      "blanks": [
+        {
+          "answers": [
+            "mean"
+          ],
+          "placeholder": "평균메서드",
+          "hint": "Boolean 컬럼(True=1, False=0)의 평균을 구하면 정확도가 됩니다"
+        },
+        {
+          "answers": [
+            "value_counts"
+          ],
+          "placeholder": "빈도집계",
+          "hint": "stop과 length가 각각 몇 번 나왔는지 세어주는 pandas 메서드"
+        },
+        {
+          "answers": [
+            "sort_values"
+          ],
+          "placeholder": "정렬메서드",
+          "hint": "특정 컬럼 기준으로 DataFrame을 정렬하는 메서드"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "Baseline 실험이 끝난 직후, 다음 개선 아이디어를 얻기 위해 가장 먼저 해야 할 일은?",
+        "options": [
+          "정확도 숫자만 보고 바로 더 큰 모델로 갈아탄다.",
+          "틀린 문제 10개와 토큰을 가장 많이 쓴 문제 10개의 실제 출력(response)을 직접 눈으로 읽어본다.",
+          "학습률(lr)을 무작위로 바꿔본다."
+        ],
+        "answer": 1,
+        "explain": "실제 텍스트를 읽어보는 Error Analysis를 해야 '반복 루프', '과도한 재검증', '파싱 오류' 같은 구체적인 가설이 나옵니다."
+      },
+      {
+        "q": "생성 토큰 수의 평균(mean)과 함께 중앙값(median)을 같이 확인하면 좋은 이유는?",
+        "options": [
+          "소수의 무한 반복(length 잘림) 이상치 때문에 평균만 보면 전체적인 토큰 사용량이 왜곡될 수 있기 때문이다.",
+          "평균은 Pandas에서 계산이 너무 느리기 때문이다.",
+          "중앙값이 항상 평균보다 크기 때문이다."
+        ],
+        "answer": 0,
+        "explain": "LLM 생성 길이는 꼬리가 긴(Right-skewed) 분포가 많아 평균과 중앙값을 함께 봐야 분포를 정확히 파악할 수 있습니다."
+      }
+    ]
+  },
+  "14": {
+    "drill": {
+      "title": "직접 쳐보기 · 통제된 변인(Controlled Experiment) 실행",
+      "template": "# Baseline과 모델·시드·최대길이는 100% 고정하고 변수 1개만 변경\npython infer.py \\\n  --model Qwen/Qwen2.5-1.5B-Instruct \\\n  --{{0}} 42 \\\n  --prompt_style concise \\\n  --{{1}} results/exp02_concise",
+      "blanks": [
+        {
+          "answers": [
+            "seed"
+          ],
+          "placeholder": "시드인자",
+          "hint": "무작위성을 통제하기 위해 Baseline과 동일하게 맞추는 인자"
+        },
+        {
+          "answers": [
+            "out_dir"
+          ],
+          "placeholder": "출력폴더인자",
+          "hint": "Baseline 결과를 덮어쓰지 않도록 별도 폴더를 지정하는 인자"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "대조 실험을 설계할 때 'One-Variable-at-a-Time(한 번에 변수 하나)' 원칙을 지켜야 하는 이유는?",
+        "options": [
+          "변수를 2개 이상 바꾸면 파이썬 argparse가 에러를 낸다.",
+          "성능이나 토큰 수가 변했을 때 정확히 어떤 요인 때문인지 인과관계를 증명할 수 있기 때문이다.",
+          "GPU 메모리를 절약하기 위해서다."
+        ],
+        "answer": 1,
+        "explain": "프롬프트와 디코딩 설정을 동시에 바꾸면 어떤 변화가 효과를 냈는지 알 수 없어 논문에 쓸 수 없는 실험이 됩니다."
+      },
+      {
+        "q": "대조 실험 결과를 저장할 때 가장 안전한 폴더 관리 습관은?",
+        "options": [
+          "Baseline 폴더(results/exp01_baseline)에 그대로 덮어쓴다.",
+          "실험 조건이 드러나는 새 폴더(예: results/exp02_concise)에 meta.json과 outputs.jsonl을 따로 저장한다.",
+          "터미널 출력만 캡처해 두고 파일은 지운다."
+        ],
+        "answer": 1,
+        "explain": "실험별로 독립된 폴더에 meta.json과 outputs.jsonl을 남겨야 언제든 스크립트로 정량 비교가 가능합니다."
+      }
+    ]
+  },
+  "15": {
+    "drill": {
+      "title": "직접 쳐보기 · 토큰 절감률 계산 & 비교 그래프 저장",
+      "template": "# 1) Baseline(b) 대비 Concise(c)의 평균 토큰 절감률(%)\ntok_save = (1 - c[\"generated_tokens\"].mean() / b[\"generated_tokens\"].{{0}}()) * 100\n\n# 2) 두 실험의 토큰 분포를 겹쳐 히스토그램으로 그리고 파일로 저장\nplt.{{1}}(b[\"generated_tokens\"], bins=25, alpha=0.55, label=\"Baseline\")\nplt.{{2}}(\"results/token_comparison.png\", dpi=150)",
+      "blanks": [
+        {
+          "answers": [
+            "mean"
+          ],
+          "placeholder": "평균",
+          "hint": "Baseline의 평균 생성 토큰 수로 나눠야 합니다"
+        },
+        {
+          "answers": [
+            "hist"
+          ],
+          "placeholder": "히스토그램",
+          "hint": "분포를 막대 그래프로 그리는 matplotlib.pyplot 함수"
+        },
+        {
+          "answers": [
+            "savefig"
+          ],
+          "placeholder": "이미지저장",
+          "hint": "그래프를 PNG 파일로 저장하는 matplotlib.pyplot 함수"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "대조 실험 결과가 내 가설과 다르게 Baseline보다 정확도가 떨어졌을 때, 연구자로서 가장 올바른 태도는?",
+        "options": [
+          "실패한 실험이므로 폴더를 삭제하고 없던 일로 한다.",
+          "왜 떨어졌는지(예: 어려운 문제에서 중간 잘림 증가) 데이터로 원인을 분석하고 한계점으로 기록한다.",
+          "Seed를 바꿔가며 우연히 잘 나올 때까지 돌린 뒤 그 숫자만 적는다."
+        ],
+        "answer": 1,
+        "explain": "가설이 기각된 원인 분석(Failure Analysis)은 다음 더 좋은 방법론을 설계하는 가장 강력한 근거가 됩니다."
+      },
+      {
+        "q": "실험을 마무리하며 프로젝트 루트의 README.md에 꼭 적어두어야 할 항목으로 가장 적절한 조합은?",
+        "options": [
+          "환경 설치 방법, 재현 가능한 실행 명령어, Baseline vs 대조 실험 결과 요약표",
+          "내 자기소개와 취미",
+          "모델 가중치 파일 전체의 바이너리 덤프"
+        ],
+        "answer": 0,
+        "explain": "3개월 뒤의 나 자신이나 공동 연구자가 README만 보고 10분 안에 같은 숫자를 재현할 수 있어야 합니다."
+      }
+    ]
+  }
+};
+
     // State keys
     const KEY_PROGRESS = "ai_grad_progress_v1";
     const KEY_NOTES = "ai_grad_notes_v1";
+    const KEY_DRILLS = "ai_grad_drills_v1";
+    const KEY_QUIZZES = "ai_grad_quizzes_v1";
     const KEY_SCALE = "ai_grad_scale_v1";
     const KEY_LAST_DAY = "ai_grad_last_day_v1";
     const KEY_API = "ai_grad_gemini_api_key";
@@ -2138,6 +3165,8 @@ print("Saved results/token_comparison.png")`
 
     let progress = JSON.parse(localStorage.getItem(KEY_PROGRESS) || "{}");
     let notes = JSON.parse(localStorage.getItem(KEY_NOTES) || "{}");
+    let drillState = JSON.parse(localStorage.getItem(KEY_DRILLS) || "{}");
+    let quizState = JSON.parse(localStorage.getItem(KEY_QUIZZES) || "{}");
     let currentDay = Number(localStorage.getItem(KEY_LAST_DAY) || 1);
     if (currentDay < 1 || currentDay > 15) currentDay = 1;
 
@@ -2261,6 +3290,96 @@ print("Saved results/token_comparison.png")`
       }).join("");
 
       const savedNote = notes[`d${d.day}`] || "";
+      const inter = INTERACTIVE_DATA[d.day];
+      const dKey = `d${d.day}`;
+      const savedDrill = drillState[dKey] || { values: [], solved: false };
+
+      let drillHtml = "";
+      if (inter && inter.drill) {
+        const dr = inter.drill;
+        const bodyHtml = escapeHtml(dr.template).replace(/\{\{(\d+)\}\}/g, (_, iStr) => {
+          const idx = Number(iStr);
+          const blank = dr.blanks[idx];
+          const val = (savedDrill.values && savedDrill.values[idx]) ? savedDrill.values[idx] : "";
+          const size = Math.max(blank.answers[0].length + 3, 9);
+          const cls = savedDrill.solved ? "blank-input correct" : "blank-input";
+          return `<input type="text" class="${cls}" data-blank-idx="${idx}" value="${escapeHtml(val)}" placeholder="${escapeHtml(blank.placeholder)}" size="${size}" autocomplete="off" spellcheck="false" />`;
+        });
+        const hintsHtml = dr.blanks.map((b, i) => `<div><strong>빈칸 ${i + 1}:</strong> ${escapeHtml(b.hint)}</div>`).join("");
+        drillHtml = `
+          <div class="drill-card ${savedDrill.solved ? "solved" : ""}" id="drillCard">
+            <div class="drill-head">
+              <div class="drill-head-left">
+                <span class="drill-badge" id="drillBadge">${savedDrill.solved ? "SOLVED" : "DRILL"}</span>
+                <span class="drill-title">${escapeHtml(dr.title)}</span>
+              </div>
+              <div class="drill-actions">
+                <button class="drill-btn" id="drillHintBtn">힌트</button>
+                <button class="drill-btn" id="drillRevealBtn">정답 보기</button>
+                <button class="drill-btn" id="drillResetBtn">다시 풀기</button>
+                <button class="drill-btn primary" id="drillCheckBtn">채점하기</button>
+              </div>
+            </div>
+            <div class="drill-body" id="drillBody">${bodyHtml}</div>
+            <div class="drill-foot">
+              <span class="drill-feedback ${savedDrill.solved ? "ok" : ""}" id="drillFeedback">
+                ${savedDrill.solved ? "✓ 정답입니다! 핵심 문법을 정확히 입력했어요." : "빈칸에 직접 타이핑한 뒤 Enter 또는 [채점하기]를 눌러보세요."}
+              </span>
+              <div class="drill-hint-box" id="drillHintBox">${hintsHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      let quizSectionHtml = "";
+      if (inter && inter.quizzes) {
+        const qCards = inter.quizzes.map((qObj, qIdx) => {
+          const qKey = `d${d.day}_q${qIdx}`;
+          const picked = quizState[qKey];
+          const hasPicked = typeof picked === "number";
+          const isCorrect = hasPicked && picked === qObj.answer;
+          const optsHtml = qObj.options.map((opt, oIdx) => {
+            let cls = "quiz-opt";
+            if (hasPicked) {
+              if (oIdx === qObj.answer) cls += " is-correct";
+              else if (oIdx === picked) cls += " is-wrong";
+            }
+            return `
+              <button class="${cls}" data-qidx="${qIdx}" data-oidx="${oIdx}">
+                <span class="quiz-opt-idx">${String.fromCharCode(65 + oIdx)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join("");
+          return `
+            <div class="quiz-card ${isCorrect ? "answered-correct" : ""}" data-qcard="${qIdx}">
+              <div>
+                <div class="quiz-q-head">
+                  <span class="quiz-q-num">QUIZ 0${qIdx + 1}</span>
+                  <span class="quiz-status ${hasPicked ? (isCorrect ? "ok" : "err") : ""}" id="qStatus_${qIdx}">
+                    ${hasPicked ? (isCorrect ? "✓ 정답" : "✕ 다시 확인") : ""}
+                  </span>
+                </div>
+                <div class="quiz-question">${escapeHtml(qObj.q)}</div>
+                <div class="quiz-options">${optsHtml}</div>
+              </div>
+              <div class="quiz-explain ${hasPicked ? ("visible " + (isCorrect ? "ok" : "err")) : ""}" id="qExplain_${qIdx}">
+                <strong>${hasPicked ? (isCorrect ? "정답 해설 · " : "오답 해설 · ") : ""}</strong>${escapeHtml(qObj.explain)}
+              </div>
+            </div>
+          `;
+        }).join("");
+        const qSolvedCount = inter.quizzes.filter((qObj, idx) => quizState[`d${d.day}_q${idx}`] === qObj.answer).length;
+        quizSectionHtml = `
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title"><span class="section-num">03</span> 이해도 퀴즈</h2>
+              <span class="section-hint" id="dayQuizProgress">${qSolvedCount} / ${inter.quizzes.length} 정답</span>
+            </div>
+            <div class="quiz-grid">${qCards}</div>
+          </section>
+        `;
+      }
 
       dayContent.innerHTML = `
         <div class="day-kicker">WEEK 0${d.week} · DAY ${dayPad} <span>— ${d.weekTitle}</span></div>
@@ -2291,16 +3410,19 @@ print("Saved results/token_comparison.png")`
         <section class="section">
           <div class="section-head">
             <h2 class="section-title"><span class="section-num">02</span> 실습</h2>
-            <span class="section-hint">복사 후 붙여넣기보다 직접 타이핑하며 주석을 달아보세요</span>
+            <span class="section-hint">아래 빈칸 실습에서 핵심 명령어와 코드를 직접 쳐보며 채점해 보세요</span>
           </div>
           <div class="code-stack">
             ${codesHtml}
           </div>
+          ${drillHtml}
         </section>
+
+        ${quizSectionHtml}
 
         <section class="section">
           <div class="section-head">
-            <h2 class="section-title"><span class="section-num">03</span> 체크리스트</h2>
+            <h2 class="section-title"><span class="section-num">04</span> 체크리스트</h2>
             <span class="section-hint" id="dayCheckProgress">${stats.done} / ${stats.total} 완료</span>
           </div>
           <div class="checklist">
@@ -2313,7 +3435,7 @@ print("Saved results/token_comparison.png")`
 
         <section class="section">
           <div class="section-head">
-            <h2 class="section-title"><span class="section-num">04</span> 오늘의 3줄 요약</h2>
+            <h2 class="section-title"><span class="section-num">05</span> 오늘의 3줄 요약</h2>
             <span class="section-hint">입력하면 브라우저에 자동 저장됩니다</span>
           </div>
           <div class="notepad-wrap">
@@ -2349,6 +3471,111 @@ print("Saved results/token_comparison.png")`
           });
         });
       });
+
+      // Bind Interactive Drill
+      if (inter && inter.drill) {
+        const dr = inter.drill;
+        const inputs = Array.from(dayContent.querySelectorAll(".blank-input"));
+        const drillCard = document.getElementById("drillCard");
+        const drillBadge = document.getElementById("drillBadge");
+        const drillFeedback = document.getElementById("drillFeedback");
+        const drillHintBox = document.getElementById("drillHintBox");
+
+        const normalize = s => s.trim().replace(/['"]/g, "");
+        const checkDrill = () => {
+          let allOk = true;
+          let okCount = 0;
+          const values = inputs.map((inp, idx) => {
+            const val = inp.value;
+            const accepted = dr.blanks[idx].answers.map(normalize);
+            const isOk = accepted.includes(normalize(val));
+            inp.classList.remove("correct", "wrong");
+            void inp.offsetWidth;
+            inp.classList.add(isOk ? "correct" : "wrong");
+            if (isOk) okCount++;
+            else allOk = false;
+            return val;
+          });
+          drillState[dKey] = { values, solved: allOk };
+          localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          drillCard.classList.toggle("solved", allOk);
+          drillBadge.textContent = allOk ? "SOLVED" : "DRILL";
+          drillFeedback.className = "drill-feedback " + (allOk ? "ok" : "err");
+          drillFeedback.textContent = allOk
+            ? "✓ 정답입니다! 핵심 문법을 정확히 입력했어요."
+            : `${okCount}/${dr.blanks.length} 정답 · 빨간 빈칸을 다시 확인하거나 [힌트]를 눌러보세요.`;
+        };
+
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener("input", () => {
+            inp.classList.remove("wrong");
+            const vals = inputs.map(i => i.value);
+            drillState[dKey] = { values: vals, solved: false };
+            localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          });
+          inp.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (idx < inputs.length - 1) inputs[idx + 1].focus();
+              else checkDrill();
+            }
+          });
+        });
+
+        document.getElementById("drillCheckBtn").addEventListener("click", checkDrill);
+        document.getElementById("drillHintBtn").addEventListener("click", () => {
+          drillHintBox.classList.toggle("visible");
+        });
+        document.getElementById("drillRevealBtn").addEventListener("click", () => {
+          inputs.forEach((inp, idx) => { inp.value = dr.blanks[idx].answers[0]; });
+          checkDrill();
+        });
+        document.getElementById("drillResetBtn").addEventListener("click", () => {
+          inputs.forEach(inp => { inp.value = ""; inp.classList.remove("correct", "wrong"); });
+          drillState[dKey] = { values: [], solved: false };
+          localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          drillCard.classList.remove("solved");
+          drillBadge.textContent = "DRILL";
+          drillFeedback.className = "drill-feedback";
+          drillFeedback.textContent = "빈칸에 직접 타이핑한 뒤 Enter 또는 [채점하기]를 눌러보세요.";
+          if (inputs[0]) inputs[0].focus();
+        });
+      }
+
+      // Bind Concept Quiz
+      if (inter && inter.quizzes) {
+        dayContent.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.dataset.qidx);
+            const oIdx = Number(btn.dataset.oidx);
+            const qObj = inter.quizzes[qIdx];
+            const qKey = `d${d.day}_q${qIdx}`;
+            quizState[qKey] = oIdx;
+            localStorage.setItem(KEY_QUIZZES, JSON.stringify(quizState));
+
+            const isCorrect = oIdx === qObj.answer;
+            const card = dayContent.querySelector(`.quiz-card[data-qcard="${qIdx}"]`);
+            card.classList.toggle("answered-correct", isCorrect);
+
+            card.querySelectorAll(".quiz-opt").forEach((ob, idx) => {
+              ob.classList.remove("is-correct", "is-wrong");
+              if (idx === qObj.answer) ob.classList.add("is-correct");
+              else if (idx === oIdx) ob.classList.add("is-wrong");
+            });
+
+            const stEl = document.getElementById(`qStatus_${qIdx}`);
+            stEl.className = "quiz-status " + (isCorrect ? "ok" : "err");
+            stEl.textContent = isCorrect ? "✓ 정답" : "✕ 다시 확인";
+
+            const expEl = document.getElementById(`qExplain_${qIdx}`);
+            expEl.className = "quiz-explain visible " + (isCorrect ? "ok" : "err");
+            expEl.innerHTML = `<strong>${isCorrect ? "정답 해설 · " : "오답 해설 · "}</strong>${escapeHtml(qObj.explain)}`;
+
+            const qSolvedCount = inter.quizzes.filter((q, i) => quizState[`d${d.day}_q${i}`] === q.answer).length;
+            document.getElementById("dayQuizProgress").textContent = `${qSolvedCount} / ${inter.quizzes.length} 정답`;
+          });
+        });
+      }
 
       // Bind checklist
       dayContent.querySelectorAll(".check-row").forEach(row => {
@@ -2463,7 +3690,7 @@ print("Saved results/token_comparison.png")`
 
     // Export / Import / Reset
     document.getElementById("exportBtn").addEventListener("click", () => {
-      const payload = { version: 1, exportedAt: new Date().toISOString(), progress, notes };
+      const payload = { version: 2, exportedAt: new Date().toISOString(), progress, notes, drillState, quizState };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -2484,8 +3711,12 @@ print("Saved results/token_comparison.png")`
           const data = JSON.parse(reader.result);
           if (data.progress) progress = data.progress;
           if (data.notes) notes = data.notes;
+          if (data.drillState) drillState = data.drillState;
+          if (data.quizState) quizState = data.quizState;
           localStorage.setItem(KEY_PROGRESS, JSON.stringify(progress));
           localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
+          localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          localStorage.setItem(KEY_QUIZZES, JSON.stringify(quizState));
           updateGlobalProgress();
           renderSidebar();
           renderDay();
@@ -2502,8 +3733,12 @@ print("Saved results/token_comparison.png")`
       if (!confirm("모든 체크리스트 진도와 3줄 요약 메모를 초기화할까요?")) return;
       progress = {};
       notes = {};
+      drillState = {};
+      quizState = {};
       localStorage.removeItem(KEY_PROGRESS);
       localStorage.removeItem(KEY_NOTES);
+      localStorage.removeItem(KEY_DRILLS);
+      localStorage.removeItem(KEY_QUIZZES);
       updateGlobalProgress();
       renderSidebar();
       renderDay();
