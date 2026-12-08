@@ -606,7 +606,7 @@
     .code-stack {
       display: flex;
       flex-direction: column;
-      gap: 1.45rem;
+      gap: 2.1rem;
     }
     .code-card {
       border-radius: 11px;
@@ -1173,6 +1173,85 @@
     }
 
     
+    
+    /* Learning Flow Strip (개념 연결 흐름도) */
+    .flow-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.5rem;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FAFAFA;
+    }
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.34rem 0.72rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .flow-step-idx {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .flow-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    /* Code Intro & Output Interpretation */
+    .code-unit {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .code-intro {
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      padding-left: 0.85rem;
+      border-left: 2.5px solid var(--border-strong);
+      word-break: keep-all;
+    }
+    .code-interpret {
+      padding: 0.85rem 1.1rem;
+      border: 1px solid #DBEAFE;
+      border-radius: 9px;
+      background: #F8FAFF;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .code-interpret strong.interpret-label {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 0.45rem;
+    }
+    .code-interpret code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
     /* Interactive Code Drill (빈칸 직접 쳐보기) */
     .drill-card {
       margin-top: 1.65rem;
@@ -1466,7 +1545,7 @@
 
     <div class="topbar-right">
       <div class="progress-pill">
-        진도 <strong id="totalPct">0%</strong> <span id="totalFraction">(0/47)</span>
+        진도 <strong id="totalPct">0%</strong> <span id="totalFraction">(0/48)</span>
       </div>
 
       <div class="scale-group" role="group" aria-label="글자 크기 조절">
@@ -1514,7 +1593,7 @@
         </svg>
         <div>
           <div class="sidebar-head-title">15일 실전 핸드북</div>
-          <div class="sidebar-head-sub">LLM Inference &amp; LRM</div>
+          <div class="sidebar-head-sub">Qwen3-4B · LLM Inference &amp; LRM</div>
         </div>
       </div>
 
@@ -1646,741 +1725,714 @@
 
   <script>
     const CURRICULUM = [
+  {
+    "day": 1,
+    "week": 1,
+    "weekTitle": "서버 환경과 PyTorch·LLM 바닥 다지기",
+    "title": "원격 서버 접속과 프로세스 관리",
+    "goal": "SSH 연결이 끊겨도 연구실 GPU 서버에서 실험 프로세스가 안전하게 유지되도록 제어하고, 공유 서버에서 내 프로세스만 정확히 감시·종료한다.",
+    "flow": [
+      "노트북 SSH 접속",
+      "tmux 가상 세션",
+      "백그라운드 실행(Detach)",
+      "PID·GPU 모니터링",
+      "kill -TERM 안전 종료"
+    ],
+    "concepts": [
       {
-        day: 1, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
-        title: "원격 서버 접속과 프로세스 관리",
-        goal: "내 노트북이 꺼지거나 SSH 연결이 끊겨도 연구실 GPU 서버에서 실험이 안전하게 계속 돌아가도록 관리한다.",
-        concepts: [
-          {
-            title: "왜 tmux를 써야 할까?",
-            body: "일반 SSH 터미널에서 학습이나 추론을 돌리다가 노트북을 덮거나 와이파이가 끊기면, 실행 중이던 파이썬 프로세스도 같이 종료됩니다. <strong>tmux</strong>는 서버 안에 '가상 터미널 세션'을 띄워두는 도구입니다. 세션에서 빠져나와도(<code>Detach</code>) 서버 안에서는 작업이 계속 돌아가고, 나중에 다시 접속(<code>Attach</code>)해 로그를 볼 수 있습니다."
-          },
-          {
-            title: "kill -TERM vs kill -9 (공유 서버 매너)",
-            body: "프로세스를 끌 때 습관적으로 <code>kill -9</code>(강제 종료)를 쓰면 GPU 메모리나 임시 파일이 제대로 정리되지 않고 좀비 프로세스가 남을 수 있습니다. 먼저 <code>kill -TERM &lt;PID&gt;</code>(정상 종료 요청)을 보내고, 5~10초 뒤에도 안 꺼질 때만 <code>kill -9</code>를 사용하세요. <strong>항상 <code>ps</code>나 <code>htop</code>에서 본인 계정(USER)의 PID인지 확인하는 습관이 필수입니다.</strong>"
-          }
-        ],
-        codes: [
-          {
-            lang: "BASH", title: "SSH 키 설정 및 VS Code Remote-SSH",
-            code: `# 1. SSH 키 쌍 생성 (엔터 3번으로 기본 경로 생성)
-ssh-keygen -t ed25519 -C "my_grad_laptop"
-
-# 2. 공개키를 연구실 서버에 복사 (이후 비밀번호 없이 접속)
-ssh-copy-id -p <포트번호> <유저명>@<서버IP>
-
-# 3. VS Code에서 'Remote - SSH' 확장 설치 후 ~/.ssh/config 예시
-# Host lab-gpu
-#     HostName <서버IP>
-#     Port <포트번호>
-#     User <유저명>`
-          },
-          {
-            lang: "BASH", title: "tmux 핵심 명령어 & 프로세스/GPU 모니터링",
-            code: `# 새 세션 생성 및 접속
-tmux new -s exp1
-
-# 세션에서 빠져나오기 (작업은 백그라운드 유지)
-# 키보드: Ctrl + b 누르고 뗀 뒤, d
-
-# 실행 중인 세션 목록 확인 / 재접속
-tmux ls
-tmux attach -t exp1
-
-# GPU 상태 1초마다 실시간 감시
-watch -n 1 nvidia-smi
-
-# 내 파이썬 프로세스(PID) 확인 후 안전하게 종료
-ps aux | grep python | grep $USER
-kill -TERM <PID>`
-          }
-        ],
-        checklist: [
-          "SSH 키를 등록하고 VS Code Remote-SSH로 비밀번호 없이 서버에 접속했다.",
-          "tmux 세션(exp1)을 만들고, 60초 sleep 스크립트를 돌린 뒤 Detach했다.",
-          "htop, ps aux, nvidia-smi로 내 프로세스의 PID와 GPU 점유를 확인했다.",
-          "kill -TERM으로 본인 프로세스만 안전하게 종료해 보았다."
-        ],
-        doneCriteria: "VS Code를 완전히 껐다 켜도 tmux 안에서 실행 중이던 스크립트가 끊기지 않고 살아있음을 확인한다."
+        "title": "01. 일반 터미널로 실험을 돌리면 왜 멈출까?",
+        "body": "SSH로 연구실 서버에 접속해 바로 <code>python train.py</code>를 실행하면, 그 파이썬 프로세스는 현재 SSH 세션에 묶여 있습니다. 노트북을 덮거나 와이파이가 잠시 끊기면 SSH 세션이 닫히며 연결된 프로세스에 종료 신호(<code>SIGHUP</code>)가 전달되어 몇 시간 돌리던 실험이 그대로 죽어버립니다."
       },
       {
-        day: 2, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
-        title: "환경 분리와 로그·디스크 관리",
-        goal: "프로젝트별 패키지 충돌을 원천 차단하고, 장시간 실험 로그와 공유 서버 디스크 용량을 스스로 관리한다.",
-        concepts: [
-          {
-            title: "Conda 환경 분리와 재현성",
-            body: "<code>base</code> 환경에 모든 패키지를 깔면 vLLM, PyTorch, Transformers 버전이 꼬여 기존 실험 코드가 갑자기 깨집니다. 연구 주제나 프로젝트마다 <strong>독립된 Conda 환경</strong>을 만들고, 실험이 잘 돌아가는 시점에 <code>pip freeze</code>로 패키지 버전을 기록해 두어야 합니다."
-          },
-          {
-            title: "표준 출력/에러 로그 저장과 캐시 폭탄 주의",
-            body: "LLM 모델을 몇 개만 받아도 <code>~/.cache/huggingface</code> 폴더가 수십~수백 GB를 차지해 서버 디스크가 꽉 찰 수 있습니다. <code>df -h</code>로 전체 여유 공간을 보고, 대용량 캐시는 연구실 공용 데이터 디스크(예: <code>HF_HOME=/data/...</code>)로 경로를 돌려두는 것이 좋습니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "BASH", title: "Conda 환경 생성 및 패키지 스냅샷",
-            code: `# 독립 환경 생성 (Python 3.10 예시)
-conda create -n study_llm python=3.10 -y
-conda activate study_llm
-
-# 현재 설치된 패키지 버전 기록
-pip freeze > requirements.txt`
-          },
-          {
-            lang: "BASH", title: "로그 동시 저장(tee) 및 디스크 용량 확인",
-            code: `# 표준출력(1)과 에러(2)를 화면과 파일(run.log)에 동시 출력
-python run.py 2>&1 | tee run.log
-
-# 다른 터미널에서 로그 실시간 추적
-tail -f run.log
-
-# 전체 디스크 여유 공간 & 내 폴더별 용량 확인
-df -h
-du -sh ~/* ~/.cache/* 2>/dev/null | sort -hr | head -n 10`
-          }
-        ],
-        checklist: [
-          "study_llm 이름으로 독립 Conda 환경을 생성하고 활성화했다.",
-          "pip freeze > requirements.txt로 현재 패키지 목록을 저장해 보았다.",
-          "python 스크립트 실행 출력을 2>&1 | tee run.log로 저장하고 tail -f로 확인했다.",
-          "df -h와 du -sh로 서버 남은 용량과 내 ~/.cache 용량을 점검했다."
-        ],
-        doneCriteria: "실행 로그를 파일로 남기면서 터미널에서도 실시간으로 확인할 수 있고, 내 디스크 사용량을 파악한다."
+        "title": "02. tmux로 세션과 내 노트북을 분리하기",
+        "body": "<strong>tmux</strong>는 서버 안에 '독립된 가상 터미널 세션'을 띄워두는 도구입니다. 실험을 tmux 안에서 실행한 뒤 세션에서 빠져나오면(<code>Detach</code>) 내 노트북과의 연결은 끊겨도 서버 내부에서는 작업이 계속 돌아갑니다. 다음 날 연구실 PC로 접속해 다시 붙으면(<code>Attach</code>) 어제 보던 로그 화면이 그대로 살아 있습니다."
       },
       {
-        day: 3, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
-        title: "Tokenizer와 Chat Template 해부",
-        goal: "자연어 문장이 모델 입력 텐서(input_ids, attention_mask)로 변환되는 과정과 패딩 방향의 차이를 정확히 이해한다.",
-        concepts: [
-          {
-            title: "Tokenizer와 Chat Template의 역할",
-            body: "Instruction/Chat 모델은 학습 당시 정해진 특수 토큰 형식(예: <code>&lt;|im_start|&gt;user</code>)을 그대로 지켜줘야 제 성능이 나옵니다. 문자열을 직접 이어 붙이지 말고 항상 <code>tokenizer.apply_chat_template()</code>을 쓰세요. <code>tokenize=False</code>로 먼저 출력해 눈으로 확인하는 습관이 중요합니다."
-          },
-          {
-            title: "Left Padding vs Right Padding",
-            body: "Decoder-only 모델의 <strong>배치 추론(Batch Generation)</strong>에서는 마지막 위치의 Logits로 다음 토큰을 뽑기 때문에, 실제 문장의 끝이 오른쪽 끝에 정렬되도록 <strong>왼쪽 패딩(<code>padding_side='left'</code>)</strong>을 주로 씁니다. 반면 <strong>학습(Training)</strong>에서는 오른쪽 패딩을 쓰는 경우도 일반적이므로 'Causal LM = 무조건 왼쪽 패딩'으로 외우면 안 됩니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "Chat Template & 좌/우 패딩 비교 실습",
-            code: `from transformers import AutoTokenizer
-
-model_id = "Qwen/Qwen2.5-1.5B-Instruct"  # 연구실 서버에 있는 소형 모델로 교체 가능
-tok = AutoTokenizer.from_pretrained(model_id)
-
-messages = [{"role": "user", "content": "LLM에서 KV Cache가 뭐야?"}]
-prompt_str = tok.apply_chat_template(
-    messages, tokenize=False, add_generation_prompt=True
-)
-print("=== Formatted Prompt ===\\n", prompt_str)
-
-texts = ["안녕", "인공지능 대학원에서 추론 효율화를 연구합니다."]
-
-for side in ["right", "left"]:
-    tok.padding_side = side
-    batch = tok(texts, padding=True, return_tensors="pt")
-    print(f"\\n--- padding_side={side} ---")
-    print("input_ids:\\n", batch["input_ids"])
-    print("attention_mask:\\n", batch["attention_mask"])`
-          }
-        ],
-        checklist: [
-          "apply_chat_template(tokenize=False)로 실제 모델에 들어가는 특수 토큰을 눈으로 확인했다.",
-          "길이가 다른 두 문장을 padding_side='left'와 'right'로 각각 토큰화해 비교했다.",
-          "BOS, EOS, PAD 토큰의 ID와 역할을 출력해 확인했다."
-        ],
-        doneCriteria: "학습에서는 오른쪽 패딩을 흔히 쓰지만, 디코더 모델 배치 추론에서는 왼쪽 패딩을 쓰는 이유를 자기 말로 설명할 수 있다."
-      },
-      {
-        day: 4, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
-        title: "모델 내부 텐서 흐름 추적하기",
-        goal: "model(input_ids) 한 줄 안에서 텐서 Shape이 Embedding → Attention → LM Head를 거치며 어떻게 변하는지 확인한다.",
-        concepts: [
-          {
-            title: "핵심 텐서 Shape 변화 4단계",
-            body: "1) 입력 <code>input_ids</code>: <code>(B, S)</code><br>2) Embedding 통과: <code>(B, S, H)</code><br>3) Multi-Head Attention 분리: <code>(B, Num_heads, S, Head_dim)</code> (여기서 <code>H = Num_heads * Head_dim</code>)<br>4) LM Head 통과 후 <code>logits</code>: <code>(B, S, Vocab_size)</code>"
-          },
-          {
-            title: "logits[0, -1, :]의 의미",
-            body: "<code>logits</code>의 shape이 <code>(B, S, V)</code>일 때, <code>logits[0, -1, :]</code>는 <strong>첫 번째 배치 샘플(0)의 마지막 토큰 위치(-1)에서 전체 어휘 사전(V) 중 다음 토큰으로 나올 각 단어의 점수(미정규화 확률)</strong>를 뜻합니다. 여기에 <code>argmax()</code>를 취하면 Greedy Decoding이 됩니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "Forward Hook으로 레이어별 Tensor Shape 추적",
-            code: `import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-model_id = "Qwen/Qwen2.5-1.5B-Instruct"
-tok = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(
-    model_id, torch_dtype=torch.bfloat16, device_map="auto"
-)
-
-def make_hook(name):
-    def hook(module, inp, out):
-        tensor = out[0] if isinstance(out, tuple) else out
-        print(f"[{name}] output shape: {tuple(tensor.shape)}")
-    return hook
-
-# Embedding, 0번 Transformer Layer, LM Head에 Hook 등록
-h1 = model.model.embed_tokens.register_forward_hook(make_hook("embed_tokens"))
-h2 = model.model.layers[0].self_attn.register_forward_hook(make_hook("layer0.self_attn"))
-h3 = model.lm_head.register_forward_hook(make_hook("lm_head"))
-
-inputs = tok("Hello, AI graduate school!", return_tensors="pt").to(model.device)
-print("input_ids shape:", tuple(inputs["input_ids"].shape))
-
-with torch.no_grad():
-    out = model(**inputs)
-
-print("final logits shape:", tuple(out.logits.shape))
-next_token_id = out.logits[0, -1, :].argmax().item()
-print("예측된 다음 토큰:", repr(tok.decode([next_token_id])))
-
-h1.remove(); h2.remove(); h3.remove()`
-          }
-        ],
-        checklist: [
-          "print(model)로 모델의 전체 계층 구조(embed_tokens, layers, norm, lm_head)를 확인했다.",
-          "register_forward_hook으로 Embedding, Self-Attention, LM Head 출력 Shape을 직접 찍어보았다.",
-          "logits[0, -1, :].argmax()로 다음 토큰 1개를 직접 디코딩해 보았다."
-        ],
-        doneCriteria: "logits[0, -1, :]가 무엇을 의미하는지 3초 안에 말로 설명할 수 있다."
-      },
-      {
-        day: 5, week: 1, weekTitle: "서버 환경과 PyTorch·LLM 바닥 다지기",
-        title: "학습 루프와 추론 루프 직접 짜보기",
-        goal: "model.generate()와 Trainer 없이 바닥부터 Greedy Decoding과 기본 학습 스텝을 직접 구현한다.",
-        concepts: [
-          {
-            title: "Autoregressive Generation 원리",
-            body: "LLM의 텍스트 생성은 마법이 아니라 단순한 <code>for</code> 루프입니다. 현재 <code>input_ids</code>를 모델에 넣고 → 마지막 위치의 <code>logits</code>에서 다음 토큰 1개를 뽑고 → 기존 <code>input_ids</code> 뒤에 이어 붙여(<code>torch.cat</code>) 다시 모델에 넣는 과정을 EOS 토큰이 나오거나 최대 길이에 도달할 때까지 반복합니다."
-          },
-          {
-            title: "labels와 -100 마스킹, 그리고 Backward 순서",
-            body: "Hugging Face 모델에서 <code>outputs.loss</code>를 얻으려면 반드시 <code>labels</code>를 함께 넘겨야 합니다. PyTorch CrossEntropyLoss는 기본값으로 <strong><code>-100</code>인 위치를 손실 계산에서 무시</strong>하므로, 패딩이나 질문(프롬프트) 부분은 <code>-100</code>으로 마스킹합니다. 학습 스텝은 항상 <code>zero_grad() → backward() → clip_grad_norm_() → step()</code> 순서를 지킵니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "generate() 없이 Greedy Decoding 직접 구현",
-            code: `import torch
-
-@torch.no_grad()
-def greedy_generate(model, tok, prompt, max_new_tokens=25):
-    input_ids = tok(prompt, return_tensors="pt").input_ids.to(model.device)
-    for _ in range(max_new_tokens):
-        logits = model(input_ids).logits
-        next_id = logits[:, -1, :].argmax(dim=-1, keepdim=True)  # (B, 1)
-        input_ids = torch.cat([input_ids, next_id], dim=-1)
-        if next_id.item() == tok.eos_token_id:
-            break
-    return tok.decode(input_ids[0], skip_special_tokens=True)`
-          },
-          {
-            lang: "PYTHON", title: "미니 학습 루프 (labels 마스킹 + Gradient Clipping)",
-            code: `model.train()
-optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5)
-
-text = "Q: 2+2=?\\nA: 4"
-batch = tok(text, return_tensors="pt").to(model.device)
-labels = batch["input_ids"].clone()
-labels[:, :5] = -100  # 앞쪽 프롬프트 토큰은 Loss 계산에서 제외
-
-for step in range(3):
-    optimizer.zero_grad()
-    outputs = model(input_ids=batch["input_ids"], labels=labels)
-    loss = outputs.loss
-    loss.backward()
-    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-    optimizer.step()
-    print(f"Step {step+1} | Loss: {loss.item():.4f}")`
-          }
-        ],
-        checklist: [
-          "model.generate()를 쓰지 않고 for문으로 Greedy Decoding을 구현해 문장을 생성했다.",
-          "labels에서 프롬프트 부분을 -100으로 마스킹하고 outputs.loss가 정상 계산됨을 확인했다.",
-          "zero_grad → backward → clip_grad_norm_ → step 순서로 3스텝 돌려 Loss 감소를 확인했다."
-        ],
-        doneCriteria: "generate() 없이 내가 직접 짠 15줄짜리 for문 코드가 자연스럽게 문장을 이어서 생성한다."
-      },
-      {
-        day: 6, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
-        title: "정밀도(FP32/FP16/BF16)와 GPU 메모리 계산",
-        goal: "OOM(Out of Memory) 에러가 터지기 전에 모델 크기와 데이터 타입만 보고 GPU 점유량을 암산할 수 있다.",
-        concepts: [
-          {
-            title: "FP32 vs FP16 vs BF16",
-            body: "<code>FP32</code>는 파라미터당 4바이트, <code>FP16/BF16</code>은 2바이트를 씁니다. RTX 4090 같은 최신 GPU에서는 <strong>BF16(Brain Float 16)</strong>이 FP32와 동일한 지수(Exponent) 범위를 가져 Overflow/NaN이 훨씬 덜 나므로 학습과 추론 모두에서 표준처럼 쓰입니다."
-          },
-          {
-            title: "가중치 외 추가 메모리 (왜 이론보다 더 먹을까?)",
-            body: "모델 가중치 크기 = <code>파라미터 수 × 바이트 수</code> (예: 7B 모델 BF16 ≈ 14GB). 하지만 실제 추론에서는 여기에 <strong>KV Cache + 중간 활성화 값(Activations) + CUDA 컨텍스트(약 0.5~1GB)</strong>가 더해집니다. 학습 시에는 Adam 옵티마이저 상태와 Gradient까지 더해져 가중치의 4배 이상 필요합니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "정밀도별 실제 GPU 메모리 점유량 측정",
-            code: `import gc, torch
-from transformers import AutoModelForCausalLM
-
-model_id = "Qwen/Qwen2.5-1.5B-Instruct"
-
-for name, dtype in [("FP32", torch.float32), ("FP16", torch.float16), ("BF16", torch.bfloat16)]:
-    torch.cuda.empty_cache()
-    torch.cuda.reset_peak_memory_stats()
-    m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).to("cuda")
-    alloc_gb = torch.cuda.memory_allocated() / (1024 ** 3)
-    num_params = sum(p.numel() for p in m.parameters()) / 1e9
-    print(f"{name:4s} | Params: {num_params:.2f}B | Allocated: {alloc_gb:.2f} GB")
-    del m
-    gc.collect()
-    torch.cuda.empty_cache()`
-          }
-        ],
-        checklist: [
-          "동일한 모델을 FP32, FP16, BF16으로 각각 로드해 메모리 점유량을 비교했다.",
-          "파라미터 수 × 바이트 수 이론값과 실제 memory_allocated() 값의 차이를 확인했다.",
-          "24GB GPU(예: RTX 4090)에 7B/14B 모델을 BF16으로 올릴 수 있는지 암산해 보았다."
-        ],
-        doneCriteria: "모델 파라미터 수와 데이터 타입만 보고 내 GPU에 올라갈지 안 올라갈지 OOM 전에 암산할 수 있다."
-      },
-      {
-        day: 7, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
-        title: "Prefill, Decode 그리고 KV Cache",
-        goal: "LLM 추론의 두 단계(Prefill vs Decode)의 병목 차이와 KV Cache의 속도 향상 효과를 숫자로 체감한다.",
-        concepts: [
-          {
-            title: "Prefill(연산 병목) vs Decode(메모리 대역폭 병목)",
-            body: "<strong>Prefill</strong>은 사용자가 입력한 프롬프트 전체를 한 번에 병렬 행렬곱으로 처리해 첫 토큰을 만드는 단계(<strong>TTFT</strong>: Time To First Token)로 GPU 연산량(Compute-bound)이 중요합니다. <strong>Decode</strong>는 토큰을 1개씩 순차 생성하는 단계(<strong>TPOT</strong>: Time Per Output Token)로, 매 스텝마다 전체 모델 가중치와 KV Cache를 VRAM에서 읽어와야 해 메모리 대역폭(Memory-bound)이 병목이 됩니다."
-          },
-          {
-            title: "KV Cache의 원리와 트레이드오프",
-            body: "이전 토큰들의 Key, Value 행렬을 매 스텝 다시 계산하지 않고 GPU 메모리에 저장해 재사용하는 기법입니다. 연산량을 <code>O(N²) → O(N)</code>으로 극적으로 줄여주지만, 시퀀스 길이와 배치 크기가 커질수록 <strong>KV Cache가 VRAM을 빠르게 잡아먹는 주범</strong>이 됩니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "KV Cache 유무에 따른 200토큰 생성 속도 비교",
-            code: `import time, torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-model_id = "Qwen/Qwen2.5-1.5B-Instruct"
-tok = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(
-    model_id, torch_dtype=torch.bfloat16, device_map="auto"
-)
-
-inputs = tok("Explain why KV cache speeds up LLM inference in detail:", return_tensors="pt").to("cuda")
-
-for use_cache in [True, False]:
-    torch.cuda.synchronize()
-    t0 = time.perf_counter()
-    with torch.no_grad():
-        out = model.generate(**inputs, max_new_tokens=200, do_sample=False, use_cache=use_cache)
-    torch.cuda.synchronize()
-    elapsed = time.perf_counter() - t0
-    gen_tokens = out.shape[1] - inputs["input_ids"].shape[1]
-    print(f"use_cache={str(use_cache):5s} | {gen_tokens} tokens | {elapsed:.2f}s ({gen_tokens/elapsed:.1f} tok/s)")`
-          }
-        ],
-        checklist: [
-          "use_cache=True vs False로 200토큰 생성 시간을 재고 속도 배수를 기록했다.",
-          "입력 프롬프트 길이를 50토큰 → 1000토큰으로 늘렸을 때 첫 토큰 시간(TTFT) 변화를 측정했다.",
-          "torch.cuda.synchronize()를 시간 측정 전후에 넣어야 하는 이유(GPU 비동기 실행)를 이해했다."
-        ],
-        doneCriteria: "Prefill은 Compute-bound, Decode는 Memory-bandwidth-bound라는 개념을 내 실험 숫자와 연결해 설명할 수 있다."
-      },
-      {
-        day: 8, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
-        title: "vLLM 실행 구조와 Continuous Batching",
-        goal: "연구실 표준 추론 엔진인 vLLM의 핵심 구조(PagedAttention, Continuous Batching)와 주요 옵션을 자유롭게 다룬다.",
-        concepts: [
-          {
-            title: "vLLM이 Hugging Face generate()보다 훨씬 빠른 이유",
-            body: "1) <strong>PagedAttention</strong>: 운영체제 가상메모리처럼 KV Cache를 작은 블록 단위로 쪼개 관리해 메모리 낭비를 없애고 더 큰 배치를 태웁니다.<br>2) <strong>Continuous Batching</strong>: 배치 안의 한 문장이 먼저 끝나면 다른 문장을 기다리지 않고 즉시 새 요청을 끼워 넣어 GPU 유휴 시간을 최소화합니다."
-          },
-          {
-            title: "vLLM OOM 대처 핵심 파라미터 3가지",
-            body: "vLLM은 시작 시 VRAM의 <code>gpu_memory_utilization</code>(기본 0.9)을 미리 예약합니다. OOM이 나면 ① <code>max_model_len</code>을 실제 필요한 길이(예: 4096)로 낮추고, ② <code>gpu_memory_utilization</code>을 조정하고, ③ 동시 처리 수 <code>max_num_seqs</code>를 줄여서 KV Cache 요구량을 제어하세요."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "vLLM 오프라인 배치 추론 & 옵션 관찰",
-            code: `import time
-from vllm import LLM, SamplingParams
-
-llm = LLM(
-    model="Qwen/Qwen2.5-1.5B-Instruct",
-    dtype="bfloat16",
-    gpu_memory_utilization=0.80,
-    max_model_len=4096,
-    max_num_seqs=64,
-)
-
-prompts = [f"Solve step by step: What is {i} * 17 + 5?" for i in range(1, 51)]
-params = SamplingParams(temperature=0.0, max_tokens=256)
-
-t0 = time.perf_counter()
-outputs = llm.generate(prompts, params)
-elapsed = time.perf_counter() - t0
-
-total_tokens = sum(len(o.outputs[0].token_ids) for o in outputs)
-print(f"50 requests | {elapsed:.2f}s | Throughput: {total_tokens/elapsed:.1f} tok/s")`
-          }
-        ],
-        checklist: [
-          "vLLM으로 50개 프롬프트를 한 번에 추론하고 초당 생성 토큰 수(tok/s)를 확인했다.",
-          "gpu_memory_utilization(0.7 vs 0.9)과 max_model_len을 바꿀 때 시작 로그의 KV Cache 블록 수 변화를 관찰했다.",
-          "Hugging Face generate() 대비 vLLM의 속도 차이를 체감했다."
-        ],
-        doneCriteria: "vLLM 실행 시 OOM이 나면 어떤 파라미터(max_model_len, gpu_memory_utilization, max_num_seqs)를 건드려야 하는지 바로 안다."
-      },
-      {
-        day: 9, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
-        title: "Generation 설정과 Stopping Criteria 제어",
-        goal: "샘플링 하이퍼파라미터와 중단 조건(Stopping Criteria)을 정밀하게 제어해 원하는 시점에 추론을 끊는다.",
-        concepts: [
-          {
-            title: "Temperature, Top-p 그리고 Greedy(temp=0)",
-            body: "<code>temperature=0.0</code>은 항상 확률이 가장 높은 토큰을 고르는 결정적(Deterministic) 디코딩으로 벤치마크 Baseline에 적합합니다. <code>temperature=0.6~0.7, top_p=0.95</code>는 다양한 추론 경로를 탐색할 때(예: Self-Consistency, Pass@k) 사용합니다."
-          },
-          {
-            title: "Stopping Criteria와 finish_reason 기록",
-            body: "LRM 추론 효율화 연구에서는 모델이 <strong>왜 멈췄는지(<code>finish_reason</code>: <code>stop</code> vs <code>length</code>)</strong>를 구분하는 것이 매우 중요합니다. vLLM의 <code>stop</code> 문자열/<code>stop_token_ids</code>나 Hugging Face의 커스텀 <code>StoppingCriteria</code>를 활용하면 특정 추론 태그(예: <code>&lt;/think&gt;</code>) 시점에 즉시 생성을 제어할 수 있습니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "vLLM stop 문자열 및 finish_reason 확인",
-            code: `from vllm import SamplingParams
-
-params = SamplingParams(
-    temperature=0.0,
-    max_tokens=512,
-    stop=["</think>", "\\n\\nFinal Answer:"],
-    include_stop_str_in_output=True,
-)
-# outputs = llm.generate(prompts, params)
-# for o in outputs:
-#     res = o.outputs[0]
-#     print(res.finish_reason, len(res.token_ids), res.text[:80])`
-          },
-          {
-            lang: "PYTHON", title: "Hugging Face 커스텀 StoppingCriteria 구현",
-            code: `from transformers import StoppingCriteria, StoppingCriteriaList
-
-class StopOnTokenId(StoppingCriteria):
-    def __init__(self, target_id: int, min_new_tokens: int = 10):
-        self.target_id = target_id
-        self.min_new_tokens = min_new_tokens
-        self.start_len = None
-
-    def __call__(self, input_ids, scores, **kwargs):
-        if self.start_len is None:
-            self.start_len = input_ids.shape[1] - 1
-        generated = input_ids.shape[1] - self.start_len
-        if generated < self.min_new_tokens:
-            return False
-        return input_ids[0, -1].item() == self.target_id
-
-# 사용 예시:
-# criteria = StoppingCriteriaList([StopOnTokenId(target_id=tok.eos_token_id)])
-# model.generate(**inputs, stopping_criteria=criteria)`
-          }
-        ],
-        checklist: [
-          "temperature=0.0과 0.7로 같은 질문을 3번씩 돌려 출력 일관성 차이를 확인했다.",
-          "vLLM의 stop 옵션으로 특정 문자열이 나오면 즉시 멈추게 하고 finish_reason을 출력했다.",
-          "Hugging Face StoppingCriteria를 상속해 커스텀 중단 클래스를 직접 작성해 보았다."
-        ],
-        doneCriteria: "원하는 문자열이나 토큰 시점에서 생성을 정확히 끊고, finish_reason(stop vs length)을 결과에 구분해 저장할 수 있다."
-      },
-      {
-        day: 10, week: 2, weekTitle: "LLM 추론 구조와 성능 측정",
-        title: "추론 성능 벤치마킹 & Tensor Parallelism 이해",
-        goal: "Batch Size에 따른 Throughput과 Latency의 트레이드오프를 측정하고, DDP와 Tensor Parallelism의 차이를 명확히 구분한다.",
-        concepts: [
-          {
-            title: "Latency vs Throughput 트레이드오프",
-            body: "<strong>Latency</strong>는 요청 1개가 끝나는 데 걸리는 시간(초), <strong>Throughput</strong>은 시스템 전체가 초당 처리하는 총 토큰 수(tok/s)입니다. Batch Size를 키우면 GPU 활용률이 올라 Throughput은 크게 증가하지만, 개별 요청의 Latency도 조금씩 늘어납니다. 연구 목적(실시간 서비스 vs 대량 오프라인 평가)에 따라 어떤 지표가 우선인지 구분해야 합니다."
-          },
-          {
-            title: "DDP vs Tensor Parallelism(TP)",
-            body: "<strong>DDP(Data Parallel)</strong>는 여러 GPU에 <strong>같은 모델 전체를 복제</strong>해 놓고 데이터를 나눠 처리(주로 학습, 또는 독립 추론)하는 방식입니다. <strong>Tensor Parallelism(TP)</strong>은 <strong>하나의 거대한 모델 행렬을 여러 GPU에 쪼개</strong> 올려 함께 연산하는 방식입니다. GPU가 2장 있다고 무조건 TP를 쓰기보다, 1장에 올라가는 모델이라면 GPU별로 데이터를 반씩 나눠 돌리는(Data Parallel) 게 통신 오버헤드가 없어 더 빠를 수 있습니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "Batch Size별 Latency & Throughput 측정 스크립트",
-            code: `import time
-from vllm import LLM, SamplingParams
-
-llm = LLM(model="Qwen/Qwen2.5-1.5B-Instruct", dtype="bfloat16", max_model_len=2048)
-params = SamplingParams(temperature=0.0, max_tokens=128)
-base_prompt = "Explain the difference between DDP and Tensor Parallelism."
-
-for bs in [1, 8, 32, 64]:
-    prompts = [base_prompt] * bs
-    t0 = time.perf_counter()
-    outs = llm.generate(prompts, params)
-    dt = time.perf_counter() - t0
-    tot_toks = sum(len(o.outputs[0].token_ids) for o in outs)
-    print(f"BS={bs:2d} | Total: {dt:5.2f}s | Latency/req: {dt/bs:5.3f}s | Throughput: {tot_toks/dt:7.1f} tok/s")
-
-# 멀티 GPU Tensor Parallelism 실행 예시 (GPU 2장 이상일 때):
-# CUDA_VISIBLE_DEVICES=0,1 python run.py  (내부에서 tensor_parallel_size=2)`
-          }
-        ],
-        checklist: [
-          "Batch Size 1, 8, 32, 64에 대해 Throughput(tok/s)과 요청당 Latency를 표로 정리했다.",
-          "DDP와 Tensor Parallelism의 차이를 노트에 그림이나 2줄 요약으로 정리했다.",
-          "(GPU 2장 이상 환경이라면) CUDA_VISIBLE_DEVICES=0,1과 tensor_parallel_size=2로 메모리 분산을 확인했다."
-        ],
-        doneCriteria: "Batch Size를 키우면 Throughput과 개별 Latency가 각각 어떻게 변하는지 내 측정 숫자로 보여줄 수 있다."
-      },
-      {
-        day: 11, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
-        title: "설정 분리, Seed 고정, Git 실험 기록",
-        goal: "코드 수정 없이 설정만으로 실험을 돌리고, 실행 시점의 Git Commit과 하이퍼파라미터를 자동 기록하는 뼈대를 만든다.",
-        concepts: [
-          {
-            title: "재현성의 3요소: Config · Seed · Git Commit",
-            body: "논문 쓸 때 가장 끔찍한 상황은 '2주 전에 잘 나왔던 그 숫자가 어떤 코드와 설정이었는지 모르는 것'입니다. 실험을 돌릴 때마다 결과 폴더에 <strong>① 사용된 설정(argparse/YAML), ② Random Seed, ③ 현재 Git Commit 해시(<code>git rev-parse HEAD</code>)</strong>를 <code>meta.json</code>으로 자동 저장하는 습관을 들이세요."
-          },
-          {
-            title: "Hydra보다 argparse부터",
-            body: "처음부터 무거운 설정 프레임워크(Hydra 등)를 익히느라 시간을 쓰지 말고, 파이썬 기본 <code>argparse</code>로 모델명·온도·최대 토큰·출력 폴더를 분리하는 것부터 완벽히 익히세요. 설정이 20개 이상으로 커질 때 YAML/Hydra로 넘어가도 충분합니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "Seed 고정 & 실험 메타데이터(meta.json) 자동 저장 유틸",
-            code: `import argparse, json, os, random, subprocess, time
-import numpy as np, torch
-
-def set_seed(seed: int):
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-
-def get_git_hash():
-    try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    except Exception:
-        return "no-git"
-
-def save_meta(out_dir: str, args):
-    os.makedirs(out_dir, exist_ok=True)
-    meta = {
-        "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "git_commit": get_git_hash(),
-        "args": vars(args),
-    }
-    with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
-
-if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
-    p.add_argument("--max_tokens", type=int, default=512)
-    p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--out_dir", default="results/exp_test")
-    args = p.parse_args()
-    set_seed(args.seed)
-    save_meta(args.out_dir, args)
-    print("Saved meta.json to", args.out_dir)`
-          }
-        ],
-        checklist: [
-          "하드코딩된 모델명·temperature·max_tokens를 argparse 인자로 분리했다.",
-          "Python, NumPy, PyTorch Seed를 한 번에 고정하는 set_seed() 함수를 작성했다.",
-          "실행 시 Git commit 해시와 설정이 meta.json으로 자동 저장되도록 만들었다."
-        ],
-        doneCriteria: "코드를 한 줄도 고치지 않고 터미널 인자만 바꿔서 다른 조건의 실험을 돌리고 meta.json이 남는다."
-      },
-      {
-        day: 12, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
-        title: "평가(Evaluation) 파이프라인과 JSONL 로깅",
-        goal: "추론(infer.py)과 채점(eval.py)을 분리하고, 문제별 원문·토큰 수·지연시간을 JSONL로 빠짐없이 저장한다.",
-        concepts: [
-          {
-            title: "왜 추론과 평가를 반드시 분리해야 할까?",
-            body: "정답 파싱(예: 정규식으로 최종 숫자 추출) 버그는 연구 중에 수없이 발견됩니다. 추론과 평가를 한 파일에 묶어두면 파싱 코드 한 줄 고칠 때마다 GPU 추론을 처음부터 다시 돌려야 합니다. <strong><code>infer.py</code>는 모델 원문과 토큰 수를 <code>outputs.jsonl</code>에 저장만 하고, <code>eval.py</code>가 그 파일을 읽어 채점</strong>하도록 분리하세요."
-          },
-          {
-            title: "JSONL(JSON Lines) 포맷의 장점",
-            body: "한 줄에 샘플 1개의 JSON 객체가 들어가는 포맷입니다. 중간에 서버가 꺼져도 이미 저장된 줄은 살아있고(append 가능), <code>pandas.read_json(..., lines=True)</code> 한 줄로 바로 표로 불러와 분석할 수 있어 LLM 연구의 사실상 표준입니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "outputs.jsonl 저장 스키마 & 분리된 평가 스크립트 예시",
-            code: `import json, re
-
-# 1) infer.py에서 문제 1개마다 아래 딕셔너리를 한 줄씩 기록
-record = {
-    "id": 0,
-    "prompt": "If John has 3 apples and buys 5 more...",
-    "response": "Step 1: 3 + 5 = 8. #### 8",
-    "ground_truth": "8",
-    "prompt_tokens": 24,
-    "generated_tokens": 14,
-    "latency_sec": 0.31,
-    "finish_reason": "stop",
-}
-with open("outputs.jsonl", "a", encoding="utf-8") as f:
-    f.write(json.dumps(record, ensure_ascii=False) + "\\n")
-
-# 2) eval.py: 추론을 다시 돌리지 않고 파싱/채점만 재실행
-def extract_answer(text: str):
-    m = re.findall(r"[-+]?\\d*\\.\\d+|\\d+", text.replace(",", ""))
-    return m[-1] if m else None
-
-rows = [json.loads(line) for line in open("outputs.jsonl", encoding="utf-8")]
-correct = sum(extract_answer(r["response"]) == str(r["ground_truth"]).strip() for r in rows)
-avg_tok = sum(r["generated_tokens"] for r in rows) / len(rows)
-print(f"Acc: {correct/len(rows)*100:.1f}% | Avg Gen Tokens: {avg_tok:.1f}")`
-          }
-        ],
-        checklist: [
-          "공개 벤치마크(예: GSM8K 또는 MATH)에서 100~200개 샘플을 고정 테스트셋으로 추출했다.",
-          "infer.py에서 id, prompt, response, ground_truth, generated_tokens, finish_reason을 JSONL로 저장했다.",
-          "eval.py를 별도로 만들어 추론 재실행 없이 정확도와 평균 토큰 수를 계산했다."
-        ],
-        doneCriteria: "추론 스크립트(infer.py)와 평가 스크립트(eval.py)가 분리되어 있고, outputs.jsonl에 모든 핵심 지표가 들어있다."
-      },
-      {
-        day: 13, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
-        title: "미니 실험 1 — Baseline 실행 및 오답·토큰 분석",
-        goal: "기준점(Baseline) 성능을 측정하고, 숫자가 아닌 '실제 모델 출력'을 눈으로 읽어 개선 가설을 찾는다.",
-        concepts: [
-          {
-            title: "연구자의 진짜 실력은 Error Analysis에서 나온다",
-            body: "정확도 72.5%라는 숫자 하나만 보고 끝내면 아무런 아이디어를 얻을 수 없습니다. <strong>① 틀린 문제 10개</strong>와 <strong>② 토큰을 가장 많이 쓴 문제 10개</strong>를 직접 출력해서 읽어보세요. '불필요한 재검증 루프', 'max_tokens로 인한 잘림(length)', '파싱 실패' 같은 진짜 원인이 눈에 보입니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "Pandas로 Baseline 지표 요약 & 상위 토큰 낭비 케이스 조회",
-            code: `import pandas as pd
-
-df = pd.read_json("results/baseline/outputs.jsonl", lines=True)
-
-print("=== Baseline Summary ===")
-print(f"Count        : {len(df)}")
-print(f"Accuracy     : {df['is_correct'].mean()*100:.2f}%")
-print(f"Avg Tokens   : {df['generated_tokens'].mean():.1f}")
-print(f"Median Tokens: {df['generated_tokens'].median():.1f}")
-print("Finish Reason:\\n", df["finish_reason"].value_counts())
-
-print("\\n=== 토큰을 가장 많이 쓴 오답 Top 5 ===")
-worst = df[~df["is_correct"]].sort_values("generated_tokens", ascending=False).head(5)
-for _, r in worst.iterrows():
-    print(f"[ID {r['id']}] tokens={r['generated_tokens']} reason={r['finish_reason']}")
-    print(r["response"][-300:], "\\n" + "-"*50)`
-          }
-        ],
-        checklist: [
-          "Day 11~12 파이프라인으로 Baseline 실험을 100~200문제 전체에 대해 완주했다.",
-          "정확도, 평균/중앙값 생성 토큰 수, finish_reason 분포를 표로 정리했다.",
-          "오답 10개와 토큰 상위 10개를 직접 읽어보고 실패/낭비 패턴 2~3가지를 메모했다."
-        ],
-        doneCriteria: "Baseline 숫자와 함께 '모델이 어디서 토큰을 낭비하거나 틀리는지' 구체적인 관찰 2~3가지를 적을 수 있다."
-      },
-      {
-        day: 14, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
-        title: "미니 실험 2 — 변수 하나만 바꾼 대조 실험",
-        goal: "통제된 변인(Controlled Experiment) 원칙을 지켜 딱 하나의 조건만 바꾼 실험으로 가설을 검증한다.",
-        concepts: [
-          {
-            title: "변수는 반드시 한 번에 하나만(One-Variable-at-a-Time)",
-            body: "프롬프트도 바꾸고, temperature도 바꾸고, max_tokens도 같이 바꾸면 성능이 좋아져도 <strong>무엇 때문에 좋아졌는지 증명할 수 없습니다.</strong> 모델, 데이터셋, Seed, 평가 로직을 Baseline과 100% 동일하게 고정하고 <strong>가설에 해당하는 변수 딱 1개만</strong> 변경해 별도 폴더에 저장하세요."
-          },
-          {
-            title: "대조 실험 아이디어 예시 (택 1)",
-            body: "• <strong>프롬프트 제어</strong>: '불필요한 반복 검증 없이 핵심 수식만 간결하게 답하라' 지시 추가<br>• <strong>예산/중단 제어</strong>: <code>max_tokens</code> 제한 변경 또는 특정 전환어/반복 감지 시 조기 종료<br>• <strong>디코딩 변경</strong>: <code>temperature=0.0</code> vs <code>0.6</code> 비교"
-          }
-        ],
-        codes: [
-          {
-            lang: "BASH", title: "Baseline과 완벽히 동일한 조건에서 변수 1개만 바꿔 실행",
-            code: `# Baseline (이미 실행 완료)
-python infer.py \\
-  --model Qwen/Qwen2.5-1.5B-Instruct \\
-  --seed 42 \\
-  --max_tokens 1024 \\
-  --prompt_style default \\
-  --out_dir results/exp01_baseline
-
-# 대조 실험 (prompt_style 딱 하나만 변경)
-python infer.py \\
-  --model Qwen/Qwen2.5-1.5B-Instruct \\
-  --seed 42 \\
-  --max_tokens 1024 \\
-  --prompt_style concise \\
-  --out_dir results/exp02_concise`
-          }
-        ],
-        checklist: [
-          "Day 13 관찰을 바탕으로 검증할 가설 1문장을 세웠다.",
-          "Seed, 데이터셋, 모델을 완벽히 고정한 채 변수 딱 1개만 바꾼 실험을 실행했다.",
-          "별도 폴더(results/exp02_...)에 meta.json과 outputs.jsonl을 저장하고 eval.py로 채점했다."
-        ],
-        doneCriteria: "Baseline과 대조 실험이 완전히 동일한 스키마로 저장되어 스크립트 한 번으로 바로 비교 가능한 상태다."
-      },
-      {
-        day: 15, week: 3, weekTitle: "재현 가능한 실험 파이프라인 & 미니 연구 완결",
-        title: "결과 비교·시각화 및 재현 문서(README) 완성",
-        goal: "두 실험의 트레이드오프를 표와 그래프로 시각화하고, 누구나 재현할 수 있는 README.md와 함께 Git으로 마무리한다.",
-        concepts: [
-          {
-            title: "가설이 틀려도 훌륭한 실험이다",
-            body: "연구에서 대조 실험이 Baseline보다 안 좋게 나오는 건 아주 흔합니다. 중요한 건 '왜 안 됐는지(예: 토큰을 30% 줄였지만 어려운 문제에서 풀이 중간에 끊겨 정확도가 4%p 떨어짐)'를 <strong>데이터와 함께 정확히 해석하고 한계점을 적는 것</strong>입니다."
-          },
-          {
-            title: "나만의 연구 보일러플레이트 완성",
-            body: "오늘 정리한 폴더 구조(<code>infer.py</code>, <code>eval.py</code>, <code>compare.py</code>, <code>requirements.txt</code>, <code>README.md</code>)를 Git에 최종 Commit해 두면, 앞으로 대학원에서 새로운 논문 실험을 시작할 때마다 그대로 복사해 쓰는 든든한 자산이 됩니다."
-          }
-        ],
-        codes: [
-          {
-            lang: "PYTHON", title: "Baseline vs 대조 실험 비교표 & 토큰 분포 히스토그램",
-            code: `import pandas as pd
-import matplotlib.pyplot as plt
-
-b = pd.read_json("results/exp01_baseline/outputs.jsonl", lines=True)
-c = pd.read_json("results/exp02_concise/outputs.jsonl", lines=True)
-
-tok_save = (1 - c["generated_tokens"].mean() / b["generated_tokens"].mean()) * 100
-print(f"Baseline | Acc: {b['is_correct'].mean()*100:.2f}% | Avg Tok: {b['generated_tokens'].mean():.1f}")
-print(f"Concise  | Acc: {c['is_correct'].mean()*100:.2f}% | Avg Tok: {c['generated_tokens'].mean():.1f} ({tok_save:+.1f}% saved)")
-
-plt.figure(figsize=(8, 4.5))
-plt.hist(b["generated_tokens"], bins=25, alpha=0.55, label="Baseline")
-plt.hist(c["generated_tokens"], bins=25, alpha=0.55, label="Concise")
-plt.xlabel("Generated Tokens")
-plt.ylabel("Number of Problems")
-plt.title("Token Usage Distribution: Baseline vs Concise")
-plt.legend()
-plt.tight_layout()
-plt.savefig("results/token_comparison.png", dpi=150)
-print("Saved results/token_comparison.png")`
-          }
-        ],
-        checklist: [
-          "Baseline vs 대조 실험 비교표(정확도, 평균 토큰 수, 토큰 절감률)와 분포 그래프를 생성했다.",
-          "가설 검증 결과와 한계점을 반 페이지 분량으로 정리했다.",
-          "README.md에 환경 설치 방법, 실행 명령어, 결과 요약표를 쓰고 git commit으로 마무리했다."
-        ],
-        doneCriteria: "다른 사람(혹은 3개월 뒤의 나)이 이 폴더와 README만 보고 똑같은 실험 결과를 재현할 수 있다."
+        "title": "03. 공유 서버 매너: PID 확인과 kill -TERM 우선 원칙",
+        "body": "실험을 중단할 때 습관적으로 <code>kill -9</code>(강제 사살)를 쓰면 파이썬이 정리 작업(GPU 메모리 해제, 임시 파일 닫기)을 못 하고 종료되어 좀비 프로세스가 남을 수 있습니다. 먼저 정상 종료 요청인 <strong><code>kill -TERM &lt;PID&gt;</code></strong>를 보내고, 5~10초 뒤에도 멈추지 않을 때만 <code>kill -9</code>를 쓰세요. 공유 서버에서는 반드시 <code>ps</code>나 <code>htop</code>에서 <strong>본인 계정(USER)의 PID인지 먼저 확인</strong>해야 합니다."
       }
-    ];
+    ],
+    "codes": [
+      {
+        "lang": "BASH",
+        "title": "실습 A · SSH 키 등록 및 VS Code Remote-SSH 연결 (내 노트북)",
+        "intro": "먼저 매번 비밀번호를 치지 않고 VS Code에서 연구실 서버 폴더를 바로 열 수 있게 SSH 키 인증을 설정합니다.",
+        "code": "# 1. 내 노트북에서 SSH 키 쌍 생성 (엔터 3번으로 기본 경로 ~/.ssh/id_ed25519 저장)\nssh-keygen -t ed25519 -C \"my_grad_laptop\"\n\n# 2. 공개키를 연구실 서버에 복사 (이 작업 이후 비밀번호 없이 접속 가능)\nssh-copy-id -p <포트번호> <유저명>@<서버IP>\n\n# 3. VS Code 'Remote - SSH' 확장 설치 후 ~/.ssh/config 에 아래 내용 추가\n# Host lab-gpu\n#     HostName <서버IP>\n#     Port <포트번호>\n#     User <유저명>",
+        "interpret": "설정 후 터미널에서 <code>ssh lab-gpu</code>를 쳤을 때 비밀번호 입력 없이 바로 서버 프롬프트가 뜨면 성공입니다."
+      },
+      {
+        "lang": "BASH",
+        "title": "실습 B · tmux 세션 실행 → Detach → PID·GPU 확인 → 안전 종료 (서버)",
+        "intro": "실습 A로 서버에 접속했다면, 이제 실제로 60초짜리 더미 스크립트를 tmux 안에서 돌려놓고 연결을 끊었다가 다시 확인해 봅니다.",
+        "code": "# 1. exp1 이름의 새 tmux 세션 생성 및 진입\ntmux new -s exp1\n\n# 2. [tmux 내부] 60초 동안 5초마다 생존 로그를 찍는 더미 실험 실행\npython -c \"import time; [print(f'step {i}', flush=True) or time.sleep(5) for i in range(12)]\"\n\n# 3. 세션에서 빠져나오기 (Detach): 키보드에서 Ctrl + b 를 누르고 뗀 뒤, d 입력\n# -> 이제 VS Code를 껐다 켜도 위 파이썬 프로세스는 서버에서 계속 돌아갑니다.\n\n# 4. [일반 터미널] 살아있는 세션 목록 확인 / GPU 및 내 파이썬 PID 조회\ntmux ls\nwatch -n 1 nvidia-smi          # 1초마다 GPU 메모리·사용률 감시 (종료: Ctrl+c)\nps aux | grep python | grep $USER\n\n# 5. tmux에 다시 붙어 로그 확인하거나, 본인 PID만 안전하게 종료\ntmux attach -t exp1\nkill -TERM <확인한_본인_PID>",
+        "interpret": "<code>ps aux</code> 출력의 첫 번째 열이 <strong>본인 아이디(USER)</strong>, 두 번째 열이 <strong>PID</strong>입니다. <code>tmux attach -t exp1</code>로 돌아갔을 때 <code>step 3, step 4...</code>가 끊기지 않고 계속 찍혀 있으면 세션 분리에 성공한 것입니다."
+      }
+    ],
+    "checklist": [
+      "SSH 키를 등록하고 VS Code Remote-SSH로 비밀번호 없이 서버에 접속했다.",
+      "tmux 세션(exp1) 안에서 60초 더미 파이썬 스크립트를 실행하고 Detach(Ctrl+b 후 d)했다.",
+      "ps aux, htop, nvidia-smi로 본인 계정(USER)의 PID와 GPU 점유 상태를 확인했다.",
+      "kill -TERM으로 본인 더미 프로세스만 안전하게 종료해 보았다."
+    ],
+    "doneCriteria": "VS Code 창을 완전히 닫았다가 다시 연결해도 tmux 안에서 돌던 스크립트가 멈추지 않고 계속 실행 중임을 직접 확인한다."
+  },
+  {
+    "day": 2,
+    "week": 1,
+    "weekTitle": "서버 환경과 PyTorch·LLM 바닥 다지기",
+    "title": "환경 분리와 로그·디스크 관리",
+    "goal": "프로젝트별 패키지 충돌을 원천 차단하고, 표준 출력·에러 로그 저장과 대용량 Hugging Face 캐시 용량 관리 습관을 익힌다.",
+    "flow": [
+      "독립 Conda 환경",
+      "패키지 스냅샷(pip freeze)",
+      "stdout+stderr 동시 로깅",
+      "디스크·HF 캐시 점검"
+    ],
+    "concepts": [
+      {
+        "title": "01. 왜 base 환경에 전부 설치하면 실험이 깨질까?",
+        "body": "LLM 연구에서는 <code>torch</code>, <code>transformers</code>, <code>vllm</code>, CUDA 버전 사이의 궁합이 매우 민감합니다. 하나의 <code>base</code> 환경에 이것저것 깔다 보면 새 패키지를 설치할 때 기존 PyTorch 버전이 덮어씌워져 어제까지 잘 돌던 코드가 갑자기 터집니다. 따라서 <strong>연구/실습 주제마다 독립된 Conda 환경</strong>을 만들고 <code>pip freeze</code>로 버전을 고정해 둬야 합니다."
+      },
+      {
+        "title": "02. 2>&1 | tee run.log 는 정확히 무슨 뜻일까?",
+        "body": "리눅스 프로그램은 정상 출력을 <strong>표준 출력(1, stdout)</strong>으로, 에러 메시지를 <strong>표준 에러(2, stderr)</strong>로 나눠 보냅니다. 파이썬을 그냥 <code>| tee run.log</code>에 연결하면 에러(2)는 파일에 저장되지 않습니다. <code>2>&1</code>로 에러까지 표준 출력에 합친 뒤 <code>tee</code>로 넘겨야 <strong>화면에서 실시간으로 보면서 동시에 에러 포함 전체 로그를 파일에 남길 수 있습니다.</strong>"
+      },
+      {
+        "title": "03. Qwen3-4B 몇 개만 받아도 차오르는 디스크 캐시 관리",
+        "body": "<code>Qwen/Qwen3-4B</code> 모델 하나만 내려받아도 약 8GB를 차지하며, 여러 모델을 테스트하면 기본 캐시 경로(<code>~/.cache/huggingface</code>)가 금방 수십~수백 GB로 불어나 공유 서버 전체가 멈출 수 있습니다. <code>df -h</code>로 남은 용량을, <code>du -sh</code>로 내 폴더별 점유량을 주기적으로 점검하고, 연구실에 공용 데이터 디스크가 있다면 <code>export HF_HOME=/data/...</code>로 캐시 경로를 돌려두세요."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "BASH",
+        "title": "실습 A · 독립 Conda 환경 생성 & 패키지 스냅샷 저장",
+        "intro": "앞으로 3주간 Qwen3-4B 실습에 사용할 전용 Conda 환경을 만들고, 설치된 버전 상태를 requirements.txt로 기록하는 흐름을 익힙니다.",
+        "code": "# 1. Python 3.10 기반 독립 환경 생성 및 활성화\nconda create -n study_llm python=3.10 -y\nconda activate study_llm\n\n# 2. (참고) 현재 환경의 파이썬·주요 라이브러리 위치와 버전 확인\nwhich python\npython -c \"import torch, transformers; print('torch:', torch.__version__, 'transformers:', transformers.__version__)\"\n\n# 3. 실험이 정상 동작하는 시점의 패키지 버전을 스냅샷으로 저장\npip freeze > requirements.txt\nhead -n 10 requirements.txt",
+        "interpret": "<code>which python</code> 경로 안에 <code>/envs/study_llm/bin/python</code>이 보이면 base 환경과 완벽히 분리된 것입니다."
+      },
+      {
+        "lang": "BASH",
+        "title": "실습 B · 표준출력+에러 동시 로깅 & 디스크·캐시 용량 점검",
+        "intro": "실습 A와 별개로, 정상 출력과 에러 메시지가 함께 파일에 저장되는지 테스트하고 서버 디스크 여유 공간을 점검합니다.",
+        "code": "# 1. 정상 출력(stdout)과 에러(stderr)를 모두 내는 테스트 실행 → 화면 & run.log 동시 저장\npython -c \"import sys; print('정상 로그입니다'); print('경고/에러 로그입니다', file=sys.stderr)\" 2>&1 | tee run.log\n\n# 2. 저장된 로그 확인 (장시간 실험 중에는 다른 터미널에서 tail -f run.log 로 실시간 추적)\ncat run.log\n\n# 3. 서버 전체 디스크 남은 용량 & 내 홈/캐시 폴더 중 용량 큰 순으로 Top 10 확인\ndf -h\ndu -sh ~/* ~/.cache/* 2>/dev/null | sort -hr | head -n 10",
+        "interpret": "<code>cat run.log</code>에 '정상 로그입니다'와 '경고/에러 로그입니다' <strong>두 줄이 모두 들어 있으면</strong> 성공입니다. <code>df -h</code>의 <code>Use%</code>가 90% 이상이면 캐시 정리가 필요합니다."
+      }
+    ],
+    "checklist": [
+      "study_llm 독립 Conda 환경을 만들고 which python으로 경로 분리를 확인했다.",
+      "pip freeze > requirements.txt로 패키지 버전 스냅샷을 저장했다.",
+      "stdout과 stderr를 모두 출력하는 명령을 2>&1 | tee run.log로 실행해 둘 다 파일에 기록됨을 확인했다.",
+      "df -h와 du -sh로 서버 남은 용량과 내 ~/.cache 폴더 크기를 점검했다."
+    ],
+    "doneCriteria": "에러 메시지까지 놓치지 않고 로그 파일로 남기며, 내 환경 경로와 디스크 사용량을 스스로 점검할 수 있다."
+  },
+  {
+    "day": 3,
+    "week": 1,
+    "weekTitle": "서버 환경과 PyTorch·LLM 바닥 다지기",
+    "title": "Tokenizer와 Chat Template 해부",
+    "goal": "자연어 대화가 Chat Template → Tokenizer → Padding을 거쳐 LLM 입력 텐서(input_ids, attention_mask)로 변환되는 전체 파이프라인을 이해한다.",
+    "flow": [
+      "자연어 대화(messages)",
+      "Chat Template(역할·형식화)",
+      "Tokenizer(문자열→Token ID)",
+      "Batch & Padding(길이 맞춤)",
+      "Input Tensor(input_ids, mask)"
+    ],
+    "concepts": [
+      {
+        "title": "01. LLM은 왜 텍스트를 바로 못 읽고 Tokenizer가 필요한가?",
+        "body": "LLM은 내부적으로 행렬 곱셈을 하는 신경망이므로 '안녕' 같은 문자열을 그대로 입력받을 수 없습니다. <strong>Tokenizer</strong>는 문장을 모델의 단어 사전(<strong>Vocabulary</strong>)에 등록된 조각(Token) 단위로 쪼갠 뒤, 각 조각을 고유한 정수 번호인 <strong>Token ID(<code>input_ids</code>)</strong>로 바꿔주는 번역기 역할을 합니다."
+      },
+      {
+        "title": "02. Chat Template은 왜 필요하고 왜 Tokenizer 안에 있을까?",
+        "body": "<code>Qwen/Qwen3-4B</code> 같은 대화형 모델은 학습할 때부터 '어디까지가 사용자 질문이고 어디서부터 모델이 답할 차례인지'를 특수 토큰(예: <code>&lt;|im_start|&gt;user</code>, <code>&lt;|im_end|&gt;</code>)으로 구분해 배웠습니다. <strong>Chat Template</strong>은 이 형식을 문자열로 조립해 주는 규칙이며, 모델마다 특수 토큰이 다르기 때문에 해당 모델의 <code>Tokenizer</code> 객체 안에 <code>apply_chat_template()</code> 메서드로 함께 들어 있습니다. 특히 Qwen3-4B는 <code>enable_thinking=True/False</code> 옵션으로 추론 태그(<code>&lt;think&gt;</code>)를 켤지 끌지 템플릿 단계에서 제어할 수 있습니다."
+      },
+      {
+        "title": "03. 텍스트에서 Input Tensor까지 (tokenize=False vs True)",
+        "body": "<code>apply_chat_template()</code>은 기본값이 <code>tokenize=True</code>라 형식화와 숫자 변환을 한 번에 할 수도 있지만, 디버깅할 때는 먼저 <code>tokenize=False</code>로 <strong>문자열을 눈으로 확인</strong>한 뒤 <code>tok(prompt_str, add_special_tokens=False)</code>로 텐서를 만드는 2단계 흐름을 익히는 것이 좋습니다. 여기서 <strong><code>add_special_tokens=False</code></strong>를 주는 이유는 Chat Template이 이미 필요한 특수 토큰을 넣어뒀기 때문에 Tokenizer가 특수 토큰을 중복 삽입하는 실수를 막기 위해서입니다."
+      },
+      {
+        "title": "04. 배치 Padding과 왜 디코더 추론에서 Left Padding을 쓸까?",
+        "body": "길이가 다른 두 문장(<code>안녕</code> vs <code>인공지능을 연구합니다</code>)을 하나의 텐서 행렬(Batch)로 묶으려면 빈칸을 <code>PAD</code> 토큰으로 채워 길이를 맞춰야 합니다.<br>• <strong>Right Padding</strong>: <code>[안녕, PAD, PAD]</code> / <code>[인공지능, 을, 연구합니다]</code> → 배치 생성 시 모델은 각 행의 <strong>마지막 열(<code>-1</code>)</strong>에서 다음 토큰을 예측하는데, 짧은 문장의 마지막 열이 <code>PAD</code>라 엉뚱한 토큰을 예측하게 됩니다.<br>• <strong>Left Padding</strong>: <code>[PAD, PAD, 안녕]</code> / <code>[인공지능, 을, 연구합니다]</code> → 두 문장 모두 <strong>마지막 열(<code>-1</code>)에 실제 문장의 마지막 토큰</strong>이 정렬되므로 배치 추론이 깔끔하게 동작합니다. 반면 학습에서는 <code>attention_mask</code>와 <code>labels(-100)</code>로 PAD 위치의 어텐션과 손실을 별도로 마스킹 처리하며, 관례적으로 오른쪽 패딩을 쓰는 구현이 많습니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · Qwen3-4B 전체 입력 파이프라인 (특수 토큰 → Chat Template → Input Tensor)",
+        "intro": "자연어 대화 1개가 Chat Template으로 형식화된 뒤, 실제로 Qwen3-4B가 먹는 input_ids와 attention_mask 텐서로 바뀌는 전체 흐름을 끊김 없이 연결해 확인합니다.",
+        "code": "from transformers import AutoTokenizer\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\n\n# 1. 이 모델이 사용하는 특수 토큰(BOS, EOS, PAD) 확인\nprint(\"BOS:\", tok.bos_token, tok.bos_token_id)\nprint(\"EOS:\", tok.eos_token, tok.eos_token_id)\nprint(\"PAD:\", tok.pad_token, tok.pad_token_id)\n\n# 2. 자연어 대화 구성\nmessages = [{\"role\": \"user\", \"content\": \"LLM에서 KV Cache가 뭐야?\"}]\n\n# 3. Chat Template 적용 (tokenize=False로 아직 문자열 상태임을 눈으로 확인)\n# Qwen3-4B는 enable_thinking=True(기본)면 추론 모드, False면 <think></think>를 비워 바로 답변 유도\nprompt_str = tok.apply_chat_template(\n    messages,\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True,\n)\nprint(\"\\n=== 1) Formatted Prompt (아직 문자열) ===\")\nprint(prompt_str)\n\n# 4. Tokenization: 위에서 만든 prompt_str을 실제 모델 입력 텐서(숫자 ID)로 변환\n# Chat Template이 이미 특수 토큰을 넣었으므로 add_special_tokens=False로 중복 방지!\nencoded = tok(prompt_str, add_special_tokens=False, return_tensors=\"pt\")\nprint(\"=== 2) Tokenized Input Tensor ===\")\nprint(\"input_ids shape:\", tuple(encoded[\"input_ids\"].shape))\nprint(\"input_ids:\", encoded[\"input_ids\"])\nprint(\"attention_mask:\", encoded[\"attention_mask\"])\n\n# 5. (참고) apply_chat_template(..., tokenize=True) 한 번에 변환한 결과와 동일한지 검증\ndirect_ids = tok.apply_chat_template(\n    messages, tokenize=True, add_generation_prompt=True, enable_thinking=True, return_tensors=\"pt\"\n)\nprint(\"2단계 변환 == 1단계 직접 변환?:\", (encoded[\"input_ids\"] == direct_ids).all().item())",
+        "interpret": "Qwen3 계열은 별도의 <code>BOS</code> 없이 <code>&lt;|im_start|&gt;</code>로 대화를 시작하므로 <strong><code>BOS: None None</code>이 출력되는 것이 정상</strong>입니다. 마지막 줄이 <code>True</code>라면 2단계 흐름과 <code>tokenize=True</code>가 완전히 같은 텐서를 만든다는 뜻입니다. <code>enable_thinking=False</code>로도 바꿔 실행해 템플릿 문자열 차이를 눈으로 비교해 보세요."
+      },
+      {
+        "lang": "PYTHON",
+        "title": "실습 B · 별도 배치 실습: Right vs Left Padding과 마지막 열(-1) 비교",
+        "intro": "실습 A에서는 문장 1개의 변환 과정을 봤습니다. 이번에는 별도의 짧은 문장과 긴 문장 2개를 한 배치(Batch)로 묶었을 때 Padding 방향에 따라 마지막 열(-1)에 무엇이 놓이는지 확인합니다.",
+        "code": "texts = [\"안녕\", \"인공지능 대학원에서 추론 효율화를 연구합니다.\"]\n\nfor side in [\"right\", \"left\"]:\n    tok.padding_side = side\n    batch = tok(texts, padding=True, return_tensors=\"pt\")\n    last_col_tokens = [tok.decode([tid]) for tid in batch[\"input_ids\"][:, -1]]\n\n    print(f\"\\n=== {side.upper()} PADDING ===\")\n    print(\"input_ids:\\n\", batch[\"input_ids\"])\n    print(\"attention_mask:\\n\", batch[\"attention_mask\"])\n    print(\"각 문장의 마지막 열(-1) 토큰:\", last_col_tokens)",
+        "interpret": "<strong>RIGHT PADDING</strong>에서는 짧은 문장의 마지막 열이 <code>&lt;|endoftext|&gt;</code>(PAD 토큰)이고 <code>attention_mask</code>도 <code>0</code>입니다. 반면 <strong>LEFT PADDING</strong>에서는 두 문장 모두 마지막 열이 실제 문장의 끝 토큰이고 <code>attention_mask</code>가 <code>1</code>로 정렬되어, 배치 추론 시 <code>logits[:, -1, :]</code>로 다음 토큰을 바로 예측할 수 있습니다."
+      }
+    ],
+    "checklist": [
+      "Qwen/Qwen3-4B의 BOS(None), EOS, PAD 토큰과 ID를 직접 출력해 확인했다.",
+      "messages → apply_chat_template(tokenize=False) → tok(..., add_special_tokens=False) 흐름과 tokenize=True 결과가 일치함을 확인했다.",
+      "enable_thinking=True와 False일 때 Chat Template 문자열이 어떻게 달라지는지 비교했다.",
+      "실습 B에서 Right vs Left Padding 시 마지막 열(-1) 토큰과 attention_mask 차이를 출력해 확인했다."
+    ],
+    "doneCriteria": "Chat Template과 Tokenizer의 선후 관계를 설명하고, 실습 B의 출력 결과를 가리키며 디코더 배치 추론에서 Left Padding을 쓰는 이유를 자기 말로 설명할 수 있다."
+  },
+  {
+    "day": 4,
+    "week": 1,
+    "weekTitle": "서버 환경과 PyTorch·LLM 바닥 다지기",
+    "title": "모델 내부 텐서 흐름 추적하기",
+    "goal": "Day 3에서 만든 input_ids (B, S)가 Qwen3-4B 내부(Embedding → Transformer Block → LM Head)를 통과하며 Shape이 어떻게 변하고 다음 토큰 점수(logits)가 되는지 눈으로 확인한다.",
+    "flow": [
+      "input_ids (B, S)",
+      "Embedding (B, S, H)",
+      "Transformer & Attention",
+      "LM Head (B, S, V)",
+      "logits[0, -1, :] 예측"
+    ],
+    "concepts": [
+      {
+        "title": "01. 정수 ID가 의미 벡터로: Embedding Layer",
+        "body": "Day 3에서 만든 <code>input_ids</code>의 모양은 <code>(Batch, Seq_len)</code>인 정수 표입니다. 모델의 첫 관문인 <code>embed_tokens</code>는 거대한 조회 표(Lookup Table)로, 각 정수 ID를 <code>Hidden_dim</code> 크기의 실수 벡터로 바꿉니다. Qwen3-4B(<code>H=2560</code>)에 1개 문장(토큰 6개)을 넣으면 <code>(1, 6)</code>이 <strong><code>(1, 6, 2560)</code></strong> 텐서로 확장됩니다."
+      },
+      {
+        "title": "02. Transformer Block과 Self-Attention의 문맥 혼합",
+        "body": "임베딩 직후에는 각 토큰 벡터가 자기 자신만 알고 있습니다. 36개의 Transformer Layer를 거치며 <code>self_attn</code>이 벡터를 여러 Head(<code>(B, Num_heads, S, Head_dim)</code>)로 쪼개 앞선 토큰들의 정보를 섞고, MLP를 거쳐 다시 <strong><code>(B, S, H)</code></strong> 모양을 유지한 채 다음 층으로 넘깁니다. (참고: Qwen3-4B는 KV 메모리를 아끼기 위해 Query 헤드 수보다 Key/Value 헤드 수가 적은 GQA 구조를 씁니다.)"
+      },
+      {
+        "title": "03. 다시 단어 점수로: LM Head와 logits[0, -1, :]",
+        "body": "마지막 레이어를 나온 <code>(B, S, H)</code> 텐서가 <code>lm_head</code>(선형 변환)를 통과하면 <strong><code>(B, S, Vocab_size)</code></strong> 크기의 <code>logits</code>가 됩니다(Qwen3 Vocab ≈ 151,936). 여기서 <strong><code>logits[0, -1, :]</code></strong>는 '0번 배치 문장의 마지막 토큰 위치(<code>-1</code>)에서 전체 단어 사전 중 어떤 단어가 다음에 오면 좋을지 매긴 점수표'입니다. 이 점수표에서 가장 큰 값의 인덱스(<code>argmax</code>)를 뽑으면 모델이 예측한 다음 토큰이 됩니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 · Qwen3-4B 계층 구조 확인 & Forward Hook으로 텐서 Shape 추적",
+        "intro": "Day 3에서 만든 입력 텐서를 실제 Qwen/Qwen3-4B 모델에 흘려보내면서, 각 주요 레이어를 통과할 때마다 텐서 Shape이 어떻게 변하는지 Hook으로 실시간 관찰합니다.",
+        "code": "import torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id, torch_dtype=torch.bfloat16, device_map=\"auto\"\n)\nmodel.eval()\n\n# 1. 모델 전체 계층 구조 확인 (embed_tokens -> layers -> norm -> lm_head)\nprint(model)\nprint(f\"\\nHidden size: {model.config.hidden_size}, Layers: {model.config.num_hidden_layers}, Vocab: {model.config.vocab_size}\")\n\n# 2. 레이어 출력 Shape을 찍어주는 Forward Hook 등록\ndef make_hook(name):\n    def hook(module, inp, out):\n        tensor = out[0] if isinstance(out, tuple) else out\n        print(f\"[{name:18s}] output shape: {tuple(tensor.shape)}\")\n    return hook\n\nh1 = model.model.embed_tokens.register_forward_hook(make_hook(\"embed_tokens\"))\nh2 = model.model.layers[0].self_attn.register_forward_hook(make_hook(\"layer0.self_attn\"))\nh3 = model.lm_head.register_forward_hook(make_hook(\"lm_head\"))\n\n# 3. 입력 텐서 생성 후 Forward 1회 실행 (추론이므로 no_grad)\ninputs = tok(\"The capital of South Korea is\", return_tensors=\"pt\").to(model.device)\nprint(\"\\n[input_ids         ] input  shape:\", tuple(inputs[\"input_ids\"].shape))\n\nwith torch.no_grad():\n    out = model(**inputs)\n\n# 4. 마지막 위치(-1) logits에서 상위 3개 후보 토큰과 확률 확인\nlast_logits = out.logits[0, -1, :]\nprobs = torch.softmax(last_logits.float(), dim=-1)\ntop_probs, top_ids = torch.topk(probs, k=3)\nprint(\"\\n=== 다음 토큰 Top-3 예측 ===\")\nfor p, tid in zip(top_probs.tolist(), top_ids.tolist()):\n    print(f\"token={tok.decode([tid])!r:12s} (id={tid}) | prob={p:.4f}\")\n\nh1.remove(); h2.remove(); h3.remove()",
+        "interpret": "출력에서 <code>(1, S)</code> → <code>(1, S, 2560)</code> → <code>(1, S, 2560)</code> → <code>(1, S, 151936)</code>로 차원이 바뀌는 흐름을 확인하세요. 그리고 Top-1 예측 토큰으로 <code>' Seoul'</code>이 가장 높은 확률로 나오면 <code>logits[0, -1, :]</code>의 의미를 정확히 본 것입니다."
+      }
+    ],
+    "checklist": [
+      "print(model) 출력에서 embed_tokens, layers(0~35), norm, lm_head 계층 순서를 확인했다.",
+      "Forward Hook으로 input_ids → embed_tokens → layer0.self_attn → lm_head의 Tensor Shape 변화를 확인했다.",
+      "logits[0, -1, :]에 softmax와 topk를 적용해 다음 토큰 Top-3 후보와 확률을 출력해 보았다."
+    ],
+    "doneCriteria": "모델에 (B, S) 텐서가 들어가 (B, S, V) logits가 나오기까지의 Shape 변화와 logits[0, -1, :]의 의미를 3초 안에 설명할 수 있다."
+  },
+  {
+    "day": 5,
+    "week": 1,
+    "weekTitle": "서버 환경과 PyTorch·LLM 바닥 다지기",
+    "title": "학습 루프와 추론 루프 직접 짜보기",
+    "goal": "model.generate()와 Trainer 없이 Day 4의 logits를 이용해 직접 추론 루프(Greedy Decoding)와 학습 루프(labels 마스킹 + Backward)를 바닥부터 구현한다.",
+    "flow": [
+      "Day 4 logits 추출",
+      "[추론] argmax + cat 반복",
+      "[학습] labels(-100 마스킹)",
+      "Loss 계산",
+      "zero_grad→backward→clip→step"
+    ],
+    "concepts": [
+      {
+        "title": "01. model.generate()의 정체: 단순한 for문 반복",
+        "body": "Day 4에서는 <code>logits[0, -1, :]</code>에서 다음 토큰을 딱 1개만 뽑고 끝냈습니다. LLM이 긴 문장을 생성하는 원리(<strong>Autoregressive Generation</strong>)는 이 과정을 <code>for</code>문으로 반복하는 것뿐입니다. 뽑은 다음 토큰 ID를 기존 <code>input_ids</code> 맨 뒤에 <code>torch.cat</code>으로 이어 붙여 다시 모델에 넣는 작업을 <code>EOS</code> 토큰이 나오거나 최대 길이에 도달할 때까지 반복합니다."
+      },
+      {
+        "title": "02. outputs.loss를 얻기 위한 labels와 -100 마스킹",
+        "body": "추론은 <code>logits</code>만 쓰지만, 학습에서는 모델의 예측이 정답과 얼마나 다른지 <strong>Loss</strong>를 구해야 합니다. Hugging Face 모델은 <code>labels</code> 인자를 함께 넘겨야 내부적으로 '다음 토큰 맞추기(Shifted Cross-Entropy)' Loss를 계산해 <code>outputs.loss</code>로 돌려줍니다. 이때 PyTorch CrossEntropyLoss는 <strong><code>labels == -100</code>인 위치를 손실 계산에서 무시</strong>하므로, 패딩이나 모델이 굳이 외울 필요 없는 사용자 질문(프롬프트) 구간은 <code>-100</code>으로 마스킹합니다."
+      },
+      {
+        "title": "03. 학습 1스텝의 절대 순서 4단계",
+        "body": "① <code>optimizer.zero_grad()</code>: 이전 스텝 기울기 비우기 (안 비우면 PyTorch는 기울기를 계속 누적함)<br>② <code>loss.backward()</code>: 각 가중치에 대한 기울기 계산<br>③ <code>clip_grad_norm_()</code>: 기울기가 너무 커져 학습이 폭주(NaN)하는 것 방지<br>④ <code>optimizer.step()</code>: 계산된 기울기 방향으로 가중치 실제 업데이트"
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · generate() 없이 바닥부터 Greedy Decoding 구현 (Qwen3-4B)",
+        "intro": "Day 4의 '다음 토큰 1개 뽑기'를 for문으로 감싸 문장이 실제로 한 글자(토큰)씩 자라나는 과정을 눈으로 확인합니다.",
+        "code": "import torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id, torch_dtype=torch.bfloat16, device_map=\"auto\"\n)\nmodel.eval()\n\n@torch.no_grad()\ndef greedy_generate(prompt: str, max_new_tokens: int = 20):\n    input_ids = tok(prompt, return_tensors=\"pt\").input_ids.to(model.device)\n    for step in range(max_new_tokens):\n        logits = model(input_ids).logits\n        next_id = logits[:, -1, :].argmax(dim=-1, keepdim=True)  # (1, 1)\n        input_ids = torch.cat([input_ids, next_id], dim=-1)      # 시퀀스 길이 +1\n        print(f\"step {step+1:2d} -> +{tok.decode(next_id[0])!r}\")\n        if next_id.item() == tok.eos_token_id:\n            break\n    return tok.decode(input_ids[0], skip_special_tokens=True)\n\nprint(\"\\n최종 생성:\", greedy_generate(\"AI graduate school is\"))",
+        "interpret": "<code>step 1, step 2...</code>마다 토큰이 하나씩 생성되어 <code>input_ids</code> 길이가 늘어나고, 마지막에 완전한 영어 문장이 만들어지면 <code>generate()</code>의 핵심 원리를 직접 구현한 것입니다."
+      },
+      {
+        "lang": "PYTHON",
+        "title": "실습 B · 미니 학습 루프 (labels -100 마스킹 + 3스텝 Loss 감소 확인)",
+        "intro": "실습 A와 별개로, 이제 학습 모드(model.train())에서 프롬프트 부분을 -100으로 가리고 정답 토큰에 대해서만 Loss를 줄여 봅니다. (※ 24GB GPU에서 4B 모델 전체 AdamW는 메모리가 많이 들므로, 실습용으로 마지막 레이어+lm_head만 학습해 OOM 없이 원리를 안전하게 확인합니다.)",
+        "code": "# 메모리 안전을 위해 마지막 Transformer Layer와 lm_head만 학습 대상으로 지정\nfor p in model.parameters():\n    p.requires_grad = False\nfor p in model.model.layers[-1].parameters():\n    p.requires_grad = True\nfor p in model.lm_head.parameters():\n    p.requires_grad = True\n\nmodel.train()\noptimizer = torch.optim.AdamW(\n    [p for p in model.parameters() if p.requires_grad], lr=5e-5\n)\n\nprompt = \"Q: 2+2=?\\nA:\"\nanswer = \" 4\"\nprompt_ids = tok(prompt, add_special_tokens=False).input_ids\nfull_ids = tok(prompt + answer, add_special_tokens=False, return_tensors=\"pt\").input_ids.to(model.device)\n\n# labels 생성: 질문(prompt_ids 길이만큼)은 -100으로 마스킹해 정답(' 4')만 학습!\nlabels = full_ids.clone()\nlabels[:, :len(prompt_ids)] = -100\nprint(\"full_ids:\", full_ids[0].tolist())\nprint(\"labels  :\", labels[0].tolist())\n\nfor step in range(3):\n    optimizer.zero_grad()\n    outputs = model(input_ids=full_ids, labels=labels)\n    loss = outputs.loss\n    loss.backward()\n    grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)\n    optimizer.step()\n    print(f\"Step {step+1} | Loss: {loss.item():.4f} | Grad Norm: {grad_norm.item():.4f}\")",
+        "interpret": "<code>labels</code> 앞쪽이 <code>-100</code>으로 채워지고 뒷부분(정답 토큰)만 원래 ID로 남아있는지 확인하세요. Step 1 → 2 → 3으로 갈수록 <code>Loss</code>가 뚜렷하게 내려가면 학습 루프가 정상 작동한 것입니다."
+      }
+    ],
+    "checklist": [
+      "model.generate() 없이 for문으로 Greedy Decoding을 구현해 토큰이 1개씩 이어 붙는 로그를 확인했다.",
+      "labels에서 프롬프트 길이만큼 -100으로 마스킹한 결과를 출력해 확인했다.",
+      "zero_grad → backward → clip_grad_norm_ → step 순서로 3스텝을 돌려 Loss가 줄어드는 것을 확인했다."
+    ],
+    "doneCriteria": "generate()와 Trainer 내부에서 일어나는 추론·학습 루프의 핵심 5줄을 남에게 설명할 수 있고, labels에 -100을 쓰는 이유를 안다."
+  },
+  {
+    "day": 6,
+    "week": 2,
+    "weekTitle": "LLM 추론 구조와 성능 측정",
+    "title": "정밀도(FP32/FP16/BF16)와 GPU 메모리 계산",
+    "goal": "Qwen3-4B를 FP32/FP16/BF16으로 직접 로드해 보며, OOM이 터지기 전에 파라미터 수와 정밀도만으로 GPU 메모리 점유량을 암산하는 능력을 기른다.",
+    "flow": [
+      "파라미터 수(4B)",
+      "× 데이터 타입 바이트",
+      "= 이론 가중치 VRAM",
+      "+ KV Cache·CUDA 오버헤드",
+      "= 실제 GPU 점유량"
+    ],
+    "concepts": [
+      {
+        "title": "01. 정밀도(FP32 / FP16 / BF16)와 메모리 공식",
+        "body": "신경망 가중치는 수십억 개의 소수(부동소수점)입니다. <strong>FP32</strong>는 숫자 1개당 4바이트, <strong>FP16과 BF16</strong>은 2바이트를 씁니다. 따라서 이론상 순수 가중치 크기는 <strong><code>파라미터 수 × 바이트 수</code></strong>입니다. <code>Qwen/Qwen3-4B</code>(약 4.0B)는 FP32면 약 <strong>16GB</strong>, BF16이면 약 <strong>8GB</strong>를 차지합니다."
+      },
+      {
+        "title": "02. 왜 FP16 대신 BF16을 표준으로 쓸까?",
+        "body": "FP16과 BF16은 똑같이 2바이트지만 비트 배분이 다릅니다. FP16은 최대 표현 숫자가 65,504로 작아 연산 중 값이 조금만 커져도 <code>Inf/NaN</code>(Overflow)이 쉽게 터집니다. 반면 <strong>BF16(Brain Float 16)</strong>은 소수점 정밀도를 조금 양보하는 대신 <strong>FP32와 동일한 지수(Exponent) 범위</strong>를 유지하므로, RTX 4090 같은 최신 GPU에서 학습·추론 모두의 사실상 표준입니다."
+      },
+      {
+        "title": "03. 왜 실제 nvidia-smi는 이론 가중치보다 더 먹을까?",
+        "body": "모델을 올린 직후에도 <code>가중치 + CUDA 컨텍스트(약 0.5~1GB)</code>가 필요하고, 추론이 시작되면 <strong>중간 활성화 값(Activations) + KV Cache</strong>가 추가됩니다. 특히 <strong>Full Fine-tuning 학습</strong> 시에는 가중치(2B) + Gradient(2B) + AdamW 옵티마이저 상태(FP32 기준 12B)가 합쳐져 <strong>추론 메모리의 4~8배</strong>가 필요합니다. (Day 5 실습 B에서 마지막 층만 학습한 이유도 바로 이것입니다!)"
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 · Qwen3-4B 정밀도별 이론 VRAM vs 실제 점유량 비교",
+        "intro": "같은 Qwen3-4B 모델을 FP32, FP16, BF16으로 번갈아 올리면서, 공식으로 계산한 이론값과 PyTorch가 실제로 점유한 VRAM의 차이를 숫자로 비교합니다.",
+        "code": "import gc, torch\nfrom transformers import AutoModelForCausalLM\n\nmodel_id = \"Qwen/Qwen3-4B\"\n\nfor name, dtype, bpp in [\n    (\"FP32\", torch.float32, 4),\n    (\"FP16\", torch.float16, 2),\n    (\"BF16\", torch.bfloat16, 2),\n]:\n    gc.collect()\n    torch.cuda.empty_cache()\n\n    m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).to(\"cuda\")\n    num_params = sum(p.numel() for p in m.parameters())\n    theory_gb = (num_params * bpp) / (1024 ** 3)\n    alloc_gb = torch.cuda.memory_allocated() / (1024 ** 3)\n    reserved_gb = torch.cuda.memory_reserved() / (1024 ** 3)\n\n    print(\n        f\"{name:4s} | Params: {num_params/1e9:.2f}B | \"\n        f\"이론: {theory_gb:5.2f} GB | Allocated: {alloc_gb:5.2f} GB | Reserved: {reserved_gb:5.2f} GB\"\n    )\n    del m\n    gc.collect()\n    torch.cuda.empty_cache()",
+        "interpret": "<code>Allocated</code>는 텐서가 실제로 쓰는 크기(이론값과 거의 일치), <code>Reserved</code>는 PyTorch 캐시 할당자가 GPU에서 미리 잡아둔 크기(<code>nvidia-smi</code>와 유사)입니다. 4B 모델이 BF16에서 약 7.5~8GB이므로 24GB GPU에 약 16GB의 KV Cache 여유 공간이 남는다는 감각을 잡으세요."
+      }
+    ],
+    "checklist": [
+      "Qwen/Qwen3-4B를 FP32, FP16, BF16으로 각각 로드해 이론값·Allocated·Reserved VRAM을 비교했다.",
+      "FP16과 BF16의 메모리 크기는 같지만 수치 안정성(Overflow)에서 BF16이 유리한 이유를 정리했다.",
+      "RTX 4090(24GB)에 4B, 8B, 14B 모델을 BF16으로 추론할 때 적재 가능 여부를 암산해 보았다."
+    ],
+    "doneCriteria": "모델 파라미터 수와 정밀도만 들으면 OOM이 나기 전에 내 GPU(24GB)에 올라갈지, KV Cache 여유가 얼마나 남을지 암산할 수 있다."
+  },
+  {
+    "day": 7,
+    "week": 2,
+    "weekTitle": "LLM 추론 구조와 성능 측정",
+    "title": "Prefill, Decode 그리고 KV Cache",
+    "goal": "Day 5의 단순 for문이 왜 느린지 KV Cache 유무로 직접 확인하고, 입력 길이에 따른 Prefill(TTFT)과 Decode(TPOT)의 병목 차이를 숫자로 체감한다.",
+    "flow": [
+      "긴 프롬프트 입력",
+      "Prefill (병렬 행렬곱 · TTFT)",
+      "KV Cache에 K,V 저장",
+      "Decode (1토큰씩 순차 · TPOT)",
+      "Memory-bandwidth 병목"
+    ],
+    "concepts": [
+      {
+        "title": "01. Day 5 추론 루프의 치명적 낭비와 KV Cache",
+        "body": "Day 5에서 짠 <code>greedy_generate</code>는 토큰이 1개 늘어날 때마다 앞선 모든 토큰의 Key, Value 행렬을 처음부터 다시 계산합니다(연산량 <code>O(N²)</code>). 이전 토큰들의 Key·Value는 미래 토큰이 추가돼도 변하지 않으므로(Causal Mask), GPU 메모리에 저장해 두고 새로 들어온 토큰 1개분만 계산해 이어 붙이는 것이 <strong>KV Cache</strong>입니다. 연산량을 <code>O(N)</code>으로 줄이는 대신 시퀀스가 길수록 VRAM을 소비합니다."
+      },
+      {
+        "title": "02. 추론의 두 단계: Prefill(TTFT) vs Decode(TPOT)",
+        "body": "• <strong>Prefill</strong>: 입력 프롬프트 전체를 한 번에 병렬 행렬곱해 첫 토큰을 뽑는 단계입니다. 소요 시간을 <strong>TTFT(Time To First Token)</strong>라 하며, GPU 연산량(<strong>Compute-bound</strong>)이 병목입니다.<br>• <strong>Decode</strong>: 이후 토큰을 1개씩 순차 생성하는 단계입니다. 토큰당 시간을 <strong>TPOT(Time Per Output Token)</strong>라 하며, 토큰 1개 뽑을 때마다 Qwen3-4B 가중치 8GB 전체와 KV Cache를 VRAM에서 읽어와야 해 <strong>메모리 대역폭(Memory-bound)</strong>이 병목입니다."
+      },
+      {
+        "title": "03. GPU 시간 측정 시 torch.cuda.synchronize()가 필수인 이유",
+        "body": "PyTorch의 CUDA 연산은 비동기(Asynchronous)입니다. CPU가 GPU에 '계산해!'라고 명령만 던지고 바로 다음 줄(<code>time.perf_counter()</code>)로 넘어가 버리므로, <strong>시간 측정 시작 전후에 반드시 <code>torch.cuda.synchronize()</code></strong>를 넣어 GPU 작업이 실제로 끝날 때까지 기다려야 정확한 시간이 나옵니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · KV Cache 켜기(True) vs 끄기(False) 속도 비교 (Qwen3-4B)",
+        "intro": "먼저 Qwen3-4B에서 동일한 150토큰을 생성할 때 KV Cache 유무가 얼마나 큰 속도 차이를 만드는지 측정합니다.",
+        "code": "import time, torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id, torch_dtype=torch.bfloat16, device_map=\"auto\"\n)\nmodel.eval()\n\ninputs = tok(\"Explain why KV cache speeds up LLM inference step by step:\", return_tensors=\"pt\").to(\"cuda\")\n\n# GPU 워밍업 (첫 실행 CUDA 초기화 시간 제외)\nwith torch.no_grad():\n    _ = model.generate(**inputs, max_new_tokens=5)\n\nfor use_cache in [True, False]:\n    torch.cuda.synchronize()\n    t0 = time.perf_counter()\n    with torch.no_grad():\n        out = model.generate(**inputs, max_new_tokens=150, do_sample=False, use_cache=use_cache)\n    torch.cuda.synchronize()\n    dt = time.perf_counter() - t0\n    gen_n = out.shape[1] - inputs[\"input_ids\"].shape[1]\n    print(f\"use_cache={str(use_cache):5s} | {gen_n} tokens | {dt:.2f}s | {gen_n/dt:5.1f} tok/s\")",
+        "interpret": "<code>use_cache=True</code>가 <code>False</code>보다 수 배 이상 빠르게 나옵니다. 생성 길이를 150 → 500토큰으로 늘리면 <code>False</code> 쪽의 시간은 제곱으로 폭증합니다."
+      },
+      {
+        "lang": "PYTHON",
+        "title": "실습 B · 입력 길이(50 vs 1000토큰)에 따른 TTFT vs TPOT 분리 측정",
+        "intro": "이번에는 프롬프트 길이를 확 늘렸을 때 첫 토큰 시간(TTFT, Prefill)과 토큰당 생성 시간(TPOT, Decode)이 각각 어떻게 변하는지 확인합니다.",
+        "code": "def measure_ttft_tpot(prompt_text: str, gen_len: int = 50):\n    inp = tok(prompt_text, return_tensors=\"pt\").to(\"cuda\")\n    in_len = inp[\"input_ids\"].shape[1]\n\n    # 1) TTFT 근사: 첫 토큰 1개만 생성(Prefill + 1 Decode)\n    torch.cuda.synchronize()\n    t0 = time.perf_counter()\n    with torch.no_grad():\n        _ = model.generate(**inp, max_new_tokens=1, do_sample=False, use_cache=True)\n    torch.cuda.synchronize()\n    ttft = time.perf_counter() - t0\n\n    # 2) 전체 시간(1 + gen_len 토큰)에서 TTFT를 빼서 순수 Decode 평균 시간(TPOT) 계산\n    torch.cuda.synchronize()\n    t1 = time.perf_counter()\n    with torch.no_grad():\n        _ = model.generate(**inp, max_new_tokens=1 + gen_len, do_sample=False, use_cache=True)\n    torch.cuda.synchronize()\n    total = time.perf_counter() - t1\n    tpot_ms = ((total - ttft) / gen_len) * 1000\n    print(f\"Prompt ~{in_len:4d} tok | TTFT: {ttft*1000:6.1f} ms | TPOT: {tpot_ms:5.2f} ms/tok\")\n\nshort_p = \"Summarize AI research in one paragraph. \" * 4\nlong_p  = \"Summarize AI research in one paragraph. \" * 120\nmeasure_ttft_tpot(short_p)\nmeasure_ttft_tpot(long_p)",
+        "interpret": "프롬프트가 20배 길어지면 <strong>TTFT(Prefill)</strong>는 눈에 띄게 늘어나지만, <strong>TPOT(Decode)</strong>은 거의 비슷하게 유지됩니다. Prefill은 입력 길이에 민감한 연산 단계이고, Decode는 매 스텝 가중치를 읽는 메모리 대역폭 단계이기 때문입니다."
+      }
+    ],
+    "checklist": [
+      "Qwen/Qwen3-4B에서 use_cache=True vs False 생성 시간을 비교하고 속도 배수를 기록했다.",
+      "실습 B로 짧은 입력(~50토큰) vs 긴 입력(~1000토큰)의 TTFT와 TPOT 변화를 직접 측정했다.",
+      "워밍업 실행과 torch.cuda.synchronize()가 GPU 벤치마킹에 필수인 이유를 이해했다."
+    ],
+    "doneCriteria": "Prefill(TTFT, Compute-bound)과 Decode(TPOT, Memory-bound)의 차이를 오늘 측정한 숫자를 들어 설명할 수 있다."
+  },
+  {
+    "day": 8,
+    "week": 2,
+    "weekTitle": "LLM 추론 구조와 성능 측정",
+    "title": "vLLM 실행 구조와 Continuous Batching",
+    "goal": "Hugging Face generate()의 배치 한계를 이해하고, 연구실 표준 추론 엔진인 vLLM(PagedAttention + Continuous Batching)으로 Qwen3-4B를 고속 추론하며 메모리 옵션을 제어한다.",
+    "flow": [
+      "50개 프롬프트 요청",
+      "PagedAttention (KV 블록 분할)",
+      "Continuous Batching (빈 슬롯 즉시 투입)",
+      "OOM 제어 옵션 튜닝"
+    ],
+    "concepts": [
+      {
+        "title": "01. Hugging Face generate()로 50개 문장을 돌리면 왜 느릴까?",
+        "body": "Day 3에서 본 정적 배치(Static Batching)는 50개 중 49개 문장이 20토큰 만에 끝나도 <strong>가장 긴 1개 문장(500토큰)이 끝날 때까지 GPU 슬롯 49개가 놀고 있어야</strong> 합니다. 게다가 각 요청의 최대 길이만큼 연속된 KV Cache 메모리를 미리 잡아두어야 해서 VRAM 낭비가 심해 큰 배치를 태울 수 없습니다."
+      },
+      {
+        "title": "02. vLLM의 두 무기: PagedAttention & Continuous Batching",
+        "body": "• <strong>PagedAttention</strong>: 운영체제 가상메모리처럼 KV Cache를 작은 페이지(블록) 단위로 쪼개 필요한 만큼만 동적으로 할당해 메모리 단편화를 없앱니다.<br>• <strong>Continuous Batching</strong>: 한 요청이 EOS를 만나 끝나는 즉시, 다른 요청을 기다리지 않고 대기열의 새 요청을 그 자리에 바로 끼워 넣어 GPU 활용률을 극대화합니다."
+      },
+      {
+        "title": "03. vLLM OOM이 떴을 때 건드려야 할 3가지 옵션",
+        "body": "vLLM은 시작 시 VRAM의 <code>gpu_memory_utilization</code>(기본 0.9)을 미리 예약한 뒤, 모델 가중치를 제외한 나머지 공간 전체를 KV Cache 블록 풀로 만듭니다. OOM이나 시작 실패가 나면 ① <strong><code>max_model_len</code></strong>을 모델 기본 최대치(Qwen3는 32K~40K)에서 실제 필요한 길이(예: 4096)로 낮추고, ② <strong><code>gpu_memory_utilization</code></strong>(예: 0.75~0.85)을 조정하고, ③ 동시 처리 수 <strong><code>max_num_seqs</code></strong>를 줄여 해결합니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 · vLLM으로 Qwen3-4B 50개 배치 추론 & KV Cache 블록 로그 관찰",
+        "intro": "Qwen/Qwen3-4B를 vLLM 엔진으로 띄워 50개 수학 질문을 한 번에 추론하고, 시작 로그에 찍히는 KV Cache 용량과 초당 처리량(tok/s)을 확인합니다.",
+        "code": "import time\nfrom transformers import AutoTokenizer\nfrom vllm import LLM, SamplingParams\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\n\n# 1. Day 3에서 배운 Chat Template을 50개 질문에 미리 적용\nprompts = [\n    tok.apply_chat_template(\n        [{\"role\": \"user\", \"content\": f\"Calculate {i} * 17 + 5 step by step.\"}],\n        tokenize=False,\n        add_generation_prompt=True,\n        enable_thinking=False,  # 우선 간결한 답변으로 속도 체감\n    )\n    for i in range(1, 51)\n]\n\n# 2. vLLM 엔진 초기화 (실행 시 터미널의 'GPU KV cache size' 로그를 꼭 확인!)\nllm = LLM(\n    model=model_id,\n    dtype=\"bfloat16\",\n    gpu_memory_utilization=0.80,\n    max_model_len=4096,\n    max_num_seqs=64,\n)\nparams = SamplingParams(temperature=0.0, max_tokens=256)\n\n# 3. 50개 요청 오프라인 배치 추론 및 Throughput 측정\nt0 = time.perf_counter()\noutputs = llm.generate(prompts, params)\nelapsed = time.perf_counter() - t0\n\ntotal_tokens = sum(len(o.outputs[0].token_ids) for o in outputs)\nprint(f\"50 requests | {elapsed:.2f}s | Total tokens: {total_tokens} | Throughput: {total_tokens/elapsed:.1f} tok/s\")\nprint(\"샘플 0 출력:\", outputs[0].outputs[0].text[:120])",
+        "interpret": "터미널 초기화 로그에서 <code>Available KV cache memory</code>와 <code>Maximum concurrency for 4,096 tokens</code> 숫자를 눈으로 확인하세요. <code>gpu_memory_utilization</code>을 0.60과 0.85로 바꿔 다시 실행해 보면 KV Cache 블록 수와 동시 처리 가능 배수가 어떻게 변하는지 바로 보입니다."
+      }
+    ],
+    "checklist": [
+      "Day 3의 Chat Template을 적용한 50개 프롬프트를 Qwen/Qwen3-4B vLLM으로 추론해 Throughput(tok/s)을 기록했다.",
+      "vLLM 시작 로그에서 Available KV cache memory와 Maximum concurrency 숫자를 찾아 읽었다.",
+      "gpu_memory_utilization(0.6 vs 0.85) 또는 max_model_len을 바꿨을 때 KV Cache 가용량 변화를 확인했다."
+    ],
+    "doneCriteria": "vLLM이 Hugging Face generate()보다 빠른 두 가지 이유를 설명하고, vLLM OOM 시 조정할 파라미터 3가지를 바로 말할 수 있다."
+  },
+  {
+    "day": 9,
+    "week": 2,
+    "weekTitle": "LLM 추론 구조와 성능 측정",
+    "title": "Generation 설정과 Stopping Criteria 제어",
+    "goal": "샘플링 파라미터(temperature, top_p)의 효과를 확인하고, LRM 추론 연구의 핵심인 생성 중단 시점(</think> 등)과 finish_reason을 정확히 제어·기록한다.",
+    "flow": [
+      "모델 Logits",
+      "Temperature / Top-p 선택",
+      "토큰 생성",
+      "Stopping Criteria 검사",
+      "finish_reason(stop vs length) 기록"
+    ],
+    "concepts": [
+      {
+        "title": "01. Greedy(temp=0) vs Sampling(temp=0.6, top_p=0.95)",
+        "body": "<code>temperature=0.0</code>은 항상 확률 1등 토큰만 뽑는 결정적(Deterministic) 방식이라 기본 Baseline 재현에 편리합니다. 반면 <code>temperature &gt; 0, top_p &lt; 1</code>은 확률 분포에 따라 다양하게 샘플링합니다. 특히 Qwen3-4B의 <strong>Thinking 모드(<code>enable_thinking=True</code>)</strong>에서는 Greedy 디코딩 시 간혹 무한 반복 루프에 빠질 수 있어, 공식 권장 설정인 <code>temperature=0.6, top_p=0.95</code>와 Greedy를 직접 비교해 보는 것이 중요합니다."
+      },
+      {
+        "title": "02. LRM 연구의 핵심 지표: finish_reason(stop vs length)",
+        "body": "추론 모델(LRM) 효율화 연구에서 모델이 틀렸을 때, '답을 끝까지 내고 틀린 것(<code>finish_reason == \"stop\"</code>)'인지 '생각을 너무 길게 하다가 <code>max_tokens</code>에 잘려 답도 못 쓴 것(<code>finish_reason == \"length\"</code>)'인지는 완전히 다른 원인입니다. 따라서 실험 결과에는 항상 <code>finish_reason</code>을 저장해야 합니다."
+      },
+      {
+        "title": "03. vLLM stop 옵션 vs Hugging Face 커스텀 StoppingCriteria",
+        "body": "단순히 특정 문자열(예: <code>\"&lt;/think&gt;\"</code>, <code>\"\\n\\nFinal Answer:\"</code>)이나 토큰 ID가 나올 때 멈추는 건 vLLM의 <code>SamplingParams(stop=...)</code>가 가장 빠르고 깔끔합니다. 반대로 '특정 확률/엔트로피 조건이나 최소 생성 길이 이후에 동적으로 멈추는' 연구용 커스텀 중단 로직을 프로토타이핑할 때는 Hugging Face의 <code>StoppingCriteria</code> 클래스를 상속해 구현합니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · vLLM temperature 비교 & </think> 조기 중단 + finish_reason 확인",
+        "intro": "Qwen3-4B의 Thinking 모드를 켠 상태에서 ① temperature 0.0 vs 0.7의 출력 일관성을 비교하고, ② stop=['</think>']로 사고 과정이 끝나는 즉시 멈추게 제어해 봅니다.",
+        "code": "from transformers import AutoTokenizer\nfrom vllm import LLM, SamplingParams\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\nllm = LLM(model=model_id, dtype=\"bfloat16\", max_model_len=4096, gpu_memory_utilization=0.8)\n\nprompt = tok.apply_chat_template(\n    [{\"role\": \"user\", \"content\": \"If a train travels 60km in 1.5 hours, what is its speed?\"}],\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True,\n)\n\n# 1. Temperature 0.0 vs 0.7 일관성 비교 (같은 질문 3회 반복)\nfor temp in [0.0, 0.7]:\n    p = SamplingParams(temperature=temp, top_p=0.95, max_tokens=120)\n    outs = llm.generate([prompt] * 3, p, use_tqdm=False)\n    unique_cnt = len({o.outputs[0].text for o in outs})\n    print(f\"temp={temp} | 3회 중 서로 다른 출력 수: {unique_cnt}\")\n\n# 2. </think> 문자열이 나오면 즉시 중단하고 finish_reason 확인\nstop_params = SamplingParams(\n    temperature=0.6,\n    top_p=0.95,\n    max_tokens=512,\n    stop=[\"</think>\"],\n    include_stop_str_in_output=True,\n)\nres = llm.generate([prompt], stop_params, use_tqdm=False)[0].outputs[0]\nprint(\"\\n=== </think> 중단 결과 ===\")\nprint(\"finish_reason:\", res.finish_reason, \"| stop_reason:\", res.stop_reason, \"| tokens:\", len(res.token_ids))\nprint(\"출력 끝부분:\", repr(res.text[-120:]))",
+        "interpret": "<code>temp=0.0</code>은 3회 모두 동일한 출력(서로 다른 수 1)이 나오고, <code>temp=0.7</code>은 다양한 사고 경로가 나옵니다. <code>stop=[\"&lt;/think&gt;\"]</code> 테스트에서는 <code>finish_reason: stop</code>과 함께 출력이 정확히 <code>&lt;/think&gt;</code>에서 끊기는지 확인하세요. (만약 <code>max_tokens</code>를 50으로 낮춰보면 <code>finish_reason: length</code>로 바뀝니다!)"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "실습 B · Hugging Face 커스텀 StoppingCriteria 구현 (동적 중단 로직)",
+        "intro": "문자열 일치를 넘어 '최소 N토큰 생성 후 특정 토큰 ID가 나오면 중단'하는 커스텀 중단 클래스를 Hugging Face로 직접 구현해 봅니다. (※ 실습 A와 GPU 메모리가 겹치지 않게 별도 파이썬 프로세스로 실행하세요.)",
+        "code": "import torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map=\"auto\")\n\nclass StopOnTokenAfterMinLen(StoppingCriteria):\n    def __init__(self, target_id: int, prompt_len: int, min_new_tokens: int = 10):\n        self.target_id = target_id\n        self.prompt_len = prompt_len\n        self.min_new_tokens = min_new_tokens\n\n    def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor, **kwargs) -> bool:\n        generated = input_ids.shape[1] - self.prompt_len\n        if generated < self.min_new_tokens:\n            return False\n        return input_ids[0, -1].item() == self.target_id\n\nthink_end_id = tok.convert_tokens_to_ids(\"</think>\")\nprompt = tok.apply_chat_template(\n    [{\"role\": \"user\", \"content\": \"What is 13 + 29?\"}],\n    tokenize=False, add_generation_prompt=True, enable_thinking=True\n)\ninp = tok(prompt, add_special_tokens=False, return_tensors=\"pt\").to(model.device)\ncriteria = StoppingCriteriaList([StopOnTokenAfterMinLen(think_end_id, inp[\"input_ids\"].shape[1], min_new_tokens=5)])\n\nwith torch.no_grad():\n    out = model.generate(**inp, max_new_tokens=256, do_sample=False, stopping_criteria=criteria)\nprint(\"생성된 텍스트 끝부분:\", repr(tok.decode(out[0][inp[\"input_ids\"].shape[1]:])[-80:]))",
+        "interpret": "<code>tok.convert_tokens_to_ids(\"&lt;/think&gt;\")</code>로 특수 토큰의 정수 ID를 얻고, 매 생성 스텝마다 <code>__call__</code>이 <code>True</code>를 반환하는 즉시 <code>generate()</code>가 멈추는 구조를 확인하세요."
+      }
+    ],
+    "checklist": [
+      "temperature=0.0과 0.7로 같은 질문을 3회 반복해 일관성 차이를 확인했다.",
+      "vLLM에서 stop=['</think>']와 max_tokens=50/512를 바꿔가며 finish_reason(stop vs length) 변화를 확인했다.",
+      "Hugging Face StoppingCriteria를 상속해 커스텀 중단 클래스를 실행하고 원하는 시점에 끊김을 확인했다."
+    ],
+    "doneCriteria": "원하는 문자열이나 토큰 조건에서 생성을 정확히 중단시키고, 결과에 finish_reason(stop vs length)을 구분해 기록할 수 있다."
+  },
+  {
+    "day": 10,
+    "week": 2,
+    "weekTitle": "LLM 추론 구조와 성능 측정",
+    "title": "추론 성능 벤치마킹 & Tensor Parallelism 이해",
+    "goal": "Batch Size에 따른 Latency와 Throughput의 트레이드오프를 직접 측정하고, 멀티 GPU에서 Data Parallel(DDP)과 Tensor Parallelism(TP) 중 언제 무엇을 써야 하는지 판단한다.",
+    "flow": [
+      "Batch Size 1→64 확장",
+      "Latency vs Throughput 측정",
+      "멀티 GPU 구조 비교",
+      "Data Parallel vs Tensor Parallel 선택"
+    ],
+    "concepts": [
+      {
+        "title": "01. Latency와 Throughput은 왜 반대로 움직일까?",
+        "body": "<strong>Latency</strong>는 요청 1개가 응답을 받기까지 걸리는 시간(초), <strong>Throughput</strong>은 GPU 전체가 초당 뽑아내는 총 토큰 수(tok/s)입니다. Day 7에서 Decode는 <strong>메모리 대역폭 병목</strong>이라고 배웠습니다. Qwen3-4B 가중치 8GB를 VRAM에서 한 번 읽어올 때 1명분만 계산하나 32명분을 같이 계산하나 읽는 시간은 거의 같습니다! 그래서 Batch Size를 키우면 <strong>Throughput은 폭발적으로 오르지만</strong>, 연산량과 KV Cache 읽기가 조금씩 늘어 <strong>개별 Latency는 소폭 증가</strong>합니다."
+      },
+      {
+        "title": "02. DDP(Data Parallel) vs Tensor Parallelism(TP)",
+        "body": "• <strong>DDP / Data Parallel</strong>: 여러 GPU에 <strong>같은 모델 전체를 각각 1벌씩 복제</strong>해 올려놓고 데이터(배치)를 나눠 처리합니다.<br>• <strong>Tensor Parallelism(TP)</strong>: <strong>하나의 거대한 모델 행렬 자체를 여러 GPU에 쪼개</strong> 올려놓고, 매 레이어마다 GPU 간 통신(All-Reduce)으로 결과를 합치며 함께 연산합니다."
+      },
+      {
+        "title": "03. GPU 2장이 있을 때 Qwen3-4B는 TP를 써야 할까?",
+        "body": "무조건 <code>tensor_parallel_size=2</code>가 좋은 게 아닙니다! <code>Qwen3-4B</code>(BF16 ≈ 8GB)처럼 <strong>GPU 1장에 충분히 올라가는 모델</strong>로 벤치마크 1,000문제를 오프라인 평가할 때는, TP로 쪼개서 GPU 간 통신 비용을 내는 것보다 <strong>GPU 0과 GPU 1에 각각 모델을 띄워 500문제씩 나눠 돌리는(Data Parallel)</strong> 편이 총 처리량이 더 높습니다. TP는 32B/70B처럼 1장에 안 올라가거나, 단일 요청 Latency를 극한으로 줄여야 할 때 필수입니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · Batch Size(1, 8, 32, 64)별 Latency & Throughput 측정 (Qwen3-4B)",
+        "intro": "요청 수를 1개에서 64개까지 늘려가며, 전체 소요 시간·요청당 평균 Latency·총 Throughput(tok/s)이 어떻게 변하는지 표로 찍어 봅니다.",
+        "code": "import time\nfrom transformers import AutoTokenizer\nfrom vllm import LLM, SamplingParams\n\nmodel_id = \"Qwen/Qwen3-4B\"\ntok = AutoTokenizer.from_pretrained(model_id)\nllm = LLM(model=model_id, dtype=\"bfloat16\", max_model_len=2048, gpu_memory_utilization=0.8)\nparams = SamplingParams(temperature=0.0, max_tokens=128)\n\nbase_prompt = tok.apply_chat_template(\n    [{\"role\": \"user\", \"content\": \"Explain DDP vs Tensor Parallelism in 3 bullet points.\"}],\n    tokenize=False, add_generation_prompt=True, enable_thinking=False\n)\n\nprint(f\"{'BS':>4s} | {'Total(s)':>9s} | {'Batch Lat(s)':>12s} | {'Throughput(tok/s)':>18s}\")\nprint(\"-\" * 52)\nfor bs in [1, 8, 32, 64]:\n    t0 = time.perf_counter()\n    outs = llm.generate([base_prompt] * bs, params, use_tqdm=False)\n    dt = time.perf_counter() - t0\n    tot_toks = sum(len(o.outputs[0].token_ids) for o in outs)\n    print(f\"{bs:4d} | {dt:9.2f} | {dt:12.2f} | {tot_toks/dt:18.1f}\")",
+        "interpret": "<code>BS=1 → 64</code>로 갈수록 <code>Batch Lat(s)</code>(요청이 끝날 때까지 기다리는 시간)는 천천히 늘어나지만, <code>Throughput(tok/s)</code>은 수십 배 가까이 치솟는 트레이드오프를 숫자로 확인하세요."
+      },
+      {
+        "lang": "BASH",
+        "title": "실습 B · (GPU 2장 이상 환경) Tensor Parallelism 실행 및 메모리 분산 확인",
+        "intro": "연구실 서버에 GPU가 2장 이상 비어 있다면, CUDA_VISIBLE_DEVICES로 2장을 지정하고 tensor_parallel_size=2를 줬을 때 각 GPU의 VRAM이 절반씩 나뉘는지 확인합니다.",
+        "code": "# 1. 다른 터미널에서 watch -n 1 nvidia-smi 를 켜두고 아래 실행\nCUDA_VISIBLE_DEVICES=0,1 python -c \"\nfrom vllm import LLM\nllm = LLM(model='Qwen/Qwen3-4B', dtype='bfloat16', tensor_parallel_size=2, max_model_len=2048, gpu_memory_utilization=0.5)\nprint('TP=2 로드 성공!')\n\" ",
+        "interpret": "단일 GPU에서는 약 8GB를 먹던 <code>Qwen3-4B</code> 가중치가 GPU 0과 GPU 1에 <strong>약 4GB씩 반반 나뉘어 올라가는 것</strong>을 <code>nvidia-smi</code>에서 확인할 수 있습니다."
+      }
+    ],
+    "checklist": [
+      "Qwen/Qwen3-4B로 Batch Size 1, 8, 32, 64의 Latency와 Throughput(tok/s)을 측정해 표로 기록했다.",
+      "Batch Size 증가 시 Throughput이 크게 오르는 이유를 Day 7의 메모리 대역폭 병목과 연결해 이해했다.",
+      "DDP(Data Parallel)와 Tensor Parallelism의 차이와 Qwen3-4B 오프라인 평가 시 선택 기준을 정리했다."
+    ],
+    "doneCriteria": "Batch Size 변화에 따른 Latency-Throughput 트레이드오프를 실측 숫자로 제시하고, 모델 크기에 따라 DP vs TP를 올바르게 선택할 수 있다."
+  },
+  {
+    "day": 11,
+    "week": 3,
+    "weekTitle": "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+    "title": "설정 분리, Seed 고정, Git 실험 기록",
+    "goal": "코드 수정 없이 CLI 인자만으로 실험 조건을 바꾸고, 실행 시점의 Git Commit 해시·설정·Seed가 결과 폴더에 자동 기록되는 재현성 뼈대를 만든다.",
+    "flow": [
+      "CLI 인자(argparse)",
+      "Random Seed 일괄 고정",
+      "Git Commit 해시 추출",
+      "결과 폴더 meta.json 저장"
+    ],
+    "concepts": [
+      {
+        "title": "01. 왜 하드코딩 대신 argparse부터 시작할까?",
+        "body": "실험할 때마다 파이썬 파일을 열어 <code>max_tokens = 512</code>를 <code>1024</code>로 고쳐 돌리면, 나중에 '그 숫자가 어느 설정에서 나왔는지' 추적할 방법이 사라집니다. Hydra 같은 무거운 도구보다 파이썬 내장 <strong><code>argparse</code></strong>로 모델명·온도·토큰 한도·출력 폴더를 분리하는 것이 가장 가볍고 실수가 없습니다."
+      },
+      {
+        "title": "02. Random Seed 고정과 재현성의 한계",
+        "body": "샘플링(<code>temp &gt; 0</code>)이나 데이터 셔플이 들어가면 실행마다 결과가 흔들립니다. Python <code>random</code>, <code>numpy</code>, <code>torch</code>(CPU/CUDA), 그리고 vLLM의 <code>SamplingParams(seed=...)</code>까지 한 번에 고정하는 유틸 함수를 만들어 두세요. (참고: GPU 부동소수점 병렬 연산 특성상 미세한 차이는 생길 수 있지만, 통계적 재현성은 크게 안정됩니다.)"
+      },
+      {
+        "title": "03. 코드와 결과를 영구히 연결하는 meta.json",
+        "body": "실험이 시작되는 순간 결과 폴더 안에 <strong>① 실행 시각, ② 현재 Git Commit 해시(<code>git rev-parse HEAD</code>), ③ 커밋 안 된 수정 여부(<code>git status</code>), ④ 모든 하이퍼파라미터(<code>vars(args)</code>)</strong>를 <code>meta.json</code>으로 자동 저장하면, 몇 달 뒤 논문을 쓸 때도 완벽한 근거가 남습니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 · exp_utils.py 작성 및 터미널 인자 실행 테스트",
+        "intro": "이번 주 미니 연구(Day 12~15) 전체에서 계속 불러다 쓸 재현성 유틸리티(exp_utils.py)를 만들고, 실제로 CLI 인자를 바꿔 meta.json이 생성되는지 확인합니다.",
+        "code": "# 파일명: exp_utils.py\nimport argparse, json, os, random, subprocess, time\nimport numpy as np, torch\n\ndef set_seed(seed: int):\n    random.seed(seed)\n    np.random.seed(seed)\n    torch.manual_seed(seed)\n    torch.cuda.manual_seed_all(seed)\n\ndef get_git_info():\n    try:\n        commit = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\n        dirty = bool(subprocess.check_output([\"git\", \"status\", \"--porcelain\"], text=True).strip())\n        return {\"commit\": commit, \"is_dirty\": dirty}\n    except Exception:\n        return {\"commit\": \"no-git\", \"is_dirty\": None}\n\ndef save_meta(out_dir: str, args):\n    os.makedirs(out_dir, exist_ok=True)\n    meta = {\n        \"timestamp\": time.strftime(\"%Y-%m-%d %H:%M:%S\"),\n        \"git\": get_git_info(),\n        \"args\": vars(args),\n    }\n    path = os.path.join(out_dir, \"meta.json\")\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        json.dump(meta, f, ensure_ascii=False, indent=2)\n    return path\n\nif __name__ == \"__main__\":\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--model\", default=\"Qwen/Qwen3-4B\")\n    p.add_argument(\"--enable_thinking\", action=\"store_true\")\n    p.add_argument(\"--max_tokens\", type=int, default=1024)\n    p.add_argument(\"--seed\", type=int, default=42)\n    p.add_argument(\"--out_dir\", default=\"results/exp00_test\")\n    args = p.parse_args()\n\n    set_seed(args.seed)\n    saved = save_meta(args.out_dir, args)\n    print(\"Saved:\", saved)",
+        "interpret": "터미널에서 <code>git init && git add exp_utils.py && git commit -m \"init\"</code> 후 <code>python exp_utils.py --max_tokens 512 --enable_thinking</code>을 실행해 <code>results/exp00_test/meta.json</code>을 열어보세요. <code>git.commit</code> 해시와 <code>is_dirty: false</code>, 그리고 넘긴 인자가 그대로 기록되어 있으면 완벽합니다."
+      }
+    ],
+    "checklist": [
+      "프로젝트 폴더에서 git init 후 exp_utils.py를 작성해 첫 commit을 남겼다.",
+      "set_seed()로 Python, NumPy, PyTorch CPU/CUDA 시드를 한 번에 고정하도록 구현했다.",
+      "터미널 인자만 바꿔 실행했을 때 results/.../meta.json에 Git 해시와 args가 자동 저장됨을 확인했다."
+    ],
+    "doneCriteria": "코드를 수정하지 않고 CLI 명령어만으로 다른 조건의 실험 폴더와 meta.json을 깔끔하게 생성할 수 있다."
+  },
+  {
+    "day": 12,
+    "week": 3,
+    "weekTitle": "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+    "title": "평가(Evaluation) 파이프라인과 JSONL 로깅",
+    "goal": "추론(infer.py)과 채점(eval.py)을 분리하고, Qwen3-4B의 추론 원문·토큰 수·지연시간·finish_reason을 JSONL로 저장·재채점하는 파이프라인을 완성한다.",
+    "flow": [
+      "고정 테스트셋(GSM8K 100문)",
+      "infer.py (vLLM 추론)",
+      "outputs.jsonl 저장",
+      "eval.py (파싱·채점 분리)",
+      "정확도·토큰 집계"
+    ],
+    "concepts": [
+      {
+        "title": "01. 왜 infer.py와 eval.py를 반드시 분리해야 할까?",
+        "body": "LLM 평가에서 정답 파싱(예: <code>\\boxed{42}</code>나 마지막 숫자 추출) 버그는 거의 매번 생깁니다. 추론과 채점을 한 파일에 섞어두면 정규식 한 글자 고칠 때마다 GPU 추론을 처음부터 다시 돌려야 합니다. <strong><code>infer.py</code>는 모델 원문과 토큰 메타정보를 <code>outputs.jsonl</code>에 저장만 하고, <code>eval.py</code>는 그 파일을 읽어 CPU에서 1초 만에 채점</strong>하도록 분리하세요."
+      },
+      {
+        "title": "02. 왜 일반 JSON이 아니라 JSONL(JSON Lines)인가?",
+        "body": "일반 JSON 배열(<code>[...]</code>)은 마지막 <code>]</code>가 닫히기 전에 서버가 꺼지면 파일 전체가 깨집니다. <strong>JSONL</strong>은 한 줄에 문제 1개의 JSON 객체를 기록하므로 중단되어도 이전 줄은 안전하게 살아있고, <code>pandas.read_json(..., lines=True)</code> 한 줄로 바로 데이터프레임 분석이 가능합니다."
+      },
+      {
+        "title": "03. Qwen3-4B 평가 시 주의점: <think> 내부 숫자 오탐 방지",
+        "body": "Thinking 모드가 켜진 <code>Qwen/Qwen3-4B</code> 출력은 <code>&lt;think&gt;...중간 계산...&lt;/think&gt;최종 답변</code> 형태입니다. 만약 <code>&lt;think&gt;</code> 부분을 떼지 않고 파싱하거나 모델이 <code>max_tokens</code>에 잘려 <code>&lt;/think&gt;</code>를 못 닫았을 때를 구분하지 않으면 채점이 왜곡됩니다. 따라서 <code>eval.py</code>에서 <code>&lt;/think&gt;</code> 뒤쪽 텍스트를 우선 파싱하는 로직이 핵심입니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · infer.py (GSM8K 100문제 추론 → meta.json + outputs.jsonl 저장)",
+        "intro": "Day 11의 exp_utils.py와 Day 8~9의 vLLM 설정을 결합해, GSM8K 테스트셋 앞 100문제를 Qwen/Qwen3-4B로 추론하고 JSONL로 저장하는 스크립트를 완성합니다.",
+        "code": "# 파일명: infer.py\nimport argparse, json, os, time\nfrom datasets import load_dataset\nfrom transformers import AutoTokenizer\nfrom vllm import LLM, SamplingParams\nfrom exp_utils import set_seed, save_meta\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--model\", default=\"Qwen/Qwen3-4B\")\n    p.add_argument(\"--n_samples\", type=int, default=100)\n    p.add_argument(\"--enable_thinking\", action=\"store_true\")\n    p.add_argument(\"--prompt_style\", choices=[\"default\", \"concise\"], default=\"default\")\n    p.add_argument(\"--max_tokens\", type=int, default=1024)\n    p.add_argument(\"--temperature\", type=float, default=0.6)\n    p.add_argument(\"--seed\", type=int, default=42)\n    p.add_argument(\"--out_dir\", required=True)\n    args = p.parse_args()\n\n    set_seed(args.seed)\n    save_meta(args.out_dir, args)\n\n    ds = load_dataset(\"openai/gsm8k\", \"main\", split=f\"test[:{args.n_samples}]\")\n    tok = AutoTokenizer.from_pretrained(args.model)\n\n    sys_msg = (\n        \"Solve the math problem and end with 'Final Answer: <number>'.\"\n        if args.prompt_style == \"default\"\n        else \"Solve concisely without redundant verification. End with 'Final Answer: <number>'.\"\n    )\n    prompts = [\n        tok.apply_chat_template(\n            [{\"role\": \"system\", \"content\": sys_msg}, {\"role\": \"user\", \"content\": ex[\"question\"]}],\n            tokenize=False, add_generation_prompt=True, enable_thinking=args.enable_thinking,\n        )\n        for ex in ds\n    ]\n\n    llm = LLM(model=args.model, dtype=\"bfloat16\", max_model_len=4096, gpu_memory_utilization=0.8)\n    params = SamplingParams(\n        temperature=args.temperature, top_p=0.95 if args.temperature > 0 else 1.0,\n        max_tokens=args.max_tokens, seed=args.seed,\n    )\n\n    t0 = time.perf_counter()\n    outputs = llm.generate(prompts, params)\n    total_sec = time.perf_counter() - t0\n\n    out_path = os.path.join(args.out_dir, \"outputs.jsonl\")\n    with open(out_path, \"w\", encoding=\"utf-8\") as f:\n        for i, (ex, o) in enumerate(zip(ds, outputs)):\n            res = o.outputs[0]\n            gt = ex[\"answer\"].split(\"####\")[-1].strip().replace(\",\", \"\")\n            rec = {\n                \"id\": i,\n                \"question\": ex[\"question\"],\n                \"response\": res.text,\n                \"ground_truth\": gt,\n                \"prompt_tokens\": len(o.prompt_token_ids),\n                \"generated_tokens\": len(res.token_ids),\n                \"avg_latency_sec\": round(total_sec / len(ds), 4),\n                \"finish_reason\": res.finish_reason,\n            }\n            f.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n    print(f\"Saved {len(ds)} rows to {out_path} ({total_sec:.1f}s)\")\n\nif __name__ == \"__main__\":\n    main()",
+        "interpret": "먼저 <code>python infer.py --n_samples 10 --enable_thinking --out_dir results/smoke_test</code>로 10문제만 빠르게 스모크 테스트해 <code>outputs.jsonl</code>이 정상 생성되는지 확인하세요."
+      },
+      {
+        "lang": "PYTHON",
+        "title": "실습 B · eval.py (추론 재실행 없이 outputs.jsonl 파싱·채점)",
+        "intro": "실습 A가 만든 outputs.jsonl을 읽어 </think> 뒤쪽에서 최종 숫자를 추출해 채점하고, is_correct와 extracted_answer를 추가한 scored.jsonl을 생성합니다.",
+        "code": "# 파일명: eval.py\nimport argparse, json, os, re\n\ndef extract_answer(text: str):\n    # </think>가 있으면 사고 과정 뒤쪽(최종 답변부)에서만 추출\n    final_part = text.split(\"</think>\")[-1] if \"</think>\" in text else text\n    m = re.findall(r\"[-+]?\\d*\\.\\d+|\\d+\", final_part.replace(\",\", \"\"))\n    return m[-1] if m else None\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--exp_dir\", required=True)\n    args = p.parse_args()\n\n    in_path = os.path.join(args.exp_dir, \"outputs.jsonl\")\n    out_path = os.path.join(args.exp_dir, \"scored.jsonl\")\n\n    rows = [json.loads(line) for line in open(in_path, encoding=\"utf-8\")]\n    correct = 0\n    with open(out_path, \"w\", encoding=\"utf-8\") as f:\n        for r in rows:\n            pred = extract_answer(r[\"response\"])\n            ok = (pred is not None) and (pred.strip() == str(r[\"ground_truth\"]).strip())\n            r[\"extracted_answer\"] = pred\n            r[\"is_correct\"] = ok\n            correct += int(ok)\n            f.write(json.dumps(r, ensure_ascii=False) + \"\\n\")\n\n    avg_tok = sum(r[\"generated_tokens\"] for r in rows) / len(rows)\n    print(f\"[{args.exp_dir}] Acc: {correct/len(rows)*100:.2f}% ({correct}/{len(rows)}) | Avg Gen Tok: {avg_tok:.1f}\")\n\nif __name__ == \"__main__\":\n    main()",
+        "interpret": "<code>python eval.py --exp_dir results/smoke_test</code>를 돌려 1초 만에 정확도와 평균 토큰 수가 나오는지 확인하세요. 이제 파싱 규칙을 고쳐도 GPU 추론을 다시 돌릴 필요가 없습니다."
+      }
+    ],
+    "checklist": [
+      "infer.py와 eval.py를 별도 파일로 작성해 GSM8K 10문제 스모크 테스트를 통과했다.",
+      "outputs.jsonl에 id, response, ground_truth, prompt_tokens, generated_tokens, finish_reason이 빠짐없이 저장됨을 확인했다.",
+      "eval.py로 </think> 이후 최종 답변을 파싱해 GPU 재실행 없이 채점(scored.jsonl)에 성공했다."
+    ],
+    "doneCriteria": "infer.py(추론)와 eval.py(평가)가 완전히 분리되어 있고, JSONL 스키마에 정확도·토큰·중단이유 분석에 필요한 모든 필드가 담겨 있다."
+  },
+  {
+    "day": 13,
+    "week": 3,
+    "weekTitle": "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+    "title": "미니 실험 1 — Baseline 실행 및 오답·토큰 분석",
+    "goal": "Qwen3-4B Thinking 모드로 GSM8K 100문제 Baseline을 완주하고, 단순 정확도 숫자를 넘어 오답·과토큰 출력을 직접 읽어 개선 가설을 도출한다.",
+    "flow": [
+      "Baseline 100문 실행",
+      "정량 요약(평균·중앙값·reason)",
+      "오답/과토큰 10개 정성 읽기",
+      "개선 가설 1문장 도출"
+    ],
+    "concepts": [
+      {
+        "title": "01. 평균(Mean)만 보면 속는다: 중앙값과 finish_reason",
+        "body": "LRM은 쉬운 문제에서는 200토큰만 쓰다가도 어려운 문제 5개에서 무한 재검증에 빠져 1,024토큰(<code>length</code> 잘림)을 다 써버립니다. 이런 꼬리가 긴 분포에서는 평균 토큰 수만 보면 왜곡되므로 <strong>평균(Mean), 중앙값(Median), 90분위수(P90), 그리고 <code>finish_reason</code> 비율</strong>을 반드시 함께 봐야 합니다."
+      },
+      {
+        "title": "02. 연구자의 진짜 아이디어는 Error Analysis에서 나온다",
+        "body": "정확도 85%라는 숫자만 적고 끝나면 내일 무슨 실험을 해야 할지 모릅니다. ① <strong>틀린 문제 10개</strong>와 ② <strong>토큰을 가장 많이 쓴 문제 10개</strong>의 실제 <code>response</code>를 눈으로 읽어보세요. '이미 답을 구했는데 <code>Wait, let me double check...</code>를 4번 반복함', '<code>max_tokens</code>로 <code>&lt;/think&gt;</code>가 닫히기 전에 잘림', '정답은 맞았는데 파싱 오류' 같은 구체적인 패턴이 드러납니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "BASH",
+        "title": "실습 A · Baseline 100문제 실행 & 채점 (tmux 안에서 실행 권장)",
+        "intro": "Day 12에서 만든 파이프라인으로 Qwen/Qwen3-4B Thinking 모드의 공식 Baseline 결과를 생성합니다.",
+        "code": "python infer.py \\\n  --model Qwen/Qwen3-4B \\\n  --n_samples 100 \\\n  --enable_thinking \\\n  --prompt_style default \\\n  --max_tokens 1024 \\\n  --temperature 0.6 \\\n  --seed 42 \\\n  --out_dir results/exp01_baseline\n\npython eval.py --exp_dir results/exp01_baseline",
+        "interpret": "실행이 끝나면 <code>results/exp01_baseline/</code> 안에 <code>meta.json</code>, <code>outputs.jsonl</code>, <code>scored.jsonl</code> 세 파일이 모두 생성됩니다."
+      },
+      {
+        "lang": "PYTHON",
+        "title": "실습 B · analyze_baseline.py (지표 요약 + 오답·과토큰 케이스 출력)",
+        "intro": "실습 A가 만든 scored.jsonl을 Pandas로 읽어 정량 통계와 함께 실제 눈으로 점검할 오답/과토큰 샘플을 출력합니다.",
+        "code": "# 파일명: analyze_baseline.py\nimport pandas as pd\n\ndf = pd.read_json(\"results/exp01_baseline/scored.jsonl\", lines=True)\n\nprint(\"=== Baseline Summary (Qwen3-4B Thinking) ===\")\nprint(f\"Samples      : {len(df)}\")\nprint(f\"Accuracy     : {df['is_correct'].mean()*100:.2f}%\")\nprint(f\"Avg Tokens   : {df['generated_tokens'].mean():.1f}\")\nprint(f\"Median Tokens: {df['generated_tokens'].median():.1f}\")\nprint(f\"P90 Tokens   : {df['generated_tokens'].quantile(0.9):.1f}\")\nprint(\"\\nFinish Reason:\\n\", df[\"finish_reason\"].value_counts().to_string())\n\nprint(\"\\n=== [Error Analysis 1] 오답 중 토큰 상위 5개 ===\")\nfor _, r in df[~df[\"is_correct\"]].sort_values(\"generated_tokens\", ascending=False).head(5).iterrows():\n    print(f\"[ID {r['id']}] tok={r['generated_tokens']} reason={r['finish_reason']} | gt={r['ground_truth']} pred={r['extracted_answer']}\")\n    print(\"  끝부분:\", repr(r[\"response\"][-240:]))\n\nprint(\"\\n=== [Error Analysis 2] 정답이지만 토큰을 가장 많이 쓴 5개 (과잉 추론 확인) ===\")\nfor _, r in df[df[\"is_correct\"]].sort_values(\"generated_tokens\", ascending=False).head(5).iterrows():\n    print(f\"[ID {r['id']}] tok={r['generated_tokens']} | 'Wait' 등장 횟수: {r['response'].count('Wait')}\")",
+        "interpret": "오답이 주로 <code>finish_reason == 'length'</code>(잘림) 때문인지, 아니면 정답을 맞힌 문제에서도 <code>'Wait'</code> 같은 재검증 루프가 불필요하게 토큰을 쓰고 있는지 관찰해 <strong>하단 3줄 요약 메모장에 가설 1문장</strong>을 적어두세요."
+      }
+    ],
+    "checklist": [
+      "Qwen/Qwen3-4B Thinking 모드로 GSM8K 100문제 Baseline 추론과 채점을 완주했다.",
+      "정확도, 평균/중앙값/P90 토큰 수, finish_reason 분포를 확인했다.",
+      "오답과 과토큰 샘플의 실제 텍스트를 읽어보고, 토큰 낭비 또는 오답 패턴 2~3가지를 메모했다."
+    ],
+    "doneCriteria": "Baseline 숫자 요약과 함께 'Qwen3-4B가 어디서 토큰을 낭비하거나 틀리는지' 실제 사례 기반의 가설 1문장을 세울 수 있다."
+  },
+  {
+    "day": 14,
+    "week": 3,
+    "weekTitle": "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+    "title": "미니 실험 2 — 변수 하나만 바꾼 대조 실험",
+    "goal": "통제된 변인(One-Variable-at-a-Time) 원칙을 엄격히 지켜, Baseline과 모든 조건을 고정한 채 가설 변수 딱 1개만 바꾼 대조 실험을 완결한다.",
+    "flow": [
+      "Baseline 조건 100% 고정",
+      "가설 변수 딱 1개 변경",
+      "별도 폴더(exp02) 추론",
+      "동일 eval.py 공정 채점"
+    ],
+    "concepts": [
+      {
+        "title": "01. 왜 변수는 반드시 한 번에 하나만 바꿔야 할까?",
+        "body": "만약 대조 실험에서 프롬프트도 <code>concise</code>로 바꾸고 동시에 <code>max_tokens</code>도 512로 줄였더니 정확도가 2%p 떨어지고 토큰이 35% 줄었다면, <strong>그 결과가 프롬프트 때문인지 토큰 제한 때문인지 아무도 알 수 없습니다.</strong> 모델, 데이터셋 100문제, Seed, Temperature, 채점 스크립트는 100% 동일하게 고정하고 <strong>딱 1개의 변수만 변경</strong>해야 인과관계를 주장할 수 있습니다."
+      },
+      {
+        "title": "02. Qwen3-4B에서 바로 검증해 볼 대조 실험 선택지 (택 1)",
+        "body": "• <strong>실험안 A (프롬프트 효율화)</strong>: <code>--prompt_style concise</code>만 변경해 불필요한 재검증 문구를 줄였을 때 정확도 유지 + 토큰 절감 여부 검증<br>• <strong>실험안 B (Thinking On vs Off)</strong>: <code>--enable_thinking</code> 플래그만 빼서 비추론 모드의 정확도 하락폭과 토큰 절감폭 정량 측정<br>• <strong>실험안 C (토큰 예산 제어)</strong>: <code>--max_tokens 512</code>만 변경해 추론 예산 절반 축소 시 성능 트레이드오프 측정"
+      }
+    ],
+    "codes": [
+      {
+        "lang": "BASH",
+        "title": "실습 · 변수 딱 1개만 바꾼 대조 실험 실행 & 동일 eval.py 채점",
+        "intro": "아래 예시에서는 Baseline(exp01)과 모든 인자를 100% 동일하게 유지한 채 --prompt_style만 default → concise로 바꿉니다. (원하면 실험안 B나 C를 선택해도 좋습니다!)",
+        "code": "# [대조 실험] Baseline과 model, n_samples, enable_thinking, max_tokens, temp, seed 모두 동일!\n# 오직 --prompt_style concise 하나만 변경하고, 새 폴더 results/exp02_concise 에 저장\npython infer.py \\\n  --model Qwen/Qwen3-4B \\\n  --n_samples 100 \\\n  --enable_thinking \\\n  --prompt_style concise \\\n  --max_tokens 1024 \\\n  --temperature 0.6 \\\n  --seed 42 \\\n  --out_dir results/exp02_concise\n\n# 반드시 Baseline과 완전히 동일한 평가 스크립트로 채점\npython eval.py --exp_dir results/exp02_concise\n\n# (선택) 두 실험의 meta.json을 diff로 비교해 정말 변수 1개만 바뀌었는지 검증!\ndiff -u results/exp01_baseline/meta.json results/exp02_concise/meta.json",
+        "interpret": "마지막 <code>diff -u</code> 출력에서 <code>timestamp</code>, <code>out_dir</code>, 그리고 내가 의도한 <strong>변수 딱 1줄(<code>prompt_style</code>)만 다르게 나오면</strong> 교과서적인 통제 변인 실험이 완성된 것입니다."
+      }
+    ],
+    "checklist": [
+      "Day 13 관찰을 바탕으로 검증할 가설 1가지를 확정했다.",
+      "Baseline과 모델·시드·샘플·채점 로직을 100% 고정한 채 변수 딱 1개만 바꿔 대조 실험을 실행했다.",
+      "diff -u로 두 실험의 meta.json을 비교해 의도치 않은 변인 오염이 없음을 확인했다."
+    ],
+    "doneCriteria": "Baseline과 대조 실험이 동일한 JSONL 스키마와 meta.json을 갖춘 별도 폴더로 저장되어 즉시 비교 가능한 상태다."
+  },
+  {
+    "day": 15,
+    "week": 3,
+    "weekTitle": "재현 가능한 실험 파이프라인 & 미니 연구 완결",
+    "title": "결과 비교·시각화 및 재현 문서(README) 완성",
+    "goal": "Baseline과 대조 실험의 정확도-토큰 트레이드오프를 정량 표·분포 그래프·쌍대(Paired) 오답 분석으로 정리하고, 재현 가능한 README.md와 함께 Git으로 완결한다.",
+    "flow": [
+      "두 실험 scored.jsonl 로드",
+      "정확도·토큰 절감률 표",
+      "토큰 분포 그래프 + 회귀 분석",
+      "README.md 작성 & Git Commit"
+    ],
+    "concepts": [
+      {
+        "title": "01. 가설이 틀려도 훌륭한 연구 결과다",
+        "body": "대조 실험이 기대와 달리 정확도가 떨어지거나 토큰이 덜 줄어드는 건 연구에서 아주 자연스러운 일입니다. 중요한 건 '실패했다'고 덮는 게 아니라 <strong>'토큰을 22% 줄였지만 다단계 계산 문제에서 정확도가 3%p 하락했고, 주요 원인은 ...였다'</strong>처럼 숫자와 사례로 한계를 정확히 기록하는 것입니다."
+      },
+      {
+        "title": "02. 전체 평균보다 날카로운 '문제별 쌍대 비교(Paired Analysis)'",
+        "body": "정확도가 85% → 83%로 바뀌었을 때, 단순히 2문제 덜 맞힌 게 아니라 <strong>Baseline은 맞혔는데 대조 실험은 틀린 문제(Regression)</strong>와 반대로 <strong>대조 실험이 새로 맞힌 문제(Gain)</strong>를 ID 기준으로 교차 비교하면 내 방법론이 어떤 유형의 문제에 약한지 선명하게 드러납니다."
+      },
+      {
+        "title": "03. 나만의 연구 보일러플레이트 완성",
+        "body": "오늘 완성한 폴더 구조(<code>exp_utils.py</code>, <code>infer.py</code>, <code>eval.py</code>, <code>compare.py</code>, <code>requirements.txt</code>, <code>README.md</code>)를 Git에 최종 커밋해 두면, 대학원 입학 후 어떤 새 논문을 구현하더라도 그대로 복사해 바로 시작할 수 있는 든든한 실험 템플릿이 됩니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "실습 A · compare.py (비교표 · 토큰 분포 그래프 · 쌍대 회귀 케이스 추출)",
+        "intro": "exp01_baseline과 exp02_concise의 scored.jsonl을 불러와 핵심 지표 비교표, 히스토그램 이미지, 그리고 Baseline→대조 실험 간 정답/오답이 바뀐 문제 목록을 뽑습니다.",
+        "code": "# 파일명: compare.py\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nb = pd.read_json(\"results/exp01_baseline/scored.jsonl\", lines=True)\nc = pd.read_json(\"results/exp02_concise/scored.jsonl\", lines=True)\n\nb_acc, c_acc = b[\"is_correct\"].mean() * 100, c[\"is_correct\"].mean() * 100\nb_tok, c_tok = b[\"generated_tokens\"].mean(), c[\"generated_tokens\"].mean()\ntok_save = (1 - c_tok / b_tok) * 100\n\nprint(\"=== Experiment Comparison (Qwen3-4B, GSM8K 100) ===\")\nprint(f\"Baseline | Acc: {b_acc:5.2f}% | Avg Tok: {b_tok:6.1f} | Med Tok: {b['generated_tokens'].median():5.1f}\")\nprint(f\"Concise  | Acc: {c_acc:5.2f}% | Avg Tok: {c_tok:6.1f} | Med Tok: {c['generated_tokens'].median():5.1f}\")\nprint(f\"Delta    | Acc: {c_acc - b_acc:+5.2f}%p | Token Saving: {tok_save:+5.1f}%\")\n\n# 문제별 쌍대 비교 (Paired Analysis)\nmerged = b[[\"id\", \"is_correct\", \"generated_tokens\"]].merge(\n    c[[\"id\", \"is_correct\", \"generated_tokens\"]], on=\"id\", suffixes=(\"_base\", \"_exp\")\n)\nregressed = merged[merged[\"is_correct_base\"] & ~merged[\"is_correct_exp\"]]\nimproved  = merged[~merged[\"is_correct_base\"] & merged[\"is_correct_exp\"]]\nprint(f\"\\nPaired Check | Regression(맞→틀): {len(regressed)}개 {regressed['id'].tolist()} | Gain(틀→맞): {len(improved)}개 {improved['id'].tolist()}\")\n\n# 토큰 분포 비교 히스토그램 저장\nplt.figure(figsize=(8.5, 4.5))\nplt.hist(b[\"generated_tokens\"], bins=25, alpha=0.55, label=f\"Baseline (avg {b_tok:.0f})\")\nplt.hist(c[\"generated_tokens\"], bins=25, alpha=0.55, label=f\"Concise (avg {c_tok:.0f})\")\nplt.xlabel(\"Generated Tokens\")\nplt.ylabel(\"Number of Problems\")\nplt.title(\"Qwen3-4B Token Usage: Baseline vs Concise\")\nplt.legend()\nplt.tight_layout()\nplt.savefig(\"results/token_comparison.png\", dpi=150)\nprint(\"Saved results/token_comparison.png\")",
+        "interpret": "<code>Paired Check</code>에 찍힌 Regression(맞→틀) ID들을 확인해 왜 틀렸는지 2~3줄로 분석하면, 지도교수님 미팅에서도 바로 발표할 수 있는 수준의 실험 보고서가 됩니다."
+      },
+      {
+        "lang": "BASH",
+        "title": "실습 B · README.md 마무리 & 최종 Git Commit",
+        "intro": "환경 설치 방법, 실행 명령어, 결과 비교표, 한계점을 README.md에 기록하고 대용량 결과 대신 코드와 문서 중심으로 Git에 깔끔하게 커밋합니다.",
+        "code": "# 1. README.md 생성 (환경 설치, 실행 명령어, 결과 표, 분석·한계 포함)\ncat << 'EOF' > README.md\n# Qwen3-4B Reasoning Efficiency Mini-Experiment\n\n## 1. Environment\n- GPU: RTX 4090 (24GB)\n- Install: `conda create -n study_llm python=3.10 && pip install -r requirements.txt`\n\n## 2. Reproduce\n```bash\npython infer.py --model Qwen/Qwen3-4B --n_samples 100 --enable_thinking --prompt_style default --out_dir results/exp01_baseline\npython infer.py --model Qwen/Qwen3-4B --n_samples 100 --enable_thinking --prompt_style concise --out_dir results/exp02_concise\npython eval.py --exp_dir results/exp01_baseline\npython eval.py --exp_dir results/exp02_concise\npython compare.py\n```\n\n## 3. Results & Analysis\n- (여기에 compare.py 출력표와 관찰된 한계점 반 페이지 정리)\nEOF\n\n# 2. 최종 Git 커밋\ngit add exp_utils.py infer.py eval.py compare.py requirements.txt README.md results/token_comparison.png\ngit commit -m \"Complete 3-week Qwen3-4B mini experiment pipeline\"\ngit log --oneline -n 3",
+        "interpret": "<code>git log --oneline</code>에 깔끔한 커밋 이력이 남았고, <code>README.md</code> 명령어만 따라 치면 누구나 같은 결과를 얻을 수 있다면 3주 로드맵 완주입니다!"
+      }
+    ],
+    "checklist": [
+      "compare.py로 비교표, 토큰 분포 그래프(token_comparison.png), 쌍대 비교(Regression/Gain) 결과를 생성했다.",
+      "가설 검증 결과와 한계점(왜 이런 트레이드오프가 나왔는지)을 README.md에 반 페이지 분량으로 정리했다.",
+      "환경·명령어·결과가 담긴 README.md와 파이프라인 코드를 Git에 최종 Commit했다."
+    ],
+    "doneCriteria": "다른 사람(혹은 3개월 뒤의 나)이 내 프로젝트 폴더와 README.md만 보고 10분 안에 Qwen3-4B 미니 실험을 그대로 재현할 수 있다."
+  }
+];
 
     const INTERACTIVE_DATA = {
   "1": {
@@ -2438,7 +2490,7 @@ print("Saved results/token_comparison.png")`
   },
   "2": {
     "drill": {
-      "title": "직접 쳐보기 · Conda 환경 분리 & 로그 동시 저장",
+      "title": "직접 쳐보기 · Conda 환경 분리 & stdout+stderr 동시 로깅",
       "template": "# 1) python 3.10 기반 study_llm 환경 생성\nconda {{0}} -n study_llm python=3.10 -y\n\n# 2) 표준출력+에러를 화면과 run.log 파일에 동시에 저장\npython run.py {{1}} | {{2}} run.log\n\n# 3) 전체 디스크 여유 공간 확인\n{{3}} -h",
       "blanks": [
         {
@@ -2473,82 +2525,89 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "연구실 서버에서 내 홈 디렉토리 용량이 갑자기 100GB 넘게 차올랐을 때 가장 먼저 의심해 봐야 할 폴더는?",
+        "q": "python run.py | tee run.log 대신 python run.py 2>&1 | tee run.log 를 써야 하는 이유는?",
+        "options": [
+          "실행 속도가 빨라지기 때문이다.",
+          "표준 에러(2, Traceback 등)까지 표준 출력(1)에 합쳐야 에러 메시지도 run.log 파일에 함께 기록되기 때문이다.",
+          "2>&1이 없으면 파이썬이 GPU를 인식하지 못하기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "기본 파이프(|)는 stdout(1)만 넘기므로, 밤새 돌린 실험이 에러로 죽었을 때 원인을 파일에 남기려면 반드시 2>&1을 붙여야 합니다."
+      },
+      {
+        "q": "연구실 서버에서 Qwen3-4B 등 모델을 몇 개 내려받았더니 홈 디렉토리 용량이 급증했다. 가장 먼저 확인할 폴더는?",
         "options": [
           "~/.ssh",
           "~/.cache/huggingface",
-          "/tmp"
+          "/etc"
         ],
         "answer": 1,
-        "explain": "Hugging Face에서 모델 가중치와 데이터셋을 내려받으면 기본적으로 ~/.cache/huggingface에 쌓이므로, HF_HOME 환경변수로 공용 디스크에 옮겨두는 것이 좋습니다."
-      },
-      {
-        "q": "프로젝트마다 별도 Conda 환경을 만들고 pip freeze > requirements.txt를 남기는 가장 큰 이유는?",
-        "options": [
-          "GPU 연산 속도가 빨라지기 때문이다.",
-          "패키지 버전 충돌을 막고, 나중에 동일한 실험 환경을 재현하기 위해서다.",
-          "Conda base 환경에서는 PyTorch 설치가 불가능하기 때문이다."
-        ],
-        "answer": 1,
-        "explain": "vLLM, PyTorch, Transformers는 버전 의존성이 민감해 환경을 분리하고 스냅샷을 남겨야 재현성이 보장됩니다."
+        "explain": "Hugging Face 모델 가중치는 기본적으로 ~/.cache/huggingface에 저장되므로 du -sh로 확인하고 필요 시 HF_HOME 환경변수로 공용 디스크로 옮겨야 합니다."
       }
     ]
   },
   "3": {
     "drill": {
-      "title": "직접 쳐보기 · Chat Template 적용 & 배치 추론 패딩",
-      "template": "# 1) 특수 토큰이 잘 들어갔는지 문자열로 먼저 눈으로 확인\nprompt = tok.{{0}}(messages, tokenize={{1}}, add_generation_prompt=True)\n\n# 2) Decoder-only 배치 추론을 위한 패딩 방향 설정\ntok.{{2}} = \"left\"",
+      "title": "직접 쳐보기 · Chat Template → 중복 없는 Tokenization → Left Padding",
+      "template": "# 1) Chat Template을 문자열로 먼저 적용 (Qwen3 Thinking 모드 제어 포함)\nprompt_str = tok.{{0}}(messages, tokenize={{1}}, add_generation_prompt=True)\n\n# 2) 이미 특수 토큰이 들어있으므로 중복 추가를 막고 텐서 변환\nencoded = tok(prompt_str, {{2}}=False, return_tensors=\"pt\")\n\n# 3) Decoder-only 배치 추론을 위한 패딩 방향 지정\ntok.{{3}} = \"left\"",
       "blanks": [
         {
           "answers": [
             "apply_chat_template"
           ],
           "placeholder": "템플릿메서드",
-          "hint": "messages 리스트를 모델 전용 프롬프트 형식으로 바꿔주는 토크나이저 메서드"
+          "hint": "대화 messages를 모델 전용 특수 토큰 형식으로 조립하는 Tokenizer 메서드"
         },
         {
           "answers": [
             "False"
           ],
-          "placeholder": "토큰화여부",
-          "hint": "숫자 ID 대신 사람이 읽을 수 있는 문자열로 확인하려면 True / False 중?"
+          "placeholder": "문자열확인",
+          "hint": "아직 숫자 ID로 바꾸지 않고 문자열로 눈으로 확인하려면 True / False 중?"
+        },
+        {
+          "answers": [
+            "add_special_tokens"
+          ],
+          "placeholder": "중복방지옵션",
+          "hint": "Chat Template이 넣은 특수 토큰을 Tokenizer가 또 넣지 않게 끄는 인자"
         },
         {
           "answers": [
             "padding_side"
           ],
           "placeholder": "패딩방향속성",
-          "hint": "왼쪽/오른쪽 패딩을 지정하는 tokenizer 속성명"
+          "hint": "왼쪽/오른쪽 패딩 방향을 설정하는 tokenizer 속성명"
         }
       ]
     },
     "quizzes": [
       {
-        "q": "Decoder-only 모델의 배치 추론(Batch Generation)에서 왼쪽 패딩(padding_side='left')을 주로 쓰는 이유는?",
+        "q": "실습 B에서 길이가 다른 두 문장을 배치 추론할 때 Right Padding을 쓰면 왜 문제가 생길까?",
         "options": [
-          "오른쪽 패딩은 PyTorch에서 에러가 나기 때문이다.",
-          "모든 샘플의 실제 마지막 토큰이 오른쪽 끝에 정렬되어야 마지막 위치 Logits로 다음 토큰을 이어서 생성할 수 있기 때문이다.",
-          "왼쪽 패딩을 써야 토크나이저 속도가 2배 빨라지기 때문이다."
+          "PyTorch 텐서 생성 자체가 실패하기 때문이다.",
+          "배치 생성은 모든 샘플의 마지막 열(-1)에서 다음 토큰을 예측하는데, 짧은 문장의 마지막 열에 실제 토큰이 아닌 PAD가 놓이기 때문이다.",
+          "Right Padding은 Tokenizer가 한글을 인식하지 못하기 때문이다."
         ],
         "answer": 1,
-        "explain": "배치 추론은 시퀀스의 마지막 위치(-1)에서 다음 토큰을 예측하므로, 실제 문장 끝이 오른쪽 끝에 나란히 맞춰져야 합니다."
+        "explain": "Left Padding([PAD, PAD, 안녕])을 써야 짧은 문장과 긴 문장 모두 마지막 열(-1)에 실제 문장의 끝 토큰이 정렬되어 logits[:, -1, :]로 다음 토큰을 정확히 이어서 생성할 수 있습니다."
       },
       {
-        "q": "다음 중 패딩에 대한 설명으로 올바른 것은?",
+        "q": "다음 중 Chat Template, Tokenizer, 그리고 학습/추론 Padding에 대한 설명으로 가장 정확한 것은?",
         "options": [
-          "Causal LM은 학습이든 추론이든 무조건 왼쪽 패딩만 써야 한다.",
-          "배치 추론에서는 왼쪽 패딩을 많이 쓰지만, 학습에서는 오른쪽 패딩을 쓰는 경우도 일반적이다.",
-          "attention_mask가 있으면 패딩 방향은 추론에서도 전혀 상관없다."
+          "Causal LM은 학습이든 추론이든 무조건 Left Padding만 사용해야 한다.",
+          "Chat Template은 대화 형식을 문자열로 구성하고 Tokenizer가 이를 Token ID로 바꾸며, 학습 시에는 PAD의 어텐션·손실 마스킹을 전제로 오른쪽 패딩을 쓰는 구현이 일반적이다.",
+          "apply_chat_template(tokenize=False) 결과에 tok()를 호출할 때는 반드시 add_special_tokens=True를 써야 한다."
         ],
         "answer": 1,
-        "explain": "학습에서는 각 토큰 위치마다 병렬로 loss를 계산하므로 오른쪽 패딩도 흔히 사용합니다."
+        "explain": "학습에서는 PAD 위치의 attention_mask(0)와 labels(-100)를 마스킹해 처리하며 관례적으로 오른쪽 패딩 구현이 많습니다. 또한 Chat Template 문자열을 다시 토크나이즈할 때는 특수 토큰 중복 방지를 위해 add_special_tokens=False를 씁니다."
       }
     ]
   },
   "4": {
     "drill": {
-      "title": "직접 쳐보기 · Tensor Shape과 다음 토큰 예측",
-      "template": "# 1) 추론 시 불필요한 그래프 저장을 막아 메모리 절약\nwith torch.{{0}}():\n    out = model(**inputs)\n\n# 2) 첫 번째 샘플의 '마지막 토큰 위치'에서 가장 점수 높은 토큰 ID 추출\nnext_id = out.{{1}}[0, {{2}}, :].{{3}}().item()",
+      "title": "직접 쳐보기 · Tensor Shape 추적과 마지막 위치 Logits 예측",
+      "template": "# 1) 추론 시 역전파용 그래프 저장을 꺼서 VRAM 절약\nwith torch.{{0}}():\n    out = model(**inputs)\n\n# 2) 첫 번째 샘플의 '마지막 토큰 위치'에서 가장 점수 높은 토큰 ID 추출\nnext_id = out.{{1}}[0, {{2}}, :].{{3}}().item()",
       "blanks": [
         {
           "answers": [
@@ -2556,7 +2615,7 @@ print("Saved results/token_comparison.png")`
             "inference_mode"
           ],
           "placeholder": "그래프비활성",
-          "hint": "역전파용 gradient 계산을 끄는 컨텍스트 매니저 (no_grad 또는 inference_mode)"
+          "hint": "추론 시 gradient 계산을 끄는 컨텍스트 매니저 (no_grad 또는 inference_mode)"
         },
         {
           "answers": [
@@ -2570,44 +2629,44 @@ print("Saved results/token_comparison.png")`
             "-1"
           ],
           "placeholder": "마지막인덱스",
-          "hint": "파이썬에서 시퀀스의 맨 마지막 위치를 뜻하는 음수 인덱스"
+          "hint": "시퀀스의 맨 마지막 위치를 뜻하는 파이썬 음수 인덱스"
         },
         {
           "answers": [
             "argmax"
           ],
           "placeholder": "최대인덱스",
-          "hint": "가장 큰 값의 인덱스(토큰 ID)를 반환하는 텐서 메서드"
+          "hint": "가장 점수가 높은 단어의 인덱스(토큰 ID)를 반환하는 메서드"
         }
       ]
     },
     "quizzes": [
       {
-        "q": "배치 크기 B=2, 시퀀스 길이 S=10, 어휘 크기 V=151936인 모델의 outputs.logits shape은?",
+        "q": "Qwen/Qwen3-4B(Hidden=2560, Vocab=151936)에 배치 2개, 길이 10인 input_ids를 넣었을 때 embed_tokens 출력과 lm_head 출력 Shape은?",
         "options": [
-          "(2, 10)",
-          "(2, 10, 151936)",
-          "(2, 151936, 10)"
+          "(2, 10) → (2, 10, 2560)",
+          "(2, 10, 2560) → (2, 10, 151936)",
+          "(2, 2560, 10) → (2, 151936)"
         ],
         "answer": 1,
-        "explain": "LM Head를 통과하면 각 배치(B)의 각 토큰 위치(S)마다 전체 어휘 사전(V) 크기의 점수가 출력됩니다."
+        "explain": "embed_tokens는 (B, S)를 (B, S, H)로 바꾸고, Transformer Layer를 거쳐 lm_head가 (B, S, V) logits를 출력합니다."
       },
       {
         "q": "out.logits[0, -1, :]가 의미하는 것은?",
         "options": [
           "첫 번째 샘플의 첫 번째 토큰 임베딩 벡터",
-          "첫 번째 샘플의 마지막 토큰 위치에서 예측한 다음 토큰의 어휘별 점수",
-          "모델 전체의 평균 Loss 값"
+          "첫 번째 샘플의 마지막 토큰 위치에서 전체 단어 사전(Vocab)에 대해 예측한 다음 토큰 점수표",
+          "모델 전체 레이어의 평균 Loss 값"
         ],
         "answer": 1,
-        "explain": "0은 첫 번째 배치 샘플, -1은 시퀀스의 마지막 토큰 위치, :는 전체 Vocab에 대한 점수 분포입니다."
+        "explain": "0은 첫 번째 샘플, -1은 시퀀스 마지막 위치, :는 전체 Vocab 크기의 미정규화 점수(logits)입니다."
       }
     ]
   },
   "5": {
     "drill": {
-      "title": "직접 쳐보기 · labels 마스킹 & 기본 학습 루프 순서",
-      "template": "# 1) 앞쪽 프롬프트 5토큰은 Loss 계산에서 무시하도록 마스킹\nlabels[:, :5] = {{0}}\n\n# 2) 학습 1스텝의 정석 순서\noptimizer.{{1}}()\noutputs = model(input_ids=ids, {{2}}=labels)\noutputs.loss.{{3}}()\noptimizer.step()",
+      "title": "직접 쳐보기 · labels -100 마스킹 & 기본 학습 루프 순서",
+      "template": "# 1) 앞쪽 프롬프트 토큰은 Loss 계산에서 무시하도록 마스킹\nlabels[:, :len(prompt_ids)] = {{0}}\n\n# 2) 학습 1스텝의 정석 순서\noptimizer.{{1}}()\noutputs = model(input_ids=full_ids, {{2}}=labels)\noutputs.loss.{{3}}()\noptimizer.step()",
       "blanks": [
         {
           "answers": [
@@ -2628,44 +2687,44 @@ print("Saved results/token_comparison.png")`
             "labels"
           ],
           "placeholder": "정답인자",
-          "hint": "Hugging Face 모델이 내부적으로 loss를 계산하려면 넘겨줘야 하는 키워드 인자"
+          "hint": "Hugging Face 모델이 내부적으로 outputs.loss를 계산하려면 넘겨줘야 하는 인자"
         },
         {
           "answers": [
             "backward"
           ],
           "placeholder": "역전파",
-          "hint": "Loss로부터 각 파라미터의 기울기(grad)를 계산하는 메서드"
+          "hint": "Loss로부터 각 파라미터의 기울기(.grad)를 계산하는 메서드"
         }
       ]
     },
     "quizzes": [
       {
-        "q": "Hugging Face Causal LM을 호출할 때 outputs.loss가 None이 아니라 정상 숫자로 나오려면 무엇을 전달해야 할까?",
+        "q": "실습 B에서 labels의 앞쪽 프롬프트 구간을 -100으로 덮어쓰는 이유는?",
         "options": [
-          "attention_mask만 넘기면 자동 계산된다.",
-          "labels 인자를 함께 전달해야 한다.",
-          "use_cache=False를 넘겨야 한다."
+          "-100이 Qwen3의 EOS 토큰 ID이기 때문이다.",
+          "PyTorch CrossEntropyLoss가 -100 위치를 무시하므로, 사용자 질문은 외우지 않고 정답 토큰에 대해서만 Loss를 계산하기 위해서다.",
+          "-100을 넣어야 GPU 메모리가 절반으로 줄어들기 때문이다."
         ],
         "answer": 1,
-        "explain": "labels가 전달되어야 모델 내부의 CrossEntropyLoss가 계산되어 outputs.loss에 담깁니다."
+        "explain": "SFT(Supervised Fine-Tuning)에서는 질문(Prompt)에 대한 loss는 제외하고 모델이 생성해야 할 답변(Answer) 토큰에만 loss를 걸기 위해 -100 마스킹을 씁니다."
       },
       {
         "q": "학습 루프에서 optimizer.zero_grad()를 빼먹으면 어떤 일이 벌어질까?",
         "options": [
           "문법 에러가 즉시 발생한다.",
-          "이전 스텝의 Gradient가 계속 누적(accumulate)되어 학습이 망가진다.",
+          "이전 스텝의 Gradient가 계속 더해져(누적되어) 학습이 망가진다.",
           "모델 가중치가 매 스텝 0으로 초기화된다."
         ],
         "answer": 1,
-        "explain": "PyTorch는 기본적으로 backward() 시 기존 .grad에 값을 더하므로(Gradient Accumulation 용도), 매 스텝 초기화가 필요합니다."
+        "explain": "PyTorch는 backward() 호출 시 기존 .grad에 값을 누적하므로 매 업데이트마다 zero_grad()로 비워줘야 합니다."
       }
     ]
   },
   "6": {
     "drill": {
-      "title": "직접 쳐보기 · BF16 로드 & GPU 메모리 측정",
-      "template": "# 1) RTX 4090 표준 정밀도(BF16)로 모델 로드\nmodel = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.{{0}})\n\n# 2) 현재 GPU에 할당된 메모리(GB) 확인 및 캐시 비우기\ngb = torch.cuda.{{1}}() / (1024 ** 3)\ntorch.cuda.{{2}}()",
+      "title": "직접 쳐보기 · Qwen3-4B BF16 로드 & GPU 메모리 측정",
+      "template": "# 1) RTX 4090 표준 정밀도(BF16)로 Qwen3-4B 로드\nmodel = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen3-4B\", torch_dtype=torch.{{0}})\n\n# 2) 현재 텐서가 실제로 점유 중인 GPU 메모리(GB) 확인 및 캐시 비우기\ngb = torch.cuda.{{1}}() / (1024 ** 3)\ntorch.cuda.{{2}}()",
       "blanks": [
         {
           "answers": [
@@ -2692,31 +2751,31 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "7B(70억) 파라미터 모델을 BF16(2바이트)으로 로드할 때, 순수 모델 가중치만 차지하는 VRAM은 대략 얼마일까?",
+        "q": "Qwen/Qwen3-4B(약 4B 파라미터) 모델을 BF16(2바이트)과 FP32(4바이트)로 로드할 때 순수 가중치 VRAM은 각각 대략 얼마일까?",
         "options": [
-          "약 3.5 GB",
-          "약 14 GB",
-          "약 28 GB"
+          "BF16 ≈ 4GB / FP32 ≈ 8GB",
+          "BF16 ≈ 8GB / FP32 ≈ 16GB",
+          "BF16 ≈ 16GB / FP32 ≈ 32GB"
         ],
         "answer": 1,
-        "explain": "7 × 10^9 × 2 bytes ≈ 14GB입니다. 실제 추론 시에는 여기에 KV Cache와 CUDA 오버헤드가 추가됩니다."
+        "explain": "파라미터 수 × 바이트 수 공식에 따라 4B × 2B ≈ 8GB(BF16), 4B × 4B ≈ 16GB(FP32)입니다."
       },
       {
-        "q": "최신 GPU에서 FP16보다 BF16을 더 선호하는 핵심 이유는?",
+        "q": "RTX 4090(24GB)에서 4B 모델을 추론할 때는 8GB로 아주 여유로운데, Full Fine-tuning(AdamW)을 시도하면 OOM이 쉽게 나는 이유는?",
         "options": [
-          "메모리를 FP16의 절반(1바이트)만 쓰기 때문이다.",
-          "FP32와 동일한 지수(Exponent) 표현 범위를 가져 Overflow/NaN이 훨씬 덜 발생하기 때문이다.",
-          "BF16은 CPU에서만 돌아가기 때문이다."
+          "학습할 때는 토크나이저가 16GB를 쓰기 때문이다.",
+          "가중치 외에 Gradient, AdamW 옵티마이저 상태(FP32), 중간 활성화 값(Activations)이 더해져 가중치의 4~8배 메모리가 필요하기 때문이다.",
+          "BF16은 추론 전용이라 학습에서는 쓸 수 없기 때문이다."
         ],
         "answer": 1,
-        "explain": "BF16은 소수부 정밀도를 조금 양보하는 대신 표현 가능한 숫자 범위(Dynamic Range)를 FP32와 똑같이 유지해 수치적으로 매우 안정적입니다."
+        "explain": "그래서 단일 24GB GPU에서 4B~8B 모델을 파인튜닝할 때는 LoRA 같은 PEFT나 Gradient Checkpointing을 사용합니다."
       }
     ]
   },
   "7": {
     "drill": {
       "title": "직접 쳐보기 · 정확한 GPU 시간 측정 & KV Cache 비교",
-      "template": "# 1) GPU 비동기 연산이 끝날 때까지 대기한 뒤 시간 측정\ntorch.cuda.{{0}}()\nt0 = time.perf_counter()\nout = model.generate(**inputs, max_new_tokens=200, {{1}}=True)\ntorch.cuda.{{2}}()",
+      "template": "# 1) GPU 비동기 연산이 끝날 때까지 대기한 뒤 시간 측정\ntorch.cuda.{{0}}()\nt0 = time.perf_counter()\nout = model.generate(**inputs, max_new_tokens=150, {{1}}=True)\ntorch.cuda.{{2}}()",
       "blanks": [
         {
           "answers": [
@@ -2743,31 +2802,31 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "LLM 추론의 Prefill 단계와 Decode 단계의 병목 특성으로 올바른 짝은?",
+        "q": "실습 B에서 입력 프롬프트를 50토큰 → 1000토큰으로 늘렸을 때 나타나는 현상과 그 이유로 올바른 것은?",
         "options": [
-          "Prefill: 메모리 대역폭 병목 / Decode: 연산 병목",
-          "Prefill: 연산(Compute) 병목 / Decode: 메모리 대역폭(Memory-bandwidth) 병목",
-          "둘 다 CPU 병목이다."
+          "Prefill(TTFT)은 입력 전체를 병렬 행렬곱하는 Compute-bound 단계라 크게 늘어나지만, Decode(TPOT)는 매 스텝 가중치를 읽는 Memory-bound 단계라 변화가 작다.",
+          "TTFT는 그대로이고 TPOT만 20배 느려진다.",
+          "KV Cache를 켜면 TTFT가 0ms가 된다."
         ],
-        "answer": 1,
-        "explain": "Prefill은 입력 토큰 전체를 한 번에 행렬곱해 Compute-bound이고, Decode는 토큰 1개 만들 때마다 가중치와 KV Cache를 읽어와 Memory-bound입니다."
+        "answer": 0,
+        "explain": "Prefill은 입력 길이에 비례해 행렬곱 연산량이 늘고(TTFT 증가), Decode는 토큰 1개당 전체 가중치를 VRAM에서 읽는 대역폭이 지배적입니다."
       },
       {
         "q": "GPU 추론 시간을 잴 때 time.perf_counter() 앞뒤에 torch.cuda.synchronize()를 안 넣으면 생기는 문제는?",
         "options": [
           "코드가 실행되지 않고 에러가 난다.",
-          "GPU 연산이 끝나기도 전에 CPU 타이머가 멈춰 실제보다 훨씬 짧게(잘못) 측정된다.",
+          "GPU 연산이 끝나기도 전에 CPU 타이머가 멈춰 실제보다 훨씬 짧게 잘못 측정된다.",
           "KV Cache가 자동으로 꺼진다."
         ],
         "answer": 1,
-        "explain": "PyTorch CUDA 호출은 비동기(Asynchronous)이므로, synchronize() 없이는 커널 '실행 요청' 시간만 재게 됩니다."
+        "explain": "CUDA 커널 호출은 비동기이므로 synchronize()가 없으면 GPU 작업 완료가 아닌 '명령 접수 시간'만 측정됩니다."
       }
     ]
   },
   "8": {
     "drill": {
       "title": "직접 쳐보기 · vLLM 엔진 초기화 및 OOM 제어 파라미터",
-      "template": "from vllm import LLM, SamplingParams\n\nllm = LLM(\n    model=\"Qwen/Qwen2.5-1.5B-Instruct\",\n    {{0}}=0.80,   # VRAM 예약 비율\n    {{1}}=4096,   # 최대 시퀀스 길이 제한\n    {{2}}=64,     # 동시 처리 요청 수 제한\n)",
+      "template": "from vllm import LLM, SamplingParams\n\nllm = LLM(\n    model=\"Qwen/Qwen3-4B\",\n    {{0}}=0.80,   # VRAM 예약 비율\n    {{1}}=4096,   # 최대 시퀀스 길이 제한\n    {{2}}=64,     # 동시 처리 요청 수 제한\n)",
       "blanks": [
         {
           "answers": [
@@ -2794,38 +2853,38 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "vLLM이 여러 요청의 길이가 다를 때도 GPU를 놀리지 않고 높은 처리량을 내는 핵심 스케줄링 기법은?",
+        "q": "vLLM이 여러 요청의 길이가 제각각일 때도 GPU를 놀리지 않고 높은 처리량을 내는 핵심 스케줄링 기법은?",
         "options": [
           "Static Padding",
           "Continuous Batching",
           "Gradient Checkpointing"
         ],
         "answer": 1,
-        "explain": "Continuous Batching은 먼저 끝난 요청 자리에 즉시 새 요청을 투입해 긴 문장을 기다리는 낭비를 없앱니다."
+        "explain": "Continuous Batching은 먼저 끝난 요청의 슬롯에 즉시 새 요청을 투입해 긴 문장을 기다리는 유휴 시간을 없앱니다."
       },
       {
-        "q": "24GB GPU에서 vLLM을 띄웠는데 KV Cache 메모리 부족(OOM) 에러가 났다. 가장 효과적인 1차 조치는?",
+        "q": "24GB GPU에서 Qwen3-4B vLLM을 띄웠는데 기본 컨텍스트 길이(32K~40K) 때문에 KV Cache 메모리 부족 에러가 났다. 가장 효과적인 1차 조치는?",
         "options": [
           "temperature를 0.0으로 바꾼다.",
-          "max_model_len을 실제로 필요한 길이(예: 4096)로 낮추고 max_num_seqs를 줄인다.",
+          "max_model_len을 실제로 필요한 길이(예: 4096)로 낮추고 필요 시 max_num_seqs를 줄인다.",
           "top_p를 1.0으로 올린다."
         ],
         "answer": 1,
-        "explain": "모델이 지원하는 최대 길이(예: 32K~128K) 그대로 KV Cache를 잡으려다 OOM이 나는 경우가 가장 많으므로 max_model_len 조정이 핵심입니다."
+        "explain": "모델 최대 컨텍스트 길이를 그대로 예약하려다 KV Cache가 넘치는 경우가 가장 많으므로 max_model_len을 연구에 필요한 수준으로 맞추는 것이 핵심입니다."
       }
     ]
   },
   "9": {
     "drill": {
-      "title": "직접 쳐보기 · vLLM 중단 조건(stop) & 중단 이유 확인",
-      "template": "params = SamplingParams(\n    {{0}}=0.0,               # 결정적(Greedy) 디코딩\n    max_tokens=512,\n    {{1}}=[\"</think>\"],      # 이 문자열이 나오면 즉시 중단\n)\n# 중단 이유('stop' vs 'length') 확인\nprint(output.outputs[0].{{2}})",
+      "title": "직접 쳐보기 · vLLM </think> 중단 설정 & finish_reason 확인",
+      "template": "params = SamplingParams(\n    {{0}}=0.6,\n    max_tokens=512,\n    {{1}}=[\"</think>\"],      # 이 문자열이 나오면 즉시 중단\n)\n# 중단 이유('stop' vs 'length') 확인\nprint(output.outputs[0].{{2}})",
       "blanks": [
         {
           "answers": [
             "temperature"
           ],
           "placeholder": "온도파라미터",
-          "hint": "0.0이면 Greedy, 높을수록 다양한 토큰을 샘플링하는 파라미터"
+          "hint": "샘플링 다양성을 조절하는 하이퍼파라미터"
         },
         {
           "answers": [
@@ -2845,31 +2904,31 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "LRM 추론 효율화 실험에서 결과 JSONL에 finish_reason('stop' vs 'length')을 꼭 기록해야 하는 이유는?",
+        "q": "Qwen3-4B Thinking 모드 실험에서 결과 JSONL에 finish_reason('stop' vs 'length')을 꼭 기록해야 하는 이유는?",
         "options": [
           "파일 용량을 늘리기 위해서다.",
-          "모델이 스스로 답을 끝낸 것인지, max_tokens 제한에 걸려 중간에 강제로 잘린 것인지 구분해야 오답 원인을 분석할 수 있기 때문이다.",
+          "모델이 스스로 추론을 마친 것인지, max_tokens 제한에 걸려 </think>도 못 닫고 중간에 강제 절단된 것인지 구분해야 오답 원인을 분석할 수 있기 때문이다.",
           "vLLM이 finish_reason을 출력하지 않으면 실행이 안 되기 때문이다."
         ],
         "answer": 1,
-        "explain": "정확도가 떨어졌을 때 '추론 실패'인지 '토큰 예산 부족으로 인한 잘림(length)'인지 구분하는 가장 기본 지표입니다."
+        "explain": "정확도가 낮을 때 '모델 추론 능력 부족'인지 '토큰 예산 부족(length 잘림)'인지 분리하는 가장 중요한 진단 지표입니다."
       },
       {
-        "q": "Baseline 벤치마크 평가에서 재현성 있는 결정적(Deterministic) 출력을 얻고 싶을 때 보통 설정하는 값은?",
+        "q": "단순 문자열 매칭이 아니라 '최소 N토큰 생성 후 특정 엔트로피/토큰 조건 만족 시 중단' 같은 커스텀 중단 로직을 프로토타이핑할 때 적합한 도구는?",
         "options": [
-          "temperature = 0.0",
-          "temperature = 1.5",
-          "top_p = 0.1, temperature = 2.0"
+          "Hugging Face의 StoppingCriteria 클래스를 상속해 __call__ 구현",
+          "tokenizer.padding_side = 'right'",
+          "optimizer.zero_grad()"
         ],
         "answer": 0,
-        "explain": "temperature=0.0은 매 스텝 확률이 가장 높은 토큰을 선택하는 Greedy Decoding으로 동작합니다."
+        "explain": "Hugging Face generate()는 매 생성 스텝마다 StoppingCriteria.__call__(input_ids, scores)를 호출해 동적 중단 조건을 자유롭게 실험할 수 있게 해줍니다."
       }
     ]
   },
   "10": {
     "drill": {
       "title": "직접 쳐보기 · 멀티 GPU 지정 & Tensor Parallelism",
-      "template": "# 1) 0번과 1번 GPU만 보이도록 환경변수 지정\n{{0}}=0,1 python bench.py\n\n# 2) vLLM에서 2장 GPU에 모델 행렬을 쪼개 올리기\nllm = LLM(model=model_id, {{1}}=2)",
+      "template": "# 1) 0번과 1번 GPU만 보이도록 환경변수 지정\n{{0}}=0,1 python bench.py\n\n# 2) vLLM에서 2장 GPU에 모델 행렬을 쪼개 올리기\nllm = LLM(model=\"Qwen/Qwen3-4B\", {{1}}=2)",
       "blanks": [
         {
           "answers": [
@@ -2889,24 +2948,24 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "RTX 4090(24GB)이 2장 있고, 7B 모델(BF16 ≈ 14GB)로 데이터셋 1,000개를 오프라인 평가하려 한다. 일반적으로 더 빠른 방식은?",
+        "q": "RTX 4090(24GB)이 2장 있고, Qwen3-4B(BF16 ≈ 8GB)로 벤치마크 1,000문제를 오프라인 평가하려 한다. 총 처리량(Throughput) 면에서 더 유리한 방식은?",
         "options": [
           "무조건 tensor_parallel_size=2로 모델을 쪼개서 돌린다.",
-          "GPU 0과 GPU 1에 각각 모델을 1개씩 띄우고 데이터를 500개씩 나눠 돌린다(Data Parallel).",
+          "GPU 0과 GPU 1에 각각 모델을 1개씩 띄우고 데이터를 500문제씩 나눠 돌린다(Data Parallel).",
           "GPU 1장은 놀리고 1장만 쓰는 게 제일 빠르다."
         ],
         "answer": 1,
-        "explain": "단일 GPU에 여유롭게 올라가는 모델이라면 GPU 간 All-Reduce 통신 비용이 드는 TP보다 데이터를 반으로 나누는 Data Parallel이 Throughput 면에서 유리합니다."
+        "explain": "1장에 넉넉히 올라가는 4B 모델은 GPU 간 통신(All-Reduce) 비용이 드는 TP보다 데이터를 반씩 나누는 Data Parallel이 훨씬 빠릅니다."
       },
       {
         "q": "vLLM에서 Batch Size를 1 → 64로 키울 때 일반적으로 나타나는 변화는?",
         "options": [
           "Throughput과 개별 Latency 모두 감소한다.",
-          "전체 Throughput(tok/s)은 크게 증가하지만, 요청당 개별 Latency도 조금씩 늘어난다.",
+          "전체 Throughput(tok/s)은 크게 증가하지만, 요청당 개별 Latency도 소폭 늘어난다.",
           "Batch Size는 Throughput에 전혀 영향을 주지 않는다."
         ],
         "answer": 1,
-        "explain": "배치를 키우면 GPU 연산 효율이 높아져 초당 총 토큰 수(Throughput)는 크게 늘지만, 한 번에 처리할 계산량이 늘어 개별 응답 시간(Latency)은 소폭 증가합니다."
+        "explain": "가중치 8GB를 VRAM에서 한 번 읽을 때 여러 요청을 함께 계산하므로 Throughput은 크게 오르고, 연산량 증가로 개별 Latency는 조금 늘어납니다."
       }
     ]
   },
@@ -2942,9 +3001,9 @@ print("Saved results/token_comparison.png")`
       {
         "q": "실험 결과 폴더에 meta.json을 자동 저장할 때 꼭 포함해야 하는 재현성 3요소가 아닌 것은?",
         "options": [
-          "실행 당시의 Git Commit 해시",
+          "실행 당시의 Git Commit 해시와 수정 여부(is_dirty)",
           "사용된 하이퍼파라미터(args/config)와 Random Seed",
-          "내 노트북의 배터리 잔량"
+          "내 노트북의 화면 밝기"
         ],
         "answer": 2,
         "explain": "코드 상태(Git commit), 설정(Config), 난수(Seed) 3가지만 남아 있으면 몇 달 뒤에도 똑같은 조건으로 실험을 재현할 수 있습니다."
@@ -2957,14 +3016,14 @@ print("Saved results/token_comparison.png")`
           "코드 안에 직접 주석으로 적어두기"
         ],
         "answer": 0,
-        "explain": "처음에는 파이썬 기본 argparse로 핵심 인자를 분리하는 것부터 익히고, 설정이 매우 복잡해질 때 YAML/Hydra를 도입해도 늦지 않습니다."
+        "explain": "파이썬 기본 argparse로 모델·온도·토큰 한도·출력 폴더를 분리하는 것부터 익히고, 설정이 복잡해질 때 YAML/Hydra를 도입해도 충분합니다."
       }
     ]
   },
   "12": {
     "drill": {
-      "title": "직접 쳐보기 · JSONL 읽기 & 저장 핵심 옵션",
-      "template": "# 1) Pandas로 JSONL 파일을 한 줄로 불러오기\ndf = pd.read_json(\"outputs.jsonl\", {{0}}=True)\n\n# 2) 한글이 깨지지 않게(\\uXXXX 방지) JSON 문자열 만들기\nline = json.dumps(record, {{1}}=False)",
+      "title": "직접 쳐보기 · JSONL 로드 & </think> 이후 최종 답변 분리",
+      "template": "# 1) Pandas로 JSONL 파일을 한 줄로 불러오기\ndf = pd.read_json(\"scored.jsonl\", {{0}}=True)\n\n# 2) 한글이 깨지지 않게 JSON 한 줄 문자열 만들기\nline = json.dumps(record, {{1}}=False)\n\n# 3) Qwen3 출력에서 </think> 뒤쪽(최종 답변)만 잘라내기\nfinal_part = text.{{2}}(\"</think>\")[-1]",
       "blanks": [
         {
           "answers": [
@@ -2979,6 +3038,13 @@ print("Saved results/token_comparison.png")`
           ],
           "placeholder": "한글보존옵션",
           "hint": "한글을 유니코드 이스케이프 없이 그대로 저장하려면 False로 주는 json.dumps 인자"
+        },
+        {
+          "answers": [
+            "split"
+          ],
+          "placeholder": "문자열분리",
+          "hint": "특정 구분자('</think>') 기준으로 문자열을 쪼개는 파이썬 메서드"
         }
       ]
     },
@@ -2994,20 +3060,20 @@ print("Saved results/token_comparison.png")`
         "explain": "모델 원문(response)을 JSONL로 저장해 두면 파싱 버그를 고친 뒤 CPU에서 1초 만에 재채점할 수 있습니다."
       },
       {
-        "q": "일반 JSON 배열([ ... ]) 대신 한 줄당 하나의 JSON 객체를 쓰는 JSONL 포맷이 LLM 실험에 유리한 이유는?",
+        "q": "Qwen3-4B Thinking 출력에서 </think> 앞부분을 제거하지 않고 숫자만 뽑으면 어떤 위험이 있을까?",
         "options": [
-          "샘플이 끝날 때마다 한 줄씩 append할 수 있어, 중간에 서버가 꺼져도 이전 결과가 안전하게 남는다.",
-          "JSONL은 텍스트가 아니라 바이너리 압축 포맷이기 때문이다.",
-          "JSONL은 숫자만 저장할 수 있기 때문이다."
+          "사고 과정(<think>) 안의 중간 계산 숫자나 검산 숫자를 최종 답으로 잘못 추출할 위험이 크다.",
+          "파일 용량이 2배가 된다.",
+          "JSONL 파싱 에러가 난다."
         ],
         "answer": 0,
-        "explain": "장시간 추론 중 중단되어도 이미 기록된 줄은 손상되지 않으며, 스트리밍/이어하기(resume) 구현도 훨씬 쉽습니다."
+        "explain": "사고 과정 뒤쪽(</think> 이후)의 최종 답변 영역을 우선 파싱해야 채점 정확도가 높고, </think>가 없으면 길이 잘림 여부를 함께 점검해야 합니다."
       }
     ]
   },
   "13": {
     "drill": {
-      "title": "직접 쳐보기 · Pandas로 오답 중 토큰 낭비 Top 5 뽑기",
+      "title": "직접 쳐보기 · Pandas로 Baseline 요약 & 오답 과토큰 Top 5 조회",
       "template": "# 1) 정확도(%)와 finish_reason 분포 확인\nacc = df[\"is_correct\"].{{0}}() * 100\nprint(df[\"finish_reason\"].{{1}}())\n\n# 2) 오답(~is_correct) 중 생성 토큰이 가장 많은 상위 5개 정렬\nworst = df[~df[\"is_correct\"]].{{2}}(\"generated_tokens\", ascending=False).head(5)",
       "blanks": [
         {
@@ -3038,28 +3104,28 @@ print("Saved results/token_comparison.png")`
         "q": "Baseline 실험이 끝난 직후, 다음 개선 아이디어를 얻기 위해 가장 먼저 해야 할 일은?",
         "options": [
           "정확도 숫자만 보고 바로 더 큰 모델로 갈아탄다.",
-          "틀린 문제 10개와 토큰을 가장 많이 쓴 문제 10개의 실제 출력(response)을 직접 눈으로 읽어본다.",
-          "학습률(lr)을 무작위로 바꿔본다."
+          "오답과 토큰 상위 샘플의 실제 출력(response)을 직접 눈으로 읽어 실패·낭비 패턴을 찾는다.",
+          "Seed를 무작위로 10번 바꿔 돌려본다."
         ],
         "answer": 1,
-        "explain": "실제 텍스트를 읽어보는 Error Analysis를 해야 '반복 루프', '과도한 재검증', '파싱 오류' 같은 구체적인 가설이 나옵니다."
+        "explain": "실제 텍스트를 읽어보는 Error Analysis를 해야 '반복 재검증(Wait...)', 'max_tokens 잘림', '파싱 실패' 같은 진짜 개선 가설이 나옵니다."
       },
       {
-        "q": "생성 토큰 수의 평균(mean)과 함께 중앙값(median)을 같이 확인하면 좋은 이유는?",
+        "q": "생성 토큰 수의 평균(mean)과 함께 중앙값(median)·P90을 같이 확인해야 하는 이유는?",
         "options": [
-          "소수의 무한 반복(length 잘림) 이상치 때문에 평균만 보면 전체적인 토큰 사용량이 왜곡될 수 있기 때문이다.",
-          "평균은 Pandas에서 계산이 너무 느리기 때문이다.",
+          "소수의 무한 반복(length 잘림) 이상치가 평균을 크게 끌어올려 분포를 왜곡할 수 있기 때문이다.",
+          "평균은 Pandas에서 계산이 느리기 때문이다.",
           "중앙값이 항상 평균보다 크기 때문이다."
         ],
         "answer": 0,
-        "explain": "LLM 생성 길이는 꼬리가 긴(Right-skewed) 분포가 많아 평균과 중앙값을 함께 봐야 분포를 정확히 파악할 수 있습니다."
+        "explain": "LRM 생성 길이는 오른쪽 꼬리가 긴 분포가 흔하므로 평균·중앙값·P90을 함께 봐야 진짜 토큰 사용 패턴이 보입니다."
       }
     ]
   },
   "14": {
     "drill": {
-      "title": "직접 쳐보기 · 통제된 변인(Controlled Experiment) 실행",
-      "template": "# Baseline과 모델·시드·최대길이는 100% 고정하고 변수 1개만 변경\npython infer.py \\\n  --model Qwen/Qwen2.5-1.5B-Instruct \\\n  --{{0}} 42 \\\n  --prompt_style concise \\\n  --{{1}} results/exp02_concise",
+      "title": "직접 쳐보기 · 통제된 변인 실행 & meta.json diff 검증",
+      "template": "# Baseline과 모델·시드·최대길이는 100% 고정하고 변수 1개만 변경\npython infer.py \\\n  --model Qwen/Qwen3-4B \\\n  --{{0}} 42 \\\n  --prompt_style concise \\\n  --{{1}} results/exp02_concise\n\n# 두 실험 설정에서 정말 변수 1개만 바뀌었는지 검증\n{{2}} -u results/exp01_baseline/meta.json results/exp02_concise/meta.json",
       "blanks": [
         {
           "answers": [
@@ -3074,29 +3140,36 @@ print("Saved results/token_comparison.png")`
           ],
           "placeholder": "출력폴더인자",
           "hint": "Baseline 결과를 덮어쓰지 않도록 별도 폴더를 지정하는 인자"
+        },
+        {
+          "answers": [
+            "diff"
+          ],
+          "placeholder": "파일비교명령",
+          "hint": "두 텍스트 파일의 달라진 줄만 보여주는 리눅스 명령어"
         }
       ]
     },
     "quizzes": [
       {
-        "q": "대조 실험을 설계할 때 'One-Variable-at-a-Time(한 번에 변수 하나)' 원칙을 지켜야 하는 이유는?",
+        "q": "대조 실험에서 'One-Variable-at-a-Time(한 번에 변수 하나)' 원칙을 지켜야 하는 이유는?",
         "options": [
           "변수를 2개 이상 바꾸면 파이썬 argparse가 에러를 낸다.",
           "성능이나 토큰 수가 변했을 때 정확히 어떤 요인 때문인지 인과관계를 증명할 수 있기 때문이다.",
           "GPU 메모리를 절약하기 위해서다."
         ],
         "answer": 1,
-        "explain": "프롬프트와 디코딩 설정을 동시에 바꾸면 어떤 변화가 효과를 냈는지 알 수 없어 논문에 쓸 수 없는 실험이 됩니다."
+        "explain": "프롬프트와 max_tokens를 동시에 바꾸면 어느 쪽 효과인지 분리할 수 없어 논문에 쓸 수 없는 실험이 됩니다."
       },
       {
-        "q": "대조 실험 결과를 저장할 때 가장 안전한 폴더 관리 습관은?",
+        "q": "대조 실험 결과를 저장하고 검증할 때 가장 안전한 습관은?",
         "options": [
           "Baseline 폴더(results/exp01_baseline)에 그대로 덮어쓴다.",
-          "실험 조건이 드러나는 새 폴더(예: results/exp02_concise)에 meta.json과 outputs.jsonl을 따로 저장한다.",
-          "터미널 출력만 캡처해 두고 파일은 지운다."
+          "새 폴더(results/exp02_concise)에 따로 저장하고 diff로 meta.json을 비교해 변수 1개만 바뀌었는지 확인한다.",
+          "터미널 출력만 캡처해 두고 outputs.jsonl은 지운다."
         ],
         "answer": 1,
-        "explain": "실험별로 독립된 폴더에 meta.json과 outputs.jsonl을 남겨야 언제든 스크립트로 정량 비교가 가능합니다."
+        "explain": "실험별 독립 폴더와 meta.json diff 확인 습관은 실수로 다른 변수가 섞이는 연구실 최악의 사고를 막아줍니다."
       }
     ]
   },
@@ -3130,19 +3203,19 @@ print("Saved results/token_comparison.png")`
     },
     "quizzes": [
       {
-        "q": "대조 실험 결과가 내 가설과 다르게 Baseline보다 정확도가 떨어졌을 때, 연구자로서 가장 올바른 태도는?",
+        "q": "대조 실험 결과가 내 가설과 다르게 Baseline보다 정확도가 2%p 떨어졌을 때, 연구자로서 가장 올바른 태도는?",
         "options": [
           "실패한 실험이므로 폴더를 삭제하고 없던 일로 한다.",
-          "왜 떨어졌는지(예: 어려운 문제에서 중간 잘림 증가) 데이터로 원인을 분석하고 한계점으로 기록한다.",
+          "Paired Analysis로 Regression(맞→틀) 문제들을 열어 왜 떨어졌는지 데이터로 원인을 분석하고 한계점으로 기록한다.",
           "Seed를 바꿔가며 우연히 잘 나올 때까지 돌린 뒤 그 숫자만 적는다."
         ],
         "answer": 1,
-        "explain": "가설이 기각된 원인 분석(Failure Analysis)은 다음 더 좋은 방법론을 설계하는 가장 강력한 근거가 됩니다."
+        "explain": "가설이 기각되거나 트레이드오프가 발생한 원인 분석은 다음 더 정교한 방법론을 설계하는 가장 강력한 근거가 됩니다."
       },
       {
         "q": "실험을 마무리하며 프로젝트 루트의 README.md에 꼭 적어두어야 할 항목으로 가장 적절한 조합은?",
         "options": [
-          "환경 설치 방법, 재현 가능한 실행 명령어, Baseline vs 대조 실험 결과 요약표",
+          "환경 설치 방법, 재현 가능한 실행 명령어, Baseline vs 대조 실험 비교표 및 한계 분석",
           "내 자기소개와 취미",
           "모델 가중치 파일 전체의 바이너리 덤프"
         ],
@@ -3256,6 +3329,13 @@ print("Saved results/token_comparison.png")`
       headerLoc.textContent = `WEEK 0${d.week} · DAY ${dayPad}`;
       document.getElementById("tutorDayContext").textContent = `Day ${d.day} · ${d.title}`;
 
+      const flowHtml = (d.flow && d.flow.length)
+        ? `<div class="flow-strip" aria-label="학습 흐름">${d.flow.map((step, i) => `
+            <span class="flow-step"><span class="flow-step-idx">0${i + 1}</span>${escapeHtml(step)}</span>
+            ${i < d.flow.length - 1 ? '<span class="flow-arrow">→</span>' : ''}
+          `).join("")}</div>`
+        : "";
+
       const conceptsHtml = d.concepts.map(c => `
         <article class="concept-item">
           <h3>${c.title}</h3>
@@ -3264,15 +3344,19 @@ print("Saved results/token_comparison.png")`
       `).join("");
 
       const codesHtml = d.codes.map((c, idx) => `
-        <div class="code-card">
-          <div class="code-card-head">
-            <div class="code-meta">
-              <span class="code-lang">${c.lang}</span>
-              <span class="code-title">${c.title}</span>
+        <div class="code-unit">
+          ${c.intro ? `<p class="code-intro">${c.intro}</p>` : ""}
+          <div class="code-card">
+            <div class="code-card-head">
+              <div class="code-meta">
+                <span class="code-lang">${c.lang}</span>
+                <span class="code-title">${c.title}</span>
+              </div>
+              <button class="copy-btn" data-code-idx="${idx}">복사</button>
             </div>
-            <button class="copy-btn" data-code-idx="${idx}">복사</button>
+            <pre class="code-pre"><code>${escapeHtml(c.code)}</code></pre>
           </div>
-          <pre class="code-pre"><code>${escapeHtml(c.code)}</code></pre>
+          ${c.interpret ? `<div class="code-interpret"><strong class="interpret-label">출력 해석</strong>${c.interpret}</div>` : ""}
         </div>
       `).join("");
 
@@ -3402,6 +3486,7 @@ print("Saved results/token_comparison.png")`
             <h2 class="section-title"><span class="section-num">01</span> 개념</h2>
             <span class="section-hint">궁금한 용어를 드래그해 젬민이에게 물어보세요</span>
           </div>
+          ${flowHtml}
           <div class="concepts-grid ${d.concepts.length === 1 ? "single" : ""}">
             ${conceptsHtml}
           </div>
@@ -3933,7 +4018,7 @@ print("Saved results/token_comparison.png")`
 
       const d = CURRICULUM.find(x => x.day === currentDay);
       const systemText = `너는 AI 대학원(LLM 추론 효율화 및 LRM 연구)에 막 입학한 후배를 도와주는 친절하고 명쾌한 대학원 선배 '젬민이'야.
-현재 후배가 공부 중인 커리큘럼은 [Day ${d.day}: ${d.title}] (목표: ${d.goal})이야.
+현재 후배가 공부 중인 커리큘럼은 [Day ${d.day}: ${d.title}] (기준 모델: Qwen/Qwen3-4B, 목표: ${d.goal})이야.
 답변 규칙:
 1. 한국어로 친근하지만 핵심만 정확하게 설명해줘.
 2. 불필요하게 길게 쓰지 말고 3~6문장 또는 짧은 불릿으로 직관적으로 답해줘.
