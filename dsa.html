@@ -1,0 +1,3670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자료구조 · 알고리즘 2주 핵심 완성 가이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --sidebar-bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --code-bg: #18181B;
+      --code-header: #27272A;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --accent: #2451FF;
+      --accent-soft: #EEF2FF;
+      --accent-hover: #1D44D8;
+      --danger: #DC2626;
+      --success: #059669;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sidebar-width: 360px;
+      --header-height: 70px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    html[data-scale="sm"] { font-size: 14px; }
+    html[data-scale="md"] { font-size: 16px; }
+    html[data-scale="lg"] { font-size: 18px; }
+    html[data-scale="xl"] { font-size: 20px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 40;
+      gap: 1rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: #F3F4F6;
+      border-color: var(--border);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sep {
+      color: var(--border-strong);
+      margin: 0 0.35rem;
+      font-weight: 400;
+    }
+    .brand-loc {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-right: 0.3rem;
+    }
+    .progress-pill strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .scale-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .scale-btn {
+      padding: 0.38rem 0.68rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s;
+    }
+    .scale-btn:last-child { border-right: none; }
+    .scale-btn:hover { background: #F9FAFB; color: var(--ink); }
+    .scale-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #FFFFFF;
+    }
+    .timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .timer-dot.running {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .timer-label {
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+    }
+    .timer-display {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.92rem;
+      min-width: 3.2rem;
+      text-align: center;
+    }
+    .timer-ctrl {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+    }
+    .timer-ctrl:hover { background: #F3F4F6; color: var(--ink); }
+
+    .header-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.44rem 0.85rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .header-action-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .header-action-btn.api-btn {
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-weight: 500;
+      padding: 0.44rem 0.72rem;
+    }
+    .header-action-btn.api-btn:hover {
+      background: #F3F4F6;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .api-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D1D5DB;
+    }
+    .api-dot.ready { background: var(--success); }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      padding-top: var(--header-height);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      transition: transform 0.22s ease;
+    }
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-head {
+      padding: 1.25rem 1.35rem 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #FFFFFF;
+    }
+    .sidebar-head-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .sidebar-head-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0.85rem 1.25rem;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 6px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 3px; }
+
+    .week-block {
+      margin-bottom: 1.35rem;
+    }
+    .week-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 0.55rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+    }
+    .week-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .week-title {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.62rem 0.65rem;
+      border-radius: 8px;
+      text-align: left;
+      margin-bottom: 0.2rem;
+      transition: background 0.12s;
+    }
+    .day-item:hover { background: #EFEFF2; }
+    .day-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .day-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .day-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+    .day-item.active .day-num { color: var(--accent); }
+    .day-name {
+      font-size: 0.93rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .day-item.active .day-name {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .day-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-top: 0.14rem;
+    }
+    .day-item.done .day-count {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sidebar-foot {
+      padding: 0.9rem 1.05rem 1rem;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .rules-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.75rem;
+      background: #FAFAFA;
+    }
+    .rules-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .rule-row {
+      display: flex;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .rule-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .foot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .foot-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .text-btn {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding: 0.2rem 0.25rem;
+      border-radius: 4px;
+    }
+    .text-btn:hover { color: var(--ink); background: #F3F4F6; }
+    .text-btn.danger:hover { color: var(--danger); }
+
+    /* Main content */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      transition: margin-left 0.22s ease;
+      padding: 2.75rem 3.25rem 5rem;
+      min-width: 0;
+    }
+    body.sidebar-collapsed .main-wrap {
+      margin-left: 0;
+    }
+
+    .content-container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Day Header */
+    .day-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.55rem;
+    }
+    .day-kicker span {
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-weight: 500;
+    }
+
+    .day-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .day-h1 {
+      font-size: 2.45rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    /* Circular DONE Stamp */
+    .done-stamp {
+      display: none;
+      width: 4.7rem;
+      height: 4.7rem;
+      border: 2.5px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-10deg);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .done-stamp.visible { display: flex; }
+    .done-stamp-top {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+    .done-stamp-line {
+      width: 2.4rem;
+      height: 1.5px;
+      background: var(--accent);
+      margin: 0.25rem 0;
+    }
+    .done-stamp-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .goal-bar {
+      border-left: 3.5px solid var(--accent);
+      padding: 0.45rem 0 0.45rem 1.2rem;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 2.6rem;
+    }
+    .goal-bar strong {
+      color: var(--ink);
+      margin-right: 0.55rem;
+      font-weight: 700;
+    }
+
+    /* Section */
+    .section {
+      padding-top: 2.1rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 2.8rem;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .section-hint {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Concepts 2-col Editorial Grid */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem 2.8rem;
+    }
+    .concepts-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .concept-item h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.7rem;
+      color: var(--ink);
+    }
+    .concept-item p {
+      font-size: 1.12rem;
+      line-height: 1.82;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .concept-item code,
+    .checklist-text code,
+    .done-criteria code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      padding: 0.12em 0.42em;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    /* Code Blocks */
+    .code-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+    .code-card {
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid #27272A;
+    }
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 1.2rem;
+      background: var(--code-header);
+      border-bottom: 1px solid #3F3F46;
+      gap: 1rem;
+    }
+    .code-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #A1A1AA;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .code-title {
+      font-size: 0.92rem;
+      color: #E4E4E7;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copy-btn {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #D4D4D8;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #52525B;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover {
+      background: #3F3F46;
+      color: #FFFFFF;
+    }
+    .copy-btn.copied {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .code-pre {
+      padding: 1.25rem 1.35rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #F4F4F5;
+      tab-size: 4;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-row:hover {
+      border-color: var(--border-strong);
+      background: #FAFAFA;
+    }
+    .check-row.checked {
+      background: #F8FAFF;
+      border-color: #C7D2FE;
+    }
+    .check-box {
+      width: 1.55rem;
+      height: 1.55rem;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      background: #FFFFFF;
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .check-row.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+    .check-box svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      stroke: #FFFFFF;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .check-row.checked .check-box svg { opacity: 1; }
+
+    .checklist-text {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .check-row.checked .checklist-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: #9CA3AF;
+    }
+
+    .done-criteria {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      background: #F8FAFF;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+    .done-criteria strong {
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* Notepad with Peeking Cat */
+    .notepad-wrap {
+      position: relative;
+      margin-top: 1.8rem;
+    }
+    .peeking-cat {
+      position: absolute;
+      top: -26px;
+      right: 24px;
+      pointer-events: none;
+    }
+    .notepad {
+      width: 100%;
+      min-height: 9.5rem;
+      padding: 1.15rem 1.25rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--ink);
+      resize: vertical;
+      background: #FFFFFF;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .notepad:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .notepad::placeholder { color: #9CA3AF; }
+
+    /* Prev / Next Footer */
+    .day-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+    .nav-day-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.15rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .nav-day-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-day-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Floating Drag-to-Ask Button */
+    .ask-float-btn {
+      position: fixed;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.95rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.22);
+      z-index: 60;
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .ask-float-btn:hover {
+      background: var(--accent);
+    }
+    .ask-float-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Tutor Slide-over Drawer (젬민이) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.22);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tutor-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(470px, 100vw);
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.08);
+    }
+    .tutor-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .drawer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .drawer-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .drawer-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .drawer-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .quote-banner {
+      display: none;
+      padding: 0.85rem 1.25rem;
+      background: #F8FAFF;
+      border-bottom: 1px solid #DBEAFE;
+    }
+    .quote-banner.visible { display: block; }
+    .quote-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .quote-text {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      border-left: 2.5px solid var(--accent);
+      padding-left: 0.65rem;
+      max-height: 4.5rem;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .chip-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid #BFDBFE;
+      background: #FFFFFF;
+      color: var(--accent);
+      transition: all 0.15s;
+    }
+    .chip-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 92%;
+    }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot { align-self: flex-start; align-items: flex-start; }
+
+    .msg-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.28rem;
+    }
+    .msg-bubble {
+      padding: 0.82rem 1rem;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      word-break: keep-all;
+      white-space: pre-wrap;
+    }
+    .msg.user .msg-bubble {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot .msg-bubble {
+      background: #F3F4F6;
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.bot .msg-bubble code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #E5E7EB;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+
+    .api-warn-card {
+      padding: 0.9rem 1rem;
+      border: 1px solid #FDE68A;
+      background: #FFFBEB;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #92400E;
+      line-height: 1.55;
+    }
+    .api-warn-card button {
+      margin-top: 0.55rem;
+      padding: 0.4rem 0.8rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chat-input-bar {
+      padding: 0.9rem 1.15rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-end;
+      background: #FFFFFF;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.68rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      resize: none;
+      max-height: 7rem;
+      min-height: 2.7rem;
+    }
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .chat-send-btn {
+      padding: 0.68rem 1.05rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .chat-send-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Modal (API Key Settings) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: min(500px, 100%);
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.55rem 1.65rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+    .modal-desc a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      background: #FFFFFF;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .modal-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.55rem;
+    }
+    .btn-secondary {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .btn-secondary:hover { background: #F3F4F6; }
+    .btn-primary {
+      padding: 0.6rem 1.15rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 0.65rem 1.15rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 120;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    
+    /* Interactive Code Drill (빈칸 직접 쳐보기) */
+    .drill-card {
+      margin-top: 1.65rem;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #141418;
+      border: 1.5px solid #2E3244;
+    }
+    .drill-card.solved {
+      border-color: var(--success);
+    }
+    .drill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.78rem 1.2rem;
+      background: #1E2028;
+      border-bottom: 1px solid #2E3244;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .drill-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .drill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    .drill-card.solved .drill-badge {
+      background: var(--success);
+    }
+    .drill-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #F4F4F5;
+    }
+    .drill-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .drill-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.34rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid #3F3F46;
+      color: #E4E4E7;
+      background: #27272A;
+      transition: all 0.15s;
+    }
+    .drill-btn:hover { background: #3F3F46; color: #FFFFFF; }
+    .drill-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .drill-btn.primary:hover { background: var(--accent-hover); }
+
+    .drill-body {
+      padding: 1.35rem 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      line-height: 2.05;
+      color: #E4E4E7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .blank-input {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      background: #272730;
+      border: 1.5px solid #525266;
+      border-radius: 6px;
+      padding: 0.14rem 0.5rem;
+      margin: 0 0.12rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .blank-input:focus {
+      border-color: #60A5FA;
+      background: #1F2433;
+      box-shadow: 0 0 0 3px rgba(36, 81, 255, 0.25);
+    }
+    .blank-input.correct {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.18);
+      color: #A7F3D0;
+    }
+    .blank-input.wrong {
+      border-color: #F87171;
+      background: rgba(239, 68, 68, 0.18);
+      color: #FECACA;
+      animation: shakeX 0.28s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .drill-foot {
+      padding: 0.78rem 1.25rem;
+      background: #1A1C23;
+      border-top: 1px solid #2E3244;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: #A1A1AA;
+      flex-wrap: wrap;
+    }
+    .drill-feedback.ok { color: #34D399; font-weight: 600; }
+    .drill-feedback.err { color: #FCA5A5; font-weight: 600; }
+    .drill-hint-box {
+      display: none;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background: #232634;
+      border-left: 3px solid #60A5FA;
+      border-radius: 6px;
+      color: #D4D4D8;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: normal;
+      font-family: var(--font-sans);
+    }
+    .drill-hint-box.visible { display: block; }
+
+    /* Concept Quiz (03 이해도 퀴즈) */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.45rem;
+    }
+    @media (max-width: 1180px) {
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1.35rem 1.4rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .quiz-card.answered-correct {
+      border-color: #A7F3D0;
+      background: #FBFFFD;
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+    .quiz-q-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .quiz-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .quiz-status.ok { color: var(--success); }
+    .quiz-status.err { color: var(--danger); }
+
+    .quiz-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 0.95rem;
+      word-break: keep-all;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      background: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: all 0.14s;
+      word-break: keep-all;
+    }
+    .quiz-opt:hover {
+      border-color: var(--accent);
+      background: #F8FAFF;
+      color: var(--ink);
+    }
+    .quiz-opt-idx {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 0.08rem;
+      flex-shrink: 0;
+    }
+    .quiz-opt.is-correct {
+      border-color: var(--success);
+      background: #ECFDF5;
+      color: #065F46;
+      font-weight: 600;
+    }
+    .quiz-opt.is-correct .quiz-opt-idx { color: var(--success); }
+    .quiz-opt.is-wrong {
+      border-color: #FCA5A5;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+    .quiz-opt.is-wrong .quiz-opt-idx { color: var(--danger); }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 0.4rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: #F9FAFB;
+      border-left: 3px solid var(--accent);
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+    .quiz-explain.visible { display: block; }
+    .quiz-explain.ok { border-left-color: var(--success); background: #F0FDF4; }
+    .quiz-explain.err { border-left-color: var(--danger); background: #FEF2F2; }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .concepts-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .main-wrap { padding: 2.2rem 2rem 4rem; }
+    }
+    @media (max-width: 960px) {
+      :root { --sidebar-width: 310px; }
+      .main-wrap { margin-left: 0; padding: 1.75rem 1.25rem 4rem; }
+      .sidebar { transform: translateX(-100%); box-shadow: 12px 0 30px rgba(0,0,0,0.08); }
+      body.mobile-sidebar-open .sidebar { transform: translateX(0); }
+      .progress-pill, .timer-label, .brand-sep, .brand-loc { display: none; }
+      .day-h1 { font-size: 1.9rem; }
+    }
+    @media (max-width: 640px) {
+      .scale-group { display: none; }
+      .topbar { padding: 0 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="toggleSidebarBtn" title="사이드바 열기/닫기" aria-label="사이드바 토글">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand-title">
+        자료구조 · 알고리즘 2주 핵심 완성
+        <span class="brand-sep">/</span>
+        <span class="brand-loc" id="headerLoc">WEEK 01 · DAY 01</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="progress-pill">
+        진도 <strong id="totalPct">0%</strong> <span id="totalFraction">(0/42)</span>
+      </div>
+
+      <div class="scale-group" role="group" aria-label="글자 크기 조절">
+        <button class="scale-btn" data-scale="sm">작게</button>
+        <button class="scale-btn active" data-scale="md">보통</button>
+        <button class="scale-btn" data-scale="lg">크게</button>
+        <button class="scale-btn" data-scale="xl">아주 크게</button>
+      </div>
+
+      <div class="timer-box" title="에러가 나면 15분 먼저 혼자 읽어보기">
+        <span class="timer-dot" id="timerDot"></span>
+        <span class="timer-label">15분 타이머</span>
+        <span class="timer-display" id="timerDisplay">15:00</span>
+        <button class="timer-ctrl" id="timerToggleBtn" title="시작/일시정지">▶</button>
+        <button class="timer-ctrl" id="timerResetBtn" title="초기화">↻</button>
+      </div>
+
+      <button class="header-action-btn api-btn" id="openApiModalBtn" title="Gemini API 키 설정">
+        <span class="api-dot" id="apiStatusDot"></span>
+        API 키
+      </button>
+
+      <button class="header-action-btn" id="openTutorBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10L4 4l5 3a9.5 9.5 0 0 1 6 0l5-3-1 6a7.5 7.5 0 0 1-14 0Z"/>
+          <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"/>
+          <circle cx="14.5" cy="11.5" r="0.8" fill="currentColor"/>
+          <path d="M10.5 14.5c.8.6 2.2.6 3 0"/>
+        </svg>
+        젬민이
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 13L5.5 5.5L12 9.5C14.5 8.8 17.5 8.8 20 9.5L26.5 5.5L25 13C26.5 15 27 17.2 26.5 19.5C25.5 24 21.5 26.5 16 26.5C10.5 26.5 6.5 24 5.5 19.5C5 17.2 5.5 15 7 13Z"/>
+          <circle cx="12" cy="16.5" r="2.2"/>
+          <circle cx="20" cy="16.5" r="2.2"/>
+          <path d="M14.2 16.5H17.8"/>
+          <path d="M14.8 21C15.5 21.6 16.5 21.6 17.2 21"/>
+        </svg>
+        <div>
+          <div class="sidebar-head-title">14일 CS 핵심 핸드북</div>
+          <div class="sidebar-head-sub">Data Structures &amp; Algorithms</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-foot">
+        <div class="rules-box">
+          <div class="rules-title">알고리즘 체화 3원칙</div>
+          <div class="rule-row"><span class="rule-num">01</span><span>코드 전 시간·공간복잡도 먼저 쓰기</span></div>
+          <div class="rule-row"><span class="rule-num">02</span><span>15분 막히면 힌트 · 젬민이 보기</span></div>
+          <div class="rule-row"><span class="rule-num">03</span><span>끝나고 불변식 · 반례 3줄 요약</span></div>
+        </div>
+        <div class="foot-actions">
+          <div class="foot-links">
+            <button class="text-btn" id="exportBtn">백업(.json)</button>
+            <span>|</span>
+            <button class="text-btn" id="importBtn">복원</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </div>
+          <button class="text-btn danger" id="resetProgressBtn">초기화</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrap" id="mainWrap">
+      <div class="content-container" id="dayContent"></div>
+    </main>
+  </div>
+
+  <!-- Floating Drag-to-Ask Button -->
+  <button class="ask-float-btn" id="askFloatBtn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 10L4 4l5 3a9.5 9.5 0 0 1 6 0l5-3-1 6a7.5 7.5 0 0 1-14 0Z"/>
+      <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"/>
+      <circle cx="14.5" cy="11.5" r="0.8" fill="currentColor"/>
+    </svg>
+    젬민이에게 묻기
+  </button>
+
+  <!-- Tutor Drawer Backdrop & Panel -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="tutor-drawer" id="tutorDrawer" aria-label="젬민이 과외쌤">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 13L5.5 5.5L12 9.5C14.5 8.8 17.5 8.8 20 9.5L26.5 5.5L25 13C26.5 15 27 17.2 26.5 19.5C25.5 24 21.5 26.5 16 26.5C10.5 26.5 6.5 24 5.5 19.5C5 17.2 5.5 15 7 13Z"/>
+          <circle cx="12" cy="16.5" r="2"/>
+          <circle cx="20" cy="16.5" r="2"/>
+          <path d="M14 16.5H18"/>
+        </svg>
+        <div>
+          <div class="drawer-title">젬민이</div>
+          <div class="drawer-sub" id="tutorDayContext">현재 Day 문맥 자동 인식</div>
+        </div>
+      </div>
+      <div class="drawer-head-actions">
+        <button class="icon-btn" id="drawerApiBtn" title="API 키 설정">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="clearChatBtn" title="대화 비우기">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="closeTutorBtn" title="닫기">✕</button>
+      </div>
+    </div>
+
+    <div class="quote-banner" id="quoteBanner">
+      <div class="quote-top">
+        <span>선택한 내용</span>
+        <button class="text-btn" id="clearQuoteBtn">지우기</button>
+      </div>
+      <div class="quote-text" id="quoteText"></div>
+      <div class="quick-chips">
+        <button class="chip-btn" data-quick="쉽게 설명해줘">쉽게 설명해줘</button>
+        <button class="chip-btn" data-quick="왜 중요한가요?">왜 중요한가요?</button>
+        <button class="chip-btn" data-quick="간단한 예시로 알려줘">간단한 예시</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-input-bar">
+      <textarea class="chat-input" id="chatInput" rows="1" placeholder="젬민이에게 궁금한 점을 물어보세요... (Enter 전송)"></textarea>
+      <button class="chat-send-btn" id="chatSendBtn">전송</button>
+    </div>
+  </aside>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">젬민이 API 키 설정</div>
+        <button class="icon-btn" id="closeApiModalBtn">✕</button>
+      </div>
+      <p class="modal-desc">
+        GitHub Pages 등 독립 사이트에서 <strong>젬민이에게 묻기</strong> 기능을 쓰려면 무료 Gemini API 키가 필요합니다.
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>에서 무료로 발급받아 아래에 붙여넣으세요.
+      </p>
+      <label class="field-label" for="apiKeyInput">Gemini API Key</label>
+      <input class="field-input" id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
+
+      <label class="field-label" for="modelSelect">사용할 모델</label>
+      <select class="field-select" id="modelSelect">
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (추천 · 최신 무료)</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash (최신 표준)</option>
+        <option value="gemini-3.5-pro">gemini-3.5-pro (깊은 추론)</option>
+      </select>
+
+      <div class="modal-note">
+        🔒 입력한 API 키는 <strong>내 브라우저(localStorage)에만 저장</strong>되며, GitHub 코드나 외부 서버로 절대 전송되지 않습니다. (요청 시 Google 공식 API로만 직접 통신)
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="removeApiKeyBtn">키 삭제</button>
+        <button class="btn-primary" id="saveApiKeyBtn">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CURRICULUM = [
+  {
+    "day": 1,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "시간·공간 복잡도와 파이썬 자료구조 내부 동작",
+    "goal": "Big-O와 분할 상환(Amortized) 분석을 이해하고, 파이썬 list·dict·set·deque의 내부 비용 차이를 체감한다.",
+    "concepts": [
+      {
+        "title": "Big-O와 분할 상환(Amortized) O(1)",
+        "body": "알고리즘의 효율은 입력 크기 <code>N</code>이 커질 때의 성장률로 봅니다(보통 파이썬 기준 1초 ≈ 약 1~2×10⁷ 연산). 파이썬 <code>list</code>는 동적 배열이라 꽉 차면 크기를 늘려 복사(O(N))하지만, 크기를 기하급수적으로 늘리기 때문에 평균 <code>append()</code> 비용은 <strong>Amortized O(1)</strong>입니다. 반면 <code>list.pop(0)</code>은 뒤의 모든 원소를 한 칸씩 당겨야 해 매번 <strong>O(N)</strong>이 듭니다."
+      },
+      {
+        "title": "파이썬 핵심 컨테이너 비용과 캐시 지역성",
+        "body": "• <code>list</code>: 인덱스 조회 O(1), 끝 추가/삭제 O(1), <code>x in list</code> <strong>O(N)</strong><br>• <code>dict / set</code>: 해시 테이블 기반 조회·삽입·삭제 평균 <strong>O(1)</strong><br>• <code>collections.deque</code>: 양쪽 끝(<code>appendleft/popleft</code>) <strong>O(1)</strong>, 단 임의 인덱스 접근은 O(N)<br>또한 연속 메모리에 붙어 있는 배열(<code>list</code>, NumPy/PyTorch Tensor)은 CPU 캐시 적중률이 높아 이론 복잡도가 같아도 연결 리스트보다 훨씬 빠릅니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "O(N) vs O(1) 실측 벤치마크 (list vs deque / set)",
+        "code": "import time\nfrom collections import deque\n\nN = 100_000\n\n# 1) 앞쪽 삭제 비교: list.pop(0) [총 O(N^2)] vs deque.popleft() [총 O(N)]\narr, dq = list(range(N)), deque(range(N))\n\nt0 = time.perf_counter()\nwhile arr:\n    arr.pop(0)\nt1 = time.perf_counter()\n\nwhile dq:\n    dq.popleft()\nt2 = time.perf_counter()\nprint(f\"list.pop(0): {t1-t0:.4f}s | deque.popleft(): {t2-t1:.4f}s\")\n\n# 2) 멤버십 탐색 비교: list [O(N)] vs set [O(1)]\nlst_data = list(range(N))\nset_data = set(lst_data)\ntargets = [N - 1] * 2000\n\nt0 = time.perf_counter()\n_ = sum(x in lst_data for x in targets)\nt1 = time.perf_counter()\n_ = sum(x in set_data for x in targets)\nt2 = time.perf_counter()\nprint(f\"list in: {t1-t0:.4f}s | set in: {t2-t1:.4f}s\")"
+      }
+    ],
+    "checklist": [
+      "O(1) < O(log N) < O(N) < O(N log N) < O(N²) < O(2^N) 성장 속도와 N 크기별 허용 복잡도를 감으로 익혔다.",
+      "위 벤치마크를 직접 실행해 list.pop(0) vs deque.popleft() 속도 차이를 눈으로 확인했다.",
+      "파이썬 dict/set/list/deque의 주요 연산 시간복잡도를 안 보고 말할 수 있다."
+    ],
+    "doneCriteria": "코드에서 이중 루프나 list.pop(0), 루프 안의 `x in list` 같은 숨겨진 O(N²) 병목을 한눈에 찾아낼 수 있다."
+  },
+  {
+    "day": 2,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "배열, 투 포인터(Two Pointers)와 슬라이딩 윈도우",
+    "goal": "연속 구간이나 정렬 배열에서 O(N²) 완전 탐색을 O(N)으로 줄이는 투 포인터·슬라이딩 윈도우·누적합 패턴을 익힌다.",
+    "concepts": [
+      {
+        "title": "슬라이딩 윈도우(Sliding Window)가 성립하는 조건",
+        "body": "포인터 <code>left</code>와 <code>right</code>가 <strong>오직 오른쪽으로만 이동(단조성)</strong>하면, 두 포인터의 총 이동 횟수가 최대 <code>2N</code>이므로 중첩 <code>while</code>문이 있어도 시간복잡도는 <strong>O(N)</strong>입니다. 단, 합이 S 이상인 최소 구간을 찾을 때 <strong>배열에 음수가 섞여 있으면</strong> <code>left</code>를 줄였을 때 합이 작아진다는 보장이 깨지므로 슬라이딩 윈도우를 쓸 수 없습니다."
+      },
+      {
+        "title": "누적합(Prefix Sum) + 해시맵 패턴",
+        "body": "음수가 포함된 배열에서 <strong>연속 부분배열의 합이 정확히 K인 개수</strong>를 구할 때는 슬라이딩 윈도우 대신 <strong>누적합 + HashMap</strong>을 씁니다. <code>prefix[j] - prefix[i] == K</code>는 곧 <code>prefix[i] == prefix[j] - K</code>이므로, 지금까지 등장한 누적합 빈도를 <code>dict</code>에 기록해 두면 O(N)에 해결됩니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "가변 슬라이딩 윈도우 (중복 없는 최장 부분문자열, O(N))",
+        "code": "def length_of_longest_substring(s: str) -> int:\n    last_seen = {}  # 문자 -> 마지막 등장 인덱스\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        # 현재 윈도우 [left, right] 안에 중복 문자가 있다면 left를 점프\n        if ch in last_seen and last_seen[ch] >= left:\n            left = last_seen[ch] + 1\n        last_seen[ch] = right\n        best = max(best, right - left + 1)\n    return best\n\nprint(length_of_longest_substring(\"abcabcbb\"))  # 3 (\"abc\")"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "누적합 + 해시맵 (음수 포함, 합이 K인 부분배열 개수, O(N))",
+        "code": "from collections import defaultdict\n\ndef subarray_sum(nums: list[int], k: int) -> int:\n    count = defaultdict(int)\n    count[0] = 1  # 합이 0인 빈 접두사 1개 (매우 중요!)\n    curr_sum = 0\n    ans = 0\n    for x in nums:\n        curr_sum += x\n        ans += count[curr_sum - k]\n        count[curr_sum] += 1\n    return ans\n\nprint(subarray_sum([1, -1, 1, 1, 1], 2))  # 4"
+      }
+    ],
+    "checklist": [
+      "중복 없는 최장 부분문자열에서 last_seen[ch] >= left 조건이 왜 필요한지 손으로 추적해 보았다.",
+      "음수가 섞인 배열에서는 슬라이딩 윈도우 대신 Prefix Sum + HashMap을 써야 함을 이해했다.",
+      "subarray_sum에서 count[0] = 1 초기값이 빠졌을 때 어떤 반례가 틀리는지 확인했다."
+    ],
+    "doneCriteria": "연속 구간 문제를 만났을 때 '양수 단조성(슬라이딩 윈도우)'과 '음수 포함(누적합+해시)'을 즉시 구분해 O(N)으로 구현할 수 있다."
+  },
+  {
+    "day": 3,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "해시 테이블(Hash Table) 원리와 LRU Cache",
+    "goal": "해시 충돌·리사이징 원리를 이해하고, LLM KV Cache 정책과도 맞닿아 있는 O(1) LRU Cache를 구현한다.",
+    "concepts": [
+      {
+        "title": "충돌 해결(Chaining vs Open Addressing)과 Hashable",
+        "body": "서로 다른 키가 같은 버킷으로 매핑되는 해시 충돌은 ① 버킷에 리스트를 매다는 <strong>Separate Chaining</strong>과 ② 빈 슬롯을 탐사하는 <strong>Open Addressing</strong>(파이썬 <code>dict</code> 방식)으로 해결합니다. 파이썬에서 키는 변하면 해시값이 달라지므로 반드시 <strong>불변(Immutable) 객체</strong>(<code>int, str, tuple</code>)만 키로 쓸 수 있고 <code>list</code>는 불가합니다."
+      },
+      {
+        "title": "O(1) LRU Cache = HashMap + Doubly Linked List",
+        "body": "가장 오래 안 쓴 항목을 버리는 LRU(Least Recently Used) 캐시는 조회(<code>get</code>)와 삽입·교체(<code>put</code>) 모두 <strong>O(1)</strong>이어야 합니다. 키→노드 위치 조회는 <strong>HashMap</strong>(O(1)), 사용 순서를 맨 앞으로 옮기고 맨 뒤를 삭제하는 작업은 <strong>이중 연결 리스트(Doubly Linked List)</strong>(O(1))를 결합해 완성합니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "O(1) LRU Cache 직접 구현 (Doubly Linked List + Dict)",
+        "code": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.cache = {}  # key -> Node\n        # 더미 head(가장 최근) <-> 더미 tail(가장 오래됨)\n        self.head, self.tail = Node(), Node()\n        self.head.next, self.tail.prev = self.tail, self.head\n\n    def _remove(self, node: Node):\n        node.prev.next, node.next.prev = node.next, node.prev\n\n    def _add_front(self, node: Node):\n        node.next, node.prev = self.head.next, self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._add_front(node)\n        return node.val\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self._remove(self.cache[key])\n        node = Node(key, value)\n        self._add_front(node)\n        self.cache[key] = node\n        if len(self.cache) > self.cap:\n            lru = self.tail.prev\n            self._remove(lru)\n            del self.cache[lru.key]"
+      }
+    ],
+    "checklist": [
+      "더미 head/tail 노드를 두면 연결 리스트 삽입/삭제에서 None 분기 처리가 사라짐을 확인했다.",
+      "HashMap과 Doubly Linked List가 각각 어떤 연산을 O(1)로 담당하는지 정리했다.",
+      "파이썬 OrderedDict의 move_to_end()와 popitem(last=False)로도 동일하게 구현해 보았다."
+    ],
+    "doneCriteria": "단일 연결 리스트가 아니라 '이중 연결 리스트 + 해시맵'이어야만 LRU Cache가 O(1)인 이유를 설명하고 구현할 수 있다."
+  },
+  {
+    "day": 4,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "스택(Stack), 큐(Queue)와 모노토닉 스택",
+    "goal": "단조 스택(Monotonic Stack)과 단조 덱(Monotonic Deque)으로 다음 큰 원소·슬라이딩 최댓값을 O(N)에 해결한다.",
+    "concepts": [
+      {
+        "title": "모노토닉 스택(Monotonic Stack)의 핵심 원리",
+        "body": "스택 안의 원소들이 항상 <strong>단조 증가 또는 단조 감소 상태</strong>를 유지하도록, 새 원소가 들어올 때 조건을 깨는 기존 원소들을 <code>while</code>문으로 모두 <code>pop</code>합니다. '각 원소의 오른쪽에서 처음으로 나보다 큰 값(Next Greater Element)'이나 '히스토그램 최대 직사각형'을 풀 때 이중 루프 O(N²)을 <strong>O(N)</strong>으로 줄여줍니다."
+      },
+      {
+        "title": "왜 while문이 있는데도 O(N)일까?",
+        "body": "Amortized(분할 상환) 관점으로 보면, 배열의 각 원소는 스택에 <strong>정확히 한 번 <code>push</code>되고 최대 한 번 <code>pop</code></strong>됩니다. 따라서 전체 루프 동안 <code>while</code>문 내부가 실행되는 총 횟수는 <code>N</code>번을 절대 넘지 못하므로 전체 시간복잡도는 <strong>O(N)</strong>입니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "Next Greater Element (단조 감소 스택, O(N))",
+        "code": "def daily_temperatures(temps: list[int]) -> list[int]:\n    # 각 날짜마다 더 따뜻한 날까지 며칠 기다려야 하는지 반환\n    ans = [0] * len(temps)\n    stack = []  # 아직 더 따뜻한 날을 못 만난 '인덱스' 저장 (온도 단조 감소)\n\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            prev_i = stack.pop()\n            ans[prev_i] = i - prev_i\n        stack.append(i)\n    return ans\n\nprint(daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]))\n# [1, 1, 4, 2, 1, 1, 0, 0]"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "슬라이딩 윈도우 최댓값 (Monotonic Deque, O(N))",
+        "code": "from collections import deque\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    dq = deque()  # 인덱스 저장 (값 기준 내림차순 유지)\n    res = []\n    for i, x in enumerate(nums):\n        if dq and dq[0] <= i - k:  # 윈도우 밖으로 나간 왼쪽 인덱스 제거\n            dq.popleft()\n        while dq and nums[dq[-1]] <= x:  # 나보다 작거나 같은 이전 값은 쓸모없음\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            res.append(nums[dq[0]])\n    return res\n\nprint(max_sliding_window([1, 3, -1, -3, 5, 3, 6, 7], 3))  # [3, 3, 5, 5, 6, 7]"
+      }
+    ],
+    "checklist": [
+      "스택에 값 자체가 아니라 '인덱스'를 저장할 때 얻는 이점(거리 계산 + 원본 값 조회)을 이해했다.",
+      "daily_temperatures 예제를 손으로 스택 변화를 그려가며 추적해 보았다.",
+      "Monotonic Deque에서 앞쪽 popleft(범위 이탈)와 뒤쪽 pop(단조성 유지) 역할을 구분했다."
+    ],
+    "doneCriteria": "가장 가까운 큰/작은 원소 또는 고정 윈도우 최댓값 문제를 만나면 단조 스택/덱으로 O(N)에 설계할 수 있다."
+  },
+  {
+    "day": 5,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "힙(Heap)과 우선순위 큐 — Top-K · Beam Search",
+    "goal": "힙의 O(N) 빌드 원리와 크기 K 힙 패턴을 익혀 대용량 데이터 Top-K, 스트리밍 중앙값, Beam Search에 응용한다.",
+    "concepts": [
+      {
+        "title": "heapify가 O(N log N)이 아니라 O(N)인 이유",
+        "body": "완전 이진 트리를 배열로 표현하면 부모 <code>i</code>의 자식은 <code>2i+1, 2i+2</code>입니다. 원소를 하나씩 <code>heappush</code>하면 O(N log N)이지만, 이미 있는 배열을 아래쪽 리프 바로 위에서부터 <code>sift-down</code>하는 <code>heapq.heapify()</code>는 노드의 절반이 높이 0(이동 없음), 1/4이 높이 1이라 급수 합이 <strong>정확히 O(N)</strong>으로 수렴합니다."
+      },
+      {
+        "title": "Top-K 추출과 Two Heaps(실시간 중앙값)",
+        "body": "LLM 어휘 사전(15만 토큰)이나 Beam Search 후보에서 상위 K개만 유지할 때 전체 정렬 O(N log N) 대신 <strong>크기 K인 최소 힙</strong>을 유지하면 <strong>O(N log K)</strong> 시간과 <strong>O(K)</strong> 메모리만 씁니다. 또한 <strong>Max-Heap(하위 절반) + Min-Heap(상위 절반)</strong>을 조합하면 데이터가 계속 들어와도 중앙값을 O(1) 조회·O(log N) 갱신할 수 있습니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "크기 K 최소 힙으로 Top-K 추출 (O(N log K))",
+        "code": "import heapq\n\ndef top_k_elements(nums: list[int], k: int) -> list[int]:\n    heap = []  # 크기 k 유지용 Min-Heap (루트가 상위 k개 중 최솟값)\n    for x in nums:\n        if len(heap) < k:\n            heapq.heappush(heap, x)\n        elif x > heap[0]:\n            heapq.heapreplace(heap, x)  # pop + push를 한 번의 sift로 처리\n    return sorted(heap, reverse=True)\n\nprint(top_k_elements([4, 1, 9, 2, 15, 7, 11], 3))  # [15, 11, 9]"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "Two Heaps로 실시간 스트리밍 중앙값 유지",
+        "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []   # Max-Heap (파이썬은 음수로 저장)\n        self.high = []  # Min-Heap\n\n    def add_num(self, num: int) -> None:\n        heapq.heappush(self.low, -num)\n        # low의 최댓값을 high로 넘겨 순서 불변식(low <= high) 유지\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        # 크기 균형 유지: len(low) == len(high) 또는 len(high) + 1\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def find_median(self) -> float:\n        if len(self.low) > len(self.high):\n            return float(-self.low[0])\n        return (-self.low[0] + self.high[0]) / 2.0"
+      }
+    ],
+    "checklist": [
+      "파이썬 heapq는 Min-Heap이므로 Max-Heap이 필요할 때 부호 반전(-x)을 적용하는 패턴을 익혔다.",
+      "N=1,000,000에서 K=10개만 뽑을 때 정렬 O(N log N) 대비 크기 K 힙 O(N log K)의 장점을 이해했다.",
+      "MedianFinder에서 low(Max-Heap)와 high(Min-Heap)의 크기·대소 불변식을 손으로 검증했다."
+    ],
+    "doneCriteria": "Top-K, K-way Merge, 우선순위 스케줄링, Beam Search 후보 유지에 heapq를 망설임 없이 적용할 수 있다."
+  },
+  {
+    "day": 6,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "이분 탐색(Binary Search)과 파라메트릭 서치",
+    "goal": "경계값에서 무한 루프에 빠지지 않는 반열린 구간 템플릿과 최적화→결정 문제 변환(Parametric Search)을 마스터한다.",
+    "concepts": [
+      {
+        "title": "무한 루프 안 빠지는 불변식: 반열린 구간 [lo, hi)",
+        "body": "이분 탐색에서 가장 많이 실수하는 부분이 <code>lo <= hi</code>냐 <code>lo < hi</code>냐, <code>mid + 1</code>이냐 <code>mid</code>냐입니다. <strong>조건 <code>check(x)</code>가 <code>False, False, ..., True, True</code>로 단조 변화할 때 최초의 <code>True</code>를 찾는 템플릿</strong>을 하나로 통일하세요: <code>while lo < hi:</code>에서 <code>check(mid)</code>가 참이면 <code>hi = mid</code>, 거짓이면 <code>lo = mid + 1</code>. 탐색 범위가 매 스텝 엄격히 줄어들어 절대 무한 루프에 빠지지 않습니다."
+      },
+      {
+        "title": "파라메트릭 서치(Parametric Search)",
+        "body": "'최댓값의 최솟값' 또는 '조건을 만족하는 최소 용량/속도'를 구하는 최적화 문제를 <strong>'값 X로 조건을 만족할 수 있는가?(Yes/No)'</strong>라는 결정 문제로 바꿉니다. X에 대해 Yes/No가 단조성을 띠면 정답 범위에 대해 이분 탐색을 돌려 <code>O(Check비용 × log(정답범위))</code>에 풉니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "최초 True 경계값 템플릿 (Lower Bound & Parametric Search)",
+        "code": "# 1) bisect_left 직접 구현: target 이상이 처음 나오는 인덱스 [0, len(arr)]\ndef lower_bound(arr: list[int], target: int) -> int:\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if arr[mid] >= target:\n            hi = mid       # mid도 정답 후보이므로 포함\n        else:\n            lo = mid + 1   # mid는 절대 정답 아님\n    return lo\n\n# 2) Parametric Search: D일 안에 모든 작업을 끝내기 위한 최소 일일 처리 용량\ndef min_capacity(weights: list[int], days: int) -> int:\n    def can_finish(cap: int) -> bool:\n        used_days, curr = 1, 0\n        for w in weights:\n            if curr + w > cap:\n                used_days += 1\n                curr = 0\n            curr += w\n        return used_days <= days\n\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if can_finish(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\nprint(min_capacity([1,2,3,4,5,6,7,8,9,10], 5))  # 15"
+      }
+    ],
+    "checklist": [
+      "lower_bound([1, 2, 2, 2, 5], 2)와 bisect.bisect_left / bisect_right 결과를 비교해 보았다.",
+      "min_capacity의 탐색 범위가 왜 [max(weights), sum(weights)]인지 이해했다.",
+      "False...True 경계 템플릿을 암기하지 않고 불변식(정답은 항상 [lo, hi]에 존재)으로 유도해 보았다."
+    ],
+    "doneCriteria": "단조성을 가진 최적화 문제를 보면 결정 함수 can_finish(mid)와 이분 탐색으로 5분 안에 코드를 짤 수 있다."
+  },
+  {
+    "day": 7,
+    "week": 1,
+    "weekTitle": "자료구조와 핵심 탐색 패턴",
+    "title": "분할 정복(Divide & Conquer)과 정렬 심화",
+    "goal": "Merge Sort, Quick Sort, Quickselect, Timsort의 시간·공간·안정성 트레이드오프를 비교하고 직접 구현한다.",
+    "concepts": [
+      {
+        "title": "Merge Sort vs Quick Sort vs Python Timsort",
+        "body": "• <strong>Merge Sort</strong>: 항상 최악 O(N log N), <strong>안정 정렬(Stable)</strong>, 추가 공간 O(N) 필요. 디스크 외부 정렬·역전 쌍 세기에 강함.<br>• <strong>Quick Sort</strong>: 평균 O(N log N), <strong>In-place(O(log N) 스택)</strong>로 캐시 효율 최고, 불안정 정렬, 피벗 선택 나쁘면 최악 O(N²)(랜덤 피벗으로 방지).<br>• <strong>Timsort</strong>(파이썬 <code>sort()</code>): Merge Sort + Insertion Sort 하이브리드. 이미 부분 정렬된 실제 데이터에서 O(N)에 가깝고 안정 정렬입니다."
+      },
+      {
+        "title": "Quickselect: K번째 원소를 평균 O(N)에 찾기",
+        "body": "Quick Sort의 <code>partition</code>을 한 번 수행하면 피벗의 최종 위치 <code>p</code>가 확정됩니다. 양쪽을 다 재귀 호출하지 않고 <strong>K가 속한 한쪽 파티션만</strong> 내려가면, 연산량이 <code>N + N/2 + N/4 + ... = 2N</code>이 되어 <strong>평균 O(N)</strong>에 K번째 큰/작은 원소를 찾을 수 있습니다(PyTorch <code>torch.kthvalue</code>의 원리)."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "Merge Sort & Quickselect (평균 O(N) K번째 작은 원소)",
+        "code": "import random\n\ndef merge_sort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    merged = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:  # <= 여야 안정 정렬(Stable) 유지!\n            merged.append(left[i]); i += 1\n        else:\n            merged.append(right[j]); j += 1\n    return merged + left[i:] + right[j:]\n\ndef quickselect(nums: list[int], k: int) -> int:\n    # 0-indexed k번째 작은 원소 (평균 O(N))\n    pivot = random.choice(nums)\n    lo = [x for x in nums if x < pivot]\n    eq = [x for x in nums if x == pivot]\n    hi = [x for x in nums if x > pivot]\n    if k < len(lo):\n        return quickselect(lo, k)\n    elif k < len(lo) + len(eq):\n        return pivot\n    return quickselect(hi, k - len(lo) - len(eq))\n\nprint(quickselect([7, 2, 1, 6, 8, 5, 3, 4], 2))  # 3"
+      }
+    ],
+    "checklist": [
+      "Merge Sort 병합 조건에서 < 대신 <=를 써야 안정 정렬이 유지되는 이유를 확인했다.",
+      "Quickselect에서 양쪽이 아닌 한쪽만 내려갈 때 N + N/2 + N/4 = 2N = O(N)이 되는 원리를 이해했다.",
+      "비교 기반 정렬의 이론적 하한이 Ω(N log N)인 이유(결정 트리 리프 수 N!)를 1줄로 정리했다."
+    ],
+    "doneCriteria": "상황(메모리 제한, 안정성 필요, 부분 정렬, Top-K 1개만 필요)에 따라 어떤 정렬/선택 알고리즘이 최선인지 설명할 수 있다."
+  },
+  {
+    "day": 8,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "트리(Tree), 순회(DFS/BFS)와 이진 탐색 트리(BST)",
+    "goal": "트리 재귀 설계(Bottom-up 후위 순회 vs Top-down 범위 전달)와 BST의 구조적 불변식을 정확히 익힌다.",
+    "concepts": [
+      {
+        "title": "트리 재귀의 두 가지 관점: Top-down vs Bottom-up",
+        "body": "<strong>Top-down(전위 순회)</strong>은 부모에서 자식으로 정보(예: 현재 깊이, 허용 상한·하한 범위)를 내려보냅니다. <strong>Bottom-up(후위 순회)</strong>은 왼쪽·오른쪽 자식 서브트리에서 계산된 값(예: 서브트리 높이, 합)을 받아 부모에서 종합합니다. 트리 지름(Diameter)이나 균형 트리 판별은 Bottom-up으로 O(N)에 한 번에 풉니다."
+      },
+      {
+        "title": "BST 불변식과 균형 트리(AVL/Red-Black)의 필요성",
+        "body": "BST는 '왼쪽 자식 < 부모 < 오른쪽 자식'만 만족하면 안 되고, <strong>왼쪽 서브트리 전체 < 부모 < 오른쪽 서브트리 전체</strong>여야 합니다. 따라서 검증 시 상한/하한 <code>(low, high)</code>을 내려보내야 합니다. 정렬된 데이터를 순서대로 넣으면 BST가 연결 리스트처럼 편향되어 탐색이 O(N)으로 퇴화하므로, 실무(C++ <code>std::map</code>, DB 인덱스)에서는 자가 균형 트리(Red-Black, B+ Tree)를 씁니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "후위 순회(트리 지름 O(N)) & 상한/하한 BST 검증",
+        "code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\n# 1) Bottom-up 후위 순회: 이진 트리의 지름(두 노드 간 최장 경로)\ndef tree_diameter(root: TreeNode | None) -> int:\n    best = 0\n    def height(node: TreeNode | None) -> int:\n        nonlocal best\n        if not node:\n            return 0\n        lh, rh = height(node.left), height(node.right)\n        best = max(best, lh + rh)      # 현재 노드를 꺾어 지나가는 경로\n        return 1 + max(lh, rh)         # 부모에게 올려줄 서브트리 높이\n    height(root)\n    return best\n\n# 2) Top-down 범위 전달: 올바른 BST인지 검증\ndef is_valid_bst(node: TreeNode | None, lo=float(\"-inf\"), hi=float(\"inf\")) -> bool:\n    if not node:\n        return True\n    if not (lo < node.val < hi):\n        return False\n    return (is_valid_bst(node.left, lo, node.val) and\n            is_valid_bst(node.right, node.val, hi))"
+      }
+    ],
+    "checklist": [
+      "전위(Pre), 중위(In), 후위(Post) 순회의 방문 순서와 BST 중위 순회가 오름차순임을 확인했다.",
+      "is_valid_bst에서 부모-자식 값만 비교하면 틀리는 반례 트리(예: 루트 5, 오른쪽 7, 그 왼쪽 3)를 그려보았다.",
+      "tree_diameter에서 각 노드를 딱 한 번만 방문해 O(N)이 되는 구조를 이해했다."
+    ],
+    "doneCriteria": "트리 문제를 보고 '부모→자식 정보 전달(Top-down)'인지 '자식→부모 값 취합(Bottom-up)'인지 판단해 O(N) 재귀를 짤 수 있다."
+  },
+  {
+    "day": 9,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "트라이(Trie)와 문자열 매칭 — Tokenizer · Prefix Caching",
+    "goal": "접두사(Prefix) 공유 트리인 Trie와 O(N+M) 문자열 검색(KMP)의 원리를 이해하고 LLM 시스템과 연결한다.",
+    "concepts": [
+      {
+        "title": "Trie(Prefix Tree)와 LLM RadixAttention / Tokenizer",
+        "body": "문자열 집합이 N개일 때 일반 해시맵은 정확한 일치만 O(L)에 찾지만, <strong>Trie</strong>는 공통 접두사를 트리 경로로 공유해 <strong>접두사 검색·자동완성·최장 일치 토큰 분할</strong>을 문자열 길이 <code>O(L)</code>에 수행합니다. 실제로 vLLM/SGLang의 <strong>Prefix Caching(RadixAttention)</strong>은 시스템 프롬프트의 KV Cache 블록을 압축 트라이(Radix Tree)로 관리해 중복 Prefill 연산을 제거합니다."
+      },
+      {
+        "title": "KMP 알고리즘의 실패 함수(LPS 배열)",
+        "body": "텍스트 길이 N에서 패턴 길이 M을 단순 비교하면 최악 O(NM)입니다. KMP는 패턴 자체에서 '접두사와 접미사가 일치하는 최대 길이(LPS)'를 미리 O(M)에 구해두어, 불일치가 났을 때 텍스트 포인터를 절대 되돌리지 않고 <strong>O(N + M)</strong>에 매칭합니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "Dict 기반 Trie 구현 (삽입 · 검색 · 접두사 확인)",
+        "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            if ch not in node.children:\n                node.children[ch] = TrieNode()\n            node = node.children[ch]\n        node.is_end = True\n\n    def _find_node(self, prefix: str):\n        node = self.root\n        for ch in prefix:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._find_node(word)\n        return node is not None and node.is_end\n\n    def starts_with(self, prefix: str) -> bool:\n        return self._find_node(prefix) is not None"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "KMP 실패 함수(LPS) & O(N+M) 패턴 매칭",
+        "code": "def build_lps(pat: str) -> list[int]:\n    lps = [0] * len(pat)\n    j = 0\n    for i in range(1, len(pat)):\n        while j > 0 and pat[i] != pat[j]:\n            j = lps[j - 1]\n        if pat[i] == pat[j]:\n            j += 1\n            lps[i] = j\n    return lps\n\ndef kmp_search(text: str, pat: str) -> list[int]:\n    lps = build_lps(pat)\n    res, j = [], 0\n    for i, ch in enumerate(text):\n        while j > 0 and ch != pat[j]:\n            j = lps[j - 1]\n        if ch == pat[j]:\n            j += 1\n            if j == len(pat):\n                res.append(i - len(pat) + 1)\n                j = lps[j - 1]\n    return res\n\nprint(kmp_search(\"ababcabcabababd\", \"ababd\"))  # [10]"
+      }
+    ],
+    "checklist": [
+      "Trie에서 search('app')와 starts_with('app')를 구분하기 위해 is_end 플래그가 필수임을 확인했다.",
+      "SGLang/vLLM의 Prefix Caching이 공통 프롬프트 토큰을 트리 구조로 재사용하는 개념과 연결해 보았다.",
+      "패턴 'ababaca'의 LPS 배열이 [0, 0, 1, 2, 3, 0, 1]이 되는 과정을 손으로 따라가 보았다."
+    ],
+    "doneCriteria": "접두사 검색·자동완성·토큰 매칭 문제에서 15줄짜리 Python Trie를 안 보고 구현할 수 있다."
+  },
+  {
+    "day": 10,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "그래프 탐색(BFS/DFS)과 백트래킹(Backtracking)",
+    "goal": "인접 리스트 기반 BFS 최단거리의 핵심 불변식과, 상태 공간 트리를 탐색하는 백트래킹 템플릿을 완벽히 익힌다.",
+    "concepts": [
+      {
+        "title": "BFS가 무가중치 최단경로를 보장하는 이유 & visited 시점",
+        "body": "BFS는 시작점에서 거리 0 → 1 → 2 → ... 순서(레벨별)로 큐에 들어가므로, <strong>가중치가 모두 같은 그래프에서는 목표에 처음 도달한 순간이 무조건 최단거리</strong>입니다. 이때 <code>visited</code>는 큐에서 꺼낼 때가 아니라 <strong>큐에 넣는(enqueue) 시점에 즉시 체크</strong>해야 같은 정점이 중복 삽입되어 메모리/시간이 폭발하는 버그를 막을 수 있습니다."
+      },
+      {
+        "title": "백트래킹(Backtracking) 3박자: 선택 → 탐색 → 복구(Undo)",
+        "body": "조합·순열·N-Queen 같은 탐색 문제는 하나의 리스트 <code>path</code>를 재사용하면서 ① 후보를 추가(<code>append</code>)하고 ② 다음 깊이로 재귀 호출한 뒤 ③ 돌아오며 반드시 상태를 원복(<code>pop</code>)합니다. 불가능한 가지를 일찍 잘라내는 <strong>가지치기(Pruning)</strong>가 성능을 좌우합니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "격자(Grid) 최단거리 BFS (enqueue 시점 visited 체크)",
+        "code": "from collections import deque\n\ndef shortest_path_grid(grid: list[list[int]]) -> int:\n    # 0은 길, 1은 벽. (0,0) -> (R-1, C-1) 최단 거리\n    R, C = len(grid), len(grid[0])\n    if grid[0][0] == 1 or grid[R-1][C-1] == 1:\n        return -1\n    q = deque([(0, 0, 1)])\n    visited = {(0, 0)}  # 큐에 넣을 때 즉시 방문 처리!\n\n    while q:\n        r, c, dist = q.popleft()\n        if (r, c) == (R - 1, C - 1):\n            return dist\n        for dr, dc in [(-1,0), (1,0), (0,-1), (0,1)]:\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 0 and (nr, nc) not in visited:\n                visited.add((nr, nc))\n                q.append((nr, nc, dist + 1))\n    return -1"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "백트래킹 표준 템플릿 (합이 target인 조합 찾기)",
+        "code": "def combination_sum(candidates: list[int], target: int) -> list[list[int]]:\n    candidates.sort()\n    res, path = [], []\n\n    def backtrack(start: int, remain: int):\n        if remain == 0:\n            res.append(path.copy())  # 반드시 복사본 저장!\n            return\n        for i in range(start, len(candidates)):\n            if candidates[i] > remain:  # 정렬 덕분에 이후는 볼 필요 없음(Pruning)\n                break\n            path.append(candidates[i])        # 1. 선택\n            backtrack(i, remain - candidates[i])  # 2. 탐색\n            path.pop()                        # 3. 복구(Undo)\n\n    backtrack(0, target)\n    return res\n\nprint(combination_sum([2, 3, 6, 7], 7))  # [[2, 2, 3], [7]]"
+      }
+    ],
+    "checklist": [
+      "희소 그래프(E << V²)에서 인접 행렬 O(V²) 대신 인접 리스트 O(V+E)를 써야 하는 이유를 확인했다.",
+      "BFS에서 visited를 pop 시점이 아닌 push(enqueue) 시점에 찍어야 중복 삽입을 막음을 이해했다.",
+      "백트래킹에서 res.append(path) 대신 res.append(path.copy())를 써야 하는 이유(참조 공유)를 확인했다."
+    ],
+    "doneCriteria": "격자/그래프 최단거리 BFS와 선택-탐색-복구 백트래킹 코드를 버그 없이 바로 작성할 수 있다."
+  },
+  {
+    "day": 11,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "최단 경로(Dijkstra)와 Union-Find · MST",
+    "goal": "양수 가중치 그래프의 최단경로(Dijkstra)와 연결성·MST를 O(α(N))에 처리하는 Union-Find를 구현한다.",
+    "concepts": [
+      {
+        "title": "Dijkstra (O((V+E) log V))와 음수 간선의 함정",
+        "body": "우선순위 큐에서 현재 최단 거리가 가장 짧은 정점 <code>u</code>를 꺼내 인접 간선을 완화(Relaxation)합니다. Dijkstra는 <strong>'한번 확정된 정점의 거리는 나중에 더 짧아질 수 없다'</strong>는 탐욕적 가정에 의존하므로, <strong>음수 가중치 간선</strong>이 있으면 이 가정이 깨져 오답이 나옵니다(음수 간선이 있으면 O(VE) Bellman-Ford 사용)."
+      },
+      {
+        "title": "Union-Find(Disjoint Set) 최적화 2종 세트",
+        "body": "여러 원소가 같은 집합인지 확인(<code>find</code>)하고 합치는(<code>union</code>) 자료구조입니다. ① <strong>경로 압축(Path Compression)</strong>과 ② <strong>랭크/크기 기준 합치기(Union by Rank/Size)</strong>를 함께 쓰면 연산당 분할 상환 시간이 <strong>O(α(N)) ≈ 사실상 O(1)</strong>이 됩니다. 간선을 가중치 오름차순으로 정렬해 사이클 없이 연결하는 <strong>Kruskal MST</strong>의 핵심 엔진입니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "힙 기반 Dijkstra (stale entry 건너뛰기 필수)",
+        "code": "import heapq\n\ndef dijkstra(n: int, graph: dict[int, list[tuple[int, int]]], start: int) -> list[float]:\n    dist = [float(\"inf\")] * n\n    dist[start] = 0\n    pq = [(0, start)]  # (누적거리, 정점)\n\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]:  # 이미 더 짧은 경로로 처리된 낡은 항목 스킵!\n            continue\n        for v, w in graph.get(u, []):\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    return dist"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "Union-Find (Path Compression + Union by Rank) & Kruskal MST",
+        "code": "class DSU:\n    def __init__(self, n: int):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n\n    def find(self, x: int) -> int:\n        if self.parent[x] != x:\n            self.parent[x] = self.find(self.parent[x])  # 경로 압축\n        return self.parent[x]\n\n    def union(self, a: int, b: int) -> bool:\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False  # 이미 같은 집합 (연결하면 사이클!)\n        if self.rank[ra] < self.rank[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        if self.rank[ra] == self.rank[rb]:\n            self.rank[ra] += 1\n        return True\n\ndef kruskal_mst(n: int, edges: list[tuple[int, int, int]]) -> int:\n    # edges: (weight, u, v)\n    dsu = DSU(n)\n    total_w = 0\n    for w, u, v in sorted(edges):\n        if dsu.union(u, v):\n            total_w += w\n    return total_w"
+      }
+    ],
+    "checklist": [
+      "Dijkstra에서 if d > dist[u]: continue 한 줄을 빼먹으면 시간복잡도가 왜 나빠지는지 이해했다.",
+      "음수 가중치 간선 1개만 있어도 Dijkstra가 실패하는 3노드 반례 그래프를 그려보았다.",
+      "DSU의 find(경로 압축)와 union(랭크 합치기)을 직접 구현해 Kruskal MST를 돌려보았다."
+    ],
+    "doneCriteria": "가중치 최단경로(Dijkstra)와 동적 연결성/사이클 판별(Union-Find)을 O(E log V) / O(α(N))으로 구현할 수 있다."
+  },
+  {
+    "day": 12,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "DAG와 위상 정렬(Topological Sort) — Autograd의 핵심",
+    "goal": "선후 관계(의존성)가 있는 방향 비순환 그래프(DAG)를 정렬하고 사이클을 판별한다. PyTorch Autograd 역전파 원리와 연결한다.",
+    "concepts": [
+      {
+        "title": "Kahn's Algorithm (진입 차수 + 큐)과 사이클 감지",
+        "body": "선행 조건이 모두 끝난(진입 차수 <code>indegree == 0</code>) 정점부터 큐에 넣어 처리하고, 연결된 다음 정점들의 진입 차수를 1씩 깎습니다. 모든 정점을 돌았는데 결과 리스트 길이가 <strong><code>len(order) < N</code></strong>이라면, 진입 차수가 끝까지 0이 되지 못한 정점들 사이에 <strong>사이클(Cycle)이 존재</strong>한다는 뜻입니다."
+      },
+      {
+        "title": "PyTorch Autograd와 위상 정렬의 직결 관계",
+        "body": "딥러닝 모델의 순전파(Forward)는 텐서 연산을 정점으로 하는 <strong>DAG(Computation Graph)</strong>를 만듭니다. <code>loss.backward()</code>를 호출하면 Autograd 엔진은 이 DAG를 <strong>위상 정렬의 역순(Reverse Topological Order)</strong>으로 거슬러 올라가며 체인 룰(Chain Rule)로 기울기를 누적합니다. 선행 연산의 gradient가 모두 모여야 다음 노드로 전파할 수 있기 때문입니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "Kahn's Algorithm 위상 정렬 & 사이클 판별 (O(V + E))",
+        "code": "from collections import deque\n\ndef topological_sort(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    # edge (u, v): u를 먼저 실행해야 v 실행 가능\n    adj = [[] for _ in range(n)]\n    indegree = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indegree[v] += 1\n\n    q = deque(i for i in range(n) if indegree[i] == 0)\n    order = []\n\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                q.append(v)\n\n    # 사이클이 있으면 빈 리스트 반환\n    return order if len(order) == n else []\n\nprint(topological_sort(4, [(0, 1), (0, 2), (1, 3), (2, 3)]))  # [0, 1, 2, 3]"
+      }
+    ],
+    "checklist": [
+      "Kahn's Algorithm의 시간복잡도가 정점·간선을 각각 1번씩만 처리해 O(V + E)임을 확인했다.",
+      "사이클이 있는 그래프(예: 0→1→2→0)를 넣었을 때 len(order) < n으로 걸러지는 과정을 추적했다.",
+      "PyTorch의 micrograd/Autograd가 왜 위상 정렬의 역순으로 backward()를 호출하는지 이해했다."
+    ],
+    "doneCriteria": "작업 의존성·선수 과목·연산 그래프 문제를 보면 진입 차수 배열과 큐로 위상 정렬 및 사이클 검사를 바로 구현할 수 있다."
+  },
+  {
+    "day": 13,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "동적 계획법(DP) I — 상태 정의, 1D DP와 LIS",
+    "goal": "DP 문제를 감으로 풀지 않고 '상태 정의 → 점화식 → 기저 조건 → 공간 최적화' 4단계로 체계적으로 설계한다.",
+    "concepts": [
+      {
+        "title": "DP 설계 4단계 공식 & Top-down vs Bottom-up",
+        "body": "① <strong>상태 정의</strong>: <code>dp[i]</code>가 정확히 무엇을 의미하는지 한글 1문장으로 적기<br>② <strong>점화식</strong>: 이전 상태들로부터 <code>dp[i]</code>를 만드는 전이식<br>③ <strong>초기값(Base Case)</strong>: <code>dp[0]</code> 등 경계값<br>④ <strong>계산 순서 & 공간 압축</strong>: Top-down(재귀 + <code>@lru_cache</code>)은 직관적이지만 재귀 깊이 제한이 있고, Bottom-up(반복문)은 스택 오버플로 없이 Rolling Variable로 공간을 O(1)까지 줄일 수 있습니다."
+      },
+      {
+        "title": "LIS(최장 증가 부분수열): O(N²) DP vs O(N log N) 이분탐색",
+        "body": "기본 DP는 <code>dp[i] = max(dp[j] + 1 for j < i if nums[j] < nums[i])</code>로 O(N²)입니다. 하지만 '길이 <code>L</code>인 증가 부분수열의 <strong>가장 작은 끝값</strong>' 배열 <code>tails</code>를 유지하고 매 원소를 <code>bisect_left</code>로 교체하면 <strong>O(N log N)</strong>으로 극적으로 빨라집니다."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "Coin Change (최솟값 1D DP) & O(N log N) LIS",
+        "code": "from bisect import bisect_left\n\n# 1) 동전 교환: 금액 amount를 만드는 최소 동전 개수 (O(amount * len(coins)))\ndef coin_change(coins: list[int], amount: int) -> int:\n    INF = amount + 1\n    dp = [INF] * (amount + 1)  # dp[a] = 금액 a를 만드는 최소 동전 수\n    dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if a >= c:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[amount] if dp[amount] != INF else -1\n\n# 2) LIS 길이: tails + 이분 탐색 (O(N log N))\ndef length_of_lis(nums: list[int]) -> int:\n    tails = []  # tails[k] = 길이 k+1 증가 부분수열의 최소 끝값\n    for x in nums:\n        idx = bisect_left(tails, x)\n        if idx == len(tails):\n            tails.append(x)\n        else:\n            tails[idx] = x\n    return len(tails)\n\nprint(coin_change([1, 3, 4], 6))          # 2 (3+3, 그리디 4+1+1=3은 오답!)\nprint(length_of_lis([10, 9, 2, 5, 3, 7, 101, 18]))  # 4"
+      }
+    ],
+    "checklist": [
+      "coins=[1, 3, 4], amount=6에서 그리디(큰 동전 우선)가 왜 실패하고 DP가 정답(3+3)을 찾는지 확인했다.",
+      "Coin Change에서 dp 초기화에 0이 아니라 INF(amount+1)를 써야 하는 이유를 이해했다.",
+      "LIS의 tails 배열은 실제 부분수열 자체는 아닐 수 있지만, 길이는 항상 정확함을 이해했다."
+    ],
+    "doneCriteria": "1D DP 문제를 만났을 때 코드를 치기 전에 dp[i]의 의미를 한글 1문장으로 먼저 정의하고 점화식을 세울 수 있다."
+  },
+  {
+    "day": 14,
+    "week": 2,
+    "weekTitle": "트리, 그래프, 동적 계획법과 고급 핵심",
+    "title": "동적 계획법(DP) II — 0/1 배낭, 편집 거리와 그리디",
+    "goal": "0/1 Knapsack의 1D 역순 공간 압축, 시퀀스 평가의 핵심인 Edit Distance(2D DP), 그리고 그리디 정당화 기준을 마무리한다.",
+    "concepts": [
+      {
+        "title": "0/1 Knapsack 1D 공간 압축: 왜 거꾸로(역순) 순회할까?",
+        "body": "물건마다 '담는다 / 안 담는다'를 결정하는 0/1 배낭은 원래 2D 테이블 <code>dp[i][cap]</code>을 씁니다. 이를 1D 배열 <code>dp[cap]</code>으로 압축할 때 <code>cap</code>을 <strong>큰 값에서 작은 값으로(<code>range(W, w-1, -1)</code>)</strong> 순회해야 합니다. 정방향으로 돌면 방금 갱신한 '현재 물건을 이미 담은 상태'를 또 참조해 <strong>같은 물건을 여러 번 쓰는 무한 배낭(Unbounded Knapsack)</strong>이 되어버립니다."
+      },
+      {
+        "title": "Edit Distance(2D 문자열 DP) & Greedy 증명 감각",
+        "body": "<strong>Edit Distance(Levenshtein)</strong>는 두 문자열 <code>s1[:i]</code>와 <code>s2[:j]</code>를 같게 만드는 최소 삽입·삭제·치환 횟수로, 음성인식 WER이나 시퀀스 정렬·비교의 기본 알고리즘입니다. 한편 <strong>Greedy</strong>는 매 순간의 지역 최선이 전역 최적을 보장할 때만 성립합니다(예: 회의실 배정 — <strong>끝나는 시간이 가장 빠른 회의</strong>를 고르면 남은 시간이 최대화되어 항상 최적)."
+      }
+    ],
+    "codes": [
+      {
+        "lang": "PYTHON",
+        "title": "0/1 Knapsack (1D 역순 압축) & Edit Distance (2D DP)",
+        "code": "# 1) 0/1 배낭 문제 (공간 O(W))\ndef knapsack_01(weights: list[int], values: list[int], W: int) -> int:\n    dp = [0] * (W + 1)\n    for w, v in zip(weights, values):\n        for cap in range(W, w - 1, -1):  # 반드시 역순! (중복 사용 방지)\n            dp[cap] = max(dp[cap], dp[cap - w] + v)\n    return dp[W]\n\n# 2) Edit Distance (Levenshtein, O(NM))\ndef edit_distance(a: str, b: str) -> int:\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1): dp[i][0] = i\n    for j in range(n + 1): dp[0][j] = j\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(\n                    dp[i - 1][j],      # 삭제\n                    dp[i][j - 1],      # 삽입\n                    dp[i - 1][j - 1],  # 치환\n                )\n    return dp[m][n]\n\nprint(knapsack_01([2, 3, 4], [3, 4, 5], 5))   # 7\nprint(edit_distance(\"intention\", \"execution\")) # 5"
+      },
+      {
+        "lang": "PYTHON",
+        "title": "Greedy 정석: 구간 스케줄링 (최대 겹치지 않는 회의 수)",
+        "code": "def max_non_overlapping_intervals(intervals: list[tuple[int, int]]) -> int:\n    # 끝나는 시간(end) 오름차순 정렬이 핵심!\n    intervals.sort(key=lambda x: x[1])\n    count, last_end = 0, float(\"-inf\")\n    for start, end in intervals:\n        if start >= last_end:\n            count += 1\n            last_end = end\n    return count\n\nprint(max_non_overlapping_intervals([(1,4), (2,3), (3,5), (0,6), (5,7)]))  # 3"
+      }
+    ],
+    "checklist": [
+      "0/1 Knapsack에서 range(W, w-1, -1)을 정방향 range(w, W+1)로 바꾸면 왜 무한 배낭이 되는지 손으로 추적했다.",
+      "Edit Distance의 3가지 전이(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])가 각각 삭제/삽입/치환에 대응함을 확인했다.",
+      "구간 스케줄링에서 '시작 시간'이나 '짧은 길이' 기준 정렬이 틀리는 반례를 하나씩 만들어 보았다."
+    ],
+    "doneCriteria": "2D DP 테이블 설계·1D 공간 압축, 그리고 문제가 Greedy로 풀리는지 DP가 필요한지 반례를 통해 판별할 수 있다."
+  }
+];
+
+    const INTERACTIVE_DATA = {
+  "1": {
+    "drill": {
+      "title": "직접 쳐보기 · O(1) 양방향 큐 & O(1) 멤버십 탐색",
+      "template": "from collections import deque\n\ndq = {{0}}([10, 20, 30])\nfirst = dq.{{1}}()     # O(1) 앞쪽 삭제 (list.pop(0)은 O(N)!)\n\nseen = {{2}}([1, 2, 3, 4, 5])\nexists = 4 in seen     # 해시 테이블 기반 평균 O(1) 조회",
+      "blanks": [
+        {
+          "answers": [
+            "deque"
+          ],
+          "placeholder": "양방향큐",
+          "hint": "collections 모듈의 양쪽 끝 O(1) 삽입/삭제 자료구조"
+        },
+        {
+          "answers": [
+            "popleft"
+          ],
+          "placeholder": "앞쪽삭제",
+          "hint": "deque에서 맨 왼쪽 원소를 O(1)에 꺼내는 메서드"
+        },
+        {
+          "answers": [
+            "set"
+          ],
+          "placeholder": "해시집합",
+          "hint": "중복을 허용하지 않고 x in ... 조회가 O(1)인 파이썬 내장 타입"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "파이썬 list에 원소 N개를 append()로 추가한 뒤, while lst: lst.pop(0)으로 모두 꺼낼 때 전체 시간복잡도는?",
+        "options": [
+          "O(N)",
+          "O(N log N)",
+          "O(N²)"
+        ],
+        "answer": 2,
+        "explain": "append는 Amortized O(1)이라 총 O(N)이지만, list.pop(0)은 매번 남은 원소들을 앞으로 한 칸씩 당겨 O(N)이 걸리므로 N번 반복하면 O(N²)입니다."
+      },
+      {
+        "q": "N = 200,000개의 데이터셋 ID 목록에서 50,000번의 포함 여부(id in ids)를 검사해야 한다. 가장 효율적인 선택은?",
+        "options": [
+          "list 그대로 두고 x in list를 50,000번 실행한다.",
+          "먼저 set(ids)로 O(N)에 변환한 뒤 x in id_set을 O(1)로 50,000번 검사한다.",
+          "deque로 변환해 x in dq를 실행한다."
+        ],
+        "answer": 1,
+        "explain": "list/deque의 `in` 연산은 O(N)이라 총 10¹⁰ 연산으로 시간 초과가 나지만, set으로 변환하면 O(N + M)으로 0.05초 안에 끝납니다."
+      }
+    ]
+  },
+  "2": {
+    "drill": {
+      "title": "직접 쳐보기 · 누적합(Prefix Sum) + 해시맵 핵심 로직",
+      "template": "count = defaultdict(int)\ncount[0] = {{0}}              # 빈 접두사(합 0) 초기화\ncurr_sum = 0\nfor x in nums:\n    curr_sum += x\n    ans += count[curr_sum - {{1}}]\n    count[{{2}}] += 1",
+      "blanks": [
+        {
+          "answers": [
+            "1"
+          ],
+          "placeholder": "초기빈도",
+          "hint": "인덱스 0부터 시작해 누적합 자체가 k가 되는 경우를 세기 위한 초기값"
+        },
+        {
+          "answers": [
+            "k"
+          ],
+          "placeholder": "목표합",
+          "hint": "curr_sum - prev_sum == k 이므로 찾아야 할 이전 누적합은 curr_sum - ?"
+        },
+        {
+          "answers": [
+            "curr_sum"
+          ],
+          "placeholder": "현재누적합",
+          "hint": "현재까지의 누적합을 빈도 딕셔너리에 1 증가시켜 기록합니다"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "연속 부분배열의 합이 K인 구간을 찾을 때, 투 포인터(슬라이딩 윈도우)를 쓸 수 없는 경우는?",
+        "options": [
+          "배열의 모든 원소가 양수일 때",
+          "배열에 음수 원소가 포함되어 있을 때",
+          "배열의 길이가 100,000 이상일 때"
+        ],
+        "answer": 1,
+        "explain": "음수가 있으면 윈도우를 넓힐 때 합이 줄어들 수도, 줄일 때 합이 늘어날 수도 있어 단조성이 깨집니다. 이럴 땐 Prefix Sum + HashMap을 써야 합니다."
+      },
+      {
+        "q": "중복 없는 최장 부분문자열 코드에서 if ch in last_seen and last_seen[ch] >= left: 의 뒷조건(>= left)을 빼먹으면 생기는 버그는?",
+        "options": [
+          "시간복잡도가 O(N²)으로 늘어난다.",
+          "이미 윈도우 밖(왼쪽)으로 지나간 옛날 문자 위치 때문에 left가 뒤로 후퇴해 오답이 나온다.",
+          "KeyError 예외가 발생한다."
+        ],
+        "answer": 1,
+        "explain": "left 포인터는 절대 뒤로 가면 안 됩니다. 현재 윈도우 [left, right] 안에 중복이 있을 때만 점프해야 합니다."
+      }
+    ]
+  },
+  "3": {
+    "drill": {
+      "title": "직접 쳐보기 · O(1) LRU Cache (OrderedDict 간결 버전)",
+      "template": "from collections import OrderedDict\n\nclass LRUCache:\n    def get(self, key):\n        if key not in self.od: return -1\n        self.od.{{0}}(key)                  # 가장 최근 사용으로 이동\n        return self.od[key]\n    def evict_lru(self):\n        self.od.{{1}}(last={{2}})            # 가장 오래된(맨 앞) 항목 제거",
+      "blanks": [
+        {
+          "answers": [
+            "move_to_end"
+          ],
+          "placeholder": "맨뒤로이동",
+          "hint": "OrderedDict에서 특정 키를 가장 최근 위치(맨 끝)로 옮기는 메서드"
+        },
+        {
+          "answers": [
+            "popitem"
+          ],
+          "placeholder": "항목꺼내기",
+          "hint": "OrderedDict에서 끝 또는 앞 항목을 O(1)에 꺼내는 메서드"
+        },
+        {
+          "answers": [
+            "False"
+          ],
+          "placeholder": "FIFO옵션",
+          "hint": "맨 뒤(LIFO)가 아니라 맨 앞(가장 오래된 FIFO)을 꺼내려면 last=?"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "LRU Cache의 get(key)과 put(key, val)을 모두 O(1)로 구현하기 위해 결합해야 하는 두 자료구조는?",
+        "options": [
+          "배열(Array) + 스택(Stack)",
+          "해시 테이블(HashMap) + 이중 연결 리스트(Doubly Linked List)",
+          "이진 탐색 트리(BST) + 큐(Queue)"
+        ],
+        "answer": 1,
+        "explain": "HashMap이 키→노드 포인터 조회를 O(1)로, 이중 연결 리스트가 임의 노드의 삭제·맨 앞 이동을 O(1)로 처리합니다."
+      },
+      {
+        "q": "파이썬에서 list를 dict의 key로 넣으면 TypeError: unhashable type이 뜨는 근본적인 이유는?",
+        "options": [
+          "list는 길이가 너무 길 수 있어서다.",
+          "list는 가변(Mutable) 객체라 생성 후 내용이 바뀌면 해시값과 버킷 위치의 일관성이 깨지기 때문이다.",
+          "dict는 문자열(str)만 키로 허용하기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "해시 테이블의 키는 삽입 후 해시값이 절대 변하지 않아야 하므로 불변(Immutable) 객체인 tuple, str, int 등만 허용됩니다."
+      }
+    ]
+  },
+  "4": {
+    "drill": {
+      "title": "직접 쳐보기 · Monotonic Stack (Next Greater Element)",
+      "template": "ans = [0] * len(temps)\nstack = []  # 아직 더 큰 값을 못 만난 인덱스 저장\nfor i, t in enumerate(temps):\n    while stack and temps[stack[{{0}}]] < t:\n        prev_i = stack.{{1}}()\n        ans[prev_i] = i - prev_i\n    stack.{{2}}(i)",
+      "blanks": [
+        {
+          "answers": [
+            "-1"
+          ],
+          "placeholder": "스택탑",
+          "hint": "파이썬 리스트에서 스택 맨 위(top) 원소의 인덱스"
+        },
+        {
+          "answers": [
+            "pop"
+          ],
+          "placeholder": "꺼내기",
+          "hint": "조건을 만족한 스택 맨 위 인덱스를 꺼내는 메서드"
+        },
+        {
+          "answers": [
+            "append"
+          ],
+          "placeholder": "넣기",
+          "hint": "현재 인덱스 i를 스택 맨 위에 push하는 메서드"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "Monotonic Stack 코드 안에 for문과 while문이 중첩되어 있는데도 전체 시간복잡도가 O(N)인 이유는?",
+        "options": [
+          "while문이 최대 3번만 돌기 때문이다.",
+          "모든 원소가 스택에 정확히 1번 push되고 최대 1번 pop되므로 총 연산이 2N을 넘지 않기 때문이다.",
+          "파이썬 리스트의 pop()이 O(log N)이기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "중첩 루프라도 내부 루프의 전체 실행 횟수 합을 세는 분할 상환(Amortized) 분석을 적용하면 정확히 O(N)입니다."
+      },
+      {
+        "q": "슬라이딩 윈도우 최댓값(Monotonic Deque)에서 새 원소 x가 들어올 때 덱 뒤쪽에서 nums[dq[-1]] <= x 인 원소를 버리는 이유는?",
+        "options": [
+          "메모리를 절약하려고 무작위로 버린다.",
+          "x가 더 크고 윈도우 안에도 더 오래 살아남으므로, 기존 작은 값들은 앞으로 절대 최댓값이 될 수 없기 때문이다.",
+          "덱의 크기를 항상 2로 유지하기 위해서다."
+        ],
+        "answer": 1,
+        "explain": "값도 작고 수명(인덱스)도 짧은 원소는 완전히 지배(Dominated)당하므로 즉시 제거해도 최댓값 후보에 영향이 없습니다."
+      }
+    ]
+  },
+  "5": {
+    "drill": {
+      "title": "직접 쳐보기 · heapq로 O(N) 빌드 & Max-Heap / Top-K",
+      "template": "import heapq\n\n# 1) 기존 배열을 O(N)에 제자리(In-place) 최소 힙으로 변환\nheapq.{{0}}(nums)\n\n# 2) 크기 k 힙에서 루트보다 크면 루트를 빼고 새 원소 넣기\nif x > heap[0]:\n    heapq.{{1}}(heap, x)\n\n# 3) 파이썬에서 최대 힙처럼 쓰려면 부호를 바꿔 push\nheapq.heappush(max_heap, {{2}}val)",
+      "blanks": [
+        {
+          "answers": [
+            "heapify"
+          ],
+          "placeholder": "O(N)힙변환",
+          "hint": "리스트를 O(N) 시간에 최소 힙 구조로 바꿔주는 heapq 함수"
+        },
+        {
+          "answers": [
+            "heapreplace",
+            "heappushpop"
+          ],
+          "placeholder": "교체함수",
+          "hint": "루트를 꺼내고 x를 넣는 연산을 한 번에 처리하는 함수 (heapreplace 또는 heappushpop)"
+        },
+        {
+          "answers": [
+            "-"
+          ],
+          "placeholder": "부호",
+          "hint": "최소 힙을 최대 힙으로 쓰는 파이썬의 단항 연산자 1글자"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "길이 N인 리스트에 heapq.heapify(nums)를 호출할 때의 정확한 시간복잡도는?",
+        "options": [
+          "O(N)",
+          "O(N log N)",
+          "O(log N)"
+        ],
+        "answer": 0,
+        "explain": "리프에 가까운 노드일수록 개수는 많고 sift-down 높이는 작아서(0, 1, 2...), 전체 연산 합이 O(N)으로 수렴합니다."
+      },
+      {
+        "q": "LLM Beam Search에서 매 스텝 100만 개 후보 중 상위 K=4개만 추려내려 한다. 가장 효율적인 접근은?",
+        "options": [
+          "100만 개를 전부 정렬(O(N log N))한 뒤 앞 4개를 자른다.",
+          "크기 K=4인 최소 힙을 유지하며 O(N log K) 시간, O(K) 추가 메모리로 추출한다.",
+          "매번 max()를 4번 돌리며 리스트에서 remove()한다."
+        ],
+        "answer": 1,
+        "explain": "K가 N보다 훨씬 작을 때 크기 K 힙은 사실상 O(N)에 가까우며 메모리도 O(K)만 사용합니다."
+      }
+    ]
+  },
+  "6": {
+    "drill": {
+      "title": "직접 쳐보기 · 무한 루프 없는 최초 True 이분 탐색 템플릿",
+      "template": "lo, hi = max(weights), sum(weights)\nwhile lo {{0}} hi:\n    mid = lo + (hi - lo) // 2\n    if can_finish(mid):\n        {{1}} = mid        # mid도 정답 후보이므로 유지\n    else:\n        {{2}} = mid + 1    # mid는 불가능하므로 제외\nreturn lo",
+      "blanks": [
+        {
+          "answers": [
+            "<"
+          ],
+          "placeholder": "비교연산자",
+          "hint": "lo == hi가 되는 순간 정답 1개로 수렴해 종료되는 조건 (< 또는 <= 중?)"
+        },
+        {
+          "answers": [
+            "hi"
+          ],
+          "placeholder": "상한갱신",
+          "hint": "mid가 조건을 만족하므로 더 작은 값이 있는지 왼쪽을 탐색하기 위해 줄이는 포인터"
+        },
+        {
+          "answers": [
+            "lo"
+          ],
+          "placeholder": "하한갱신",
+          "hint": "mid가 조건을 불만족하므로 오른쪽을 탐색하기 위해 올리는 포인터"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "어떤 최적화 문제에 파라메트릭 서치(이분 탐색)를 적용하기 위해 반드시 확인해야 할 핵심 성질은?",
+        "options": [
+          "입력 배열이 반드시 양수여야 한다.",
+          "결정 함수 check(x)의 결과가 x가 커짐에 따라 단조성(FFF...TTT 또는 TTT...FFF)을 가져야 한다.",
+          "정답의 범위가 1,000 이하로 작아야 한다."
+        ],
+        "answer": 1,
+        "explain": "이분 탐색은 중간값 하나로 절반을 버려도 안전하다는 단조성(Monotonicity)이 성립할 때만 올바른 답을 보장합니다."
+      },
+      {
+        "q": "while lo < hi: 에서 mid = (lo + hi) // 2 를 쓸 때, check(mid)가 참일 때 lo = mid 로 갱신하면 생기는 문제는?",
+        "options": [
+          "lo + 1 == hi 일 때 mid == lo가 되어 lo = mid가 아무 변화도 못 만들고 무한 루프에 빠진다.",
+          "항상 정답보다 1 큰 값이 나온다.",
+          "아무 문제 없이 잘 동작한다."
+        ],
+        "answer": 0,
+        "explain": "내림 나눗셈((lo+hi)//2)은 lo에 치우치므로 lo = mid를 쓰려면 올림 나눗셈((lo+hi+1)//2)을 써야 합니다."
+      }
+    ]
+  },
+  "7": {
+    "drill": {
+      "title": "직접 쳐보기 · 안정 Merge Sort 병합 조건 & Quickselect 분기",
+      "template": "# 1) Merge Sort에서 안정 정렬(Stable)을 보장하는 비교 연산자\nif left[i] {{0}} right[j]:\n    merged.append(left[i]); i += 1\n\n# 2) Quickselect: k가 작은 그룹(lo) 안에 있으면 왼쪽만 재귀\nif k < len(lo):\n    return quickselect(lo, k)\nelif k < len(lo) + len(eq):\n    return {{1}}\nreturn quickselect(hi, k - len(lo) - {{2}})",
+      "blanks": [
+        {
+          "answers": [
+            "<="
+          ],
+          "placeholder": "비교연산",
+          "hint": "값이 같을 때 왼쪽 원소를 먼저 뽑아야 원래 순서가 보존됩니다"
+        },
+        {
+          "answers": [
+            "pivot"
+          ],
+          "placeholder": "피벗반환",
+          "hint": "k가 eq(피벗과 같은 값들) 구간에 속하므로 바로 반환할 값"
+        },
+        {
+          "answers": [
+            "len(eq)"
+          ],
+          "placeholder": "제외개수",
+          "hint": "hi 그룹에서 찾을 때는 앞선 lo와 eq 개수를 모두 빼줘야 합니다"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "정렬 알고리즘이 '안정 정렬(Stable Sort)'이라는 것의 정확한 의미는?",
+        "options": [
+          "최악의 경우에도 절대 O(N²)이 나오지 않는다.",
+          "정렬 키 값이 같은 원소들의 원래 상대적 순서가 정렬 후에도 그대로 유지된다.",
+          "추가 메모리를 O(1)만 사용한다."
+        ],
+        "answer": 1,
+        "explain": "예: 이름순으로 먼저 정렬한 뒤 점수순으로 안정 정렬하면, 동점자끼리는 이름순이 그대로 유지됩니다. 파이썬 Timsort는 안정 정렬입니다."
+      },
+      {
+        "q": "Quick Sort가 평균 시간복잡도는 Merge Sort와 같은 O(N log N)인데도 실무 메모리 내 정렬에서 자주 더 빠른 주된 이유는?",
+        "options": [
+          "Quick Sort는 비교 연산을 아예 하지 않기 때문이다.",
+          "추가 배열 복사 없이 제자리(In-place)에서 연속 메모리를 훑어 CPU 캐시 지역성(Cache Locality)이 뛰어나기 때문이다.",
+          "Quick Sort는 최악에도 O(N)이기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "Merge Sort는 병합마다 O(N) 보조 배열 할당·복사가 필요하지만, Quick Sort는 캐시 친화적 In-place 스왑으로 상수 계수가 매우 작습니다."
+      }
+    ]
+  },
+  "8": {
+    "drill": {
+      "title": "직접 쳐보기 · BST 유효성 검증 (상한·하한 범위 전달)",
+      "template": "def is_valid_bst(node, lo=float('-inf'), hi=float('inf')):\n    if not node:\n        return {{0}}\n    if not (lo < node.val < hi):\n        return False\n    return (is_valid_bst(node.left, lo, {{1}}) and\n            is_valid_bst(node.right, {{2}}, hi))",
+      "blanks": [
+        {
+          "answers": [
+            "True"
+          ],
+          "placeholder": "기저반환",
+          "hint": "빈 트리(None)는 유효한 BST이므로 반환할 불리언 값"
+        },
+        {
+          "answers": [
+            "node.val"
+          ],
+          "placeholder": "왼쪽상한",
+          "hint": "왼쪽 서브트리의 모든 노드는 현재 노드 값보다 작아야 합니다"
+        },
+        {
+          "answers": [
+            "node.val"
+          ],
+          "placeholder": "오른쪽하한",
+          "hint": "오른쪽 서브트리의 모든 노드는 현재 노드 값보다 커야 합니다"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "올바른 이진 탐색 트리(BST)를 중위 순회(Inorder: 왼 → 루트 → 오른)하면 나오는 결과는?",
+        "options": [
+          "레벨별(위에서 아래) 순서",
+          "오름차순으로 정렬된 시퀀스",
+          "내림차순으로 정렬된 시퀀스"
+        ],
+        "answer": 1,
+        "explain": "항상 왼쪽(작은 값) → 현재 → 오른쪽(큰 값) 순으로 방문하므로 BST의 중위 순회는 정확히 오름차순 정렬 결과입니다."
+      },
+      {
+        "q": "이진 트리의 지름(Diameter)을 구할 때 매 노드마다 좌우 높이를 따로 다시 구하면 O(N²)이 되지만, 후위 순회로 한 번에 구하면 O(N)이 되는 이유는?",
+        "options": [
+          "리프 노드만 방문하기 때문이다.",
+          "각 서브트리의 높이를 Bottom-up으로 딱 한 번 계산해 위로 반환하면서 동시에 지름 최댓값을 갱신하기 때문이다.",
+          "트리의 높이가 항상 log N이기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "중복 높이 계산을 없애고 자식에서 받은 높이 값으로 현재 노드의 지름 후보(lh + rh)를 바로 평가하면 모든 노드를 정확히 1회 방문합니다."
+      }
+    ]
+  },
+  "9": {
+    "drill": {
+      "title": "직접 쳐보기 · Trie 단어 삽입 & 완전 일치 검색",
+      "template": "def insert(self, word: str):\n    node = self.root\n    for ch in word:\n        if ch not in node.children:\n            node.children[ch] = TrieNode()\n        node = node.{{0}}[ch]\n    node.{{1}} = True\n\ndef search(self, word: str) -> bool:\n    node = self._find_node(word)\n    return node is not None and node.{{2}}",
+      "blanks": [
+        {
+          "answers": [
+            "children"
+          ],
+          "placeholder": "자식딕셔너리",
+          "hint": "다음 문자 노드로 내려가기 위해 조회하는 TrieNode 속성"
+        },
+        {
+          "answers": [
+            "is_end"
+          ],
+          "placeholder": "단어끝플래그",
+          "hint": "이 노드에서 하나의 완전한 단어가 끝남을 표시하는 불리언 속성"
+        },
+        {
+          "answers": [
+            "is_end"
+          ],
+          "placeholder": "단어끝확인",
+          "hint": "접두사만 일치하는 경우와 실제 저장된 단어를 구분하는 속성"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "단어 'apple'만 Trie에 넣었을 때, search('app')와 starts_with('app')의 올바른 반환값은?",
+        "options": [
+          "True, True",
+          "False, True",
+          "False, False"
+        ],
+        "answer": 1,
+        "explain": "'app' 경로는 존재하므로 starts_with는 True지만, 마지막 'p' 노드의 is_end는 False이므로 search는 False입니다."
+      },
+      {
+        "q": "일반 해시맵(dict) 대신 Trie(또는 Radix Tree)를 사용하는 것이 결정적으로 유리한 상황은?",
+        "options": [
+          "단순 키-값 정확 일치 조회만 필요할 때",
+          "공통 접두사(Prefix) 검색, 자동완성, LLM Prefix KV Cache 공유가 필요할 때",
+          "숫자 배열을 정렬할 때"
+        ],
+        "answer": 1,
+        "explain": "해시맵은 접두사 기반 탐색이나 공통 prefix 공유가 불가능하지만, Trie는 O(L)에 prefix 탐색 및 메모리 공유가 가능합니다."
+      }
+    ]
+  },
+  "10": {
+    "drill": {
+      "title": "직접 쳐보기 · BFS 방문 체크 시점 & 백트래킹 복구",
+      "template": "# 1) BFS: 큐에 넣는 순간 즉시 visited 처리\nif (nr, nc) not in visited:\n    visited.{{0}}((nr, nc))\n    q.append((nr, nc, dist + 1))\n\n# 2) 백트래킹: 정답 저장 시 복사본 + 재귀 후 원복\nif remain == 0:\n    res.append(path.{{1}}())\n    return\npath.append(candidates[i])\nbacktrack(i, remain - candidates[i])\npath.{{2}}()",
+      "blanks": [
+        {
+          "answers": [
+            "add"
+          ],
+          "placeholder": "집합추가",
+          "hint": "set 타입인 visited에 좌표를 추가하는 파이썬 메서드"
+        },
+        {
+          "answers": [
+            "copy"
+          ],
+          "placeholder": "리스트복사",
+          "hint": "path가 나중에 pop()으로 변해도 저장된 결과가 안 깨지게 복사하는 메서드"
+        },
+        {
+          "answers": [
+            "pop"
+          ],
+          "placeholder": "상태복구",
+          "hint": "재귀에서 돌아온 뒤 방금 넣었던 후보를 되돌리는(Undo) 메서드"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "격자 BFS에서 visited.add()를 큐에 넣을 때(enqueue) 하지 않고 큐에서 꺼낼 때(popleft) 하면 어떤 문제가 생길까?",
+        "options": [
+          "최단거리가 틀리게 나온다.",
+          "같은 칸이 여러 인접 칸으로부터 큐에 중복 삽입되어 시간·메모리 초과가 발생할 수 있다.",
+          "큐가 비지 않아 무한 루프가 돈다."
+        ],
+        "answer": 1,
+        "explain": "격자 그래프에서는 한 칸에 최대 4방향에서 동시에 접근하므로, enqueue 시점에 바로 visited를 찍어야 큐 크기가 O(RC)로 유지됩니다."
+      },
+      {
+        "q": "정점 V=100,000, 간선 E=200,000인 희소 그래프를 저장할 때 인접 행렬 대신 인접 리스트를 써야 하는 이유는?",
+        "options": [
+          "인접 행렬은 O(V²) ≈ 10¹⁰칸의 메모리가 필요해 메모리 초과가 나지만, 인접 리스트는 O(V+E)만 쓰기 때문이다.",
+          "인접 행렬은 방향 그래프를 표현할 수 없기 때문이다.",
+          "인접 리스트는 두 정점의 연결 여부를 항상 O(1)에 확인하기 때문이다."
+        ],
+        "answer": 0,
+        "explain": "V=10만이면 인접 행렬은 수십 GB를 먹지만, 인접 리스트는 실제 존재하는 간선 수 E에만 비례하는 메모리를 사용합니다."
+      }
+    ]
+  },
+  "11": {
+    "drill": {
+      "title": "직접 쳐보기 · Dijkstra stale 스킵 & Union-Find 경로 압축",
+      "template": "# 1) Dijkstra: 이미 더 짧은 경로로 갱신된 낡은 큐 항목 건너뛰기\nd, u = heapq.heappop(pq)\nif d {{0}} dist[u]:\n    {{1}}\n\n# 2) Union-Find: 재귀로 루트를 찾으며 경로 압축(Path Compression)\ndef find(self, x):\n    if self.parent[x] != x:\n        self.parent[x] = self.{{2}}(self.parent[x])\n    return self.parent[x]",
+      "blanks": [
+        {
+          "answers": [
+            ">"
+          ],
+          "placeholder": "비교연산",
+          "hint": "꺼낸 거리 d가 이미 기록된 최단거리 dist[u]보다 크면 낡은 항목입니다"
+        },
+        {
+          "answers": [
+            "continue"
+          ],
+          "placeholder": "건너뛰기",
+          "hint": "현재 반복을 건너뛰고 다음 큐 원소로 넘어가는 파이썬 키워드"
+        },
+        {
+          "answers": [
+            "find"
+          ],
+          "placeholder": "재귀호출",
+          "hint": "부모의 최상위 루트를 찾아 self.parent[x]에 직접 연결하는 메서드"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "Dijkstra 알고리즘이 음수 가중치 간선이 있는 그래프에서 올바르게 동작하지 않는 이유는?",
+        "options": [
+          "heapq가 음수를 정렬하지 못하기 때문이다.",
+          "우선순위 큐에서 꺼낸 정점의 최단 거리가 이후 음수 간선을 거쳐 더 짧아질 수 있어 탐욕적 확정 가정이 깨지기 때문이다.",
+          "음수 간선이 있으면 그래프가 항상 연결되지 않기 때문이다."
+        ],
+        "answer": 1,
+        "explain": "Dijkstra는 거리가 단조 증가한다는 전제로 최소 거리 정점을 확정합니다. 음수 간선이 있으면 Bellman-Ford를 써야 합니다."
+      },
+      {
+        "q": "Kruskal MST에서 가중치가 작은 간선부터 보며 dsu.union(u, v)가 False를 반환했을 때의 의미는?",
+        "options": [
+          "u와 v가 이미 같은 연결 요소에 있어, 이 간선을 추가하면 사이클이 생기므로 버려야 한다.",
+          "MST가 존재하지 않는다.",
+          "간선의 가중치가 음수이다."
+        ],
+        "answer": 0,
+        "explain": "MST는 사이클이 없는 트리여야 하므로, 이미 같은 집합(find(u) == find(v))인 두 정점을 잇는 간선은 스킵합니다."
+      }
+    ]
+  },
+  "12": {
+    "drill": {
+      "title": "직접 쳐보기 · Kahn's Algorithm 위상 정렬 & 사이클 검출",
+      "template": "while q:\n    u = q.popleft()\n    order.append(u)\n    for v in adj[u]:\n        indegree[v] {{0}} 1\n        if indegree[v] == {{1}}:\n            q.append(v)\n\n# 모든 정점을 방문하지 못했다면 그래프에 사이클 존재!\nhas_cycle = len(order) {{2}} n",
+      "blanks": [
+        {
+          "answers": [
+            "-="
+          ],
+          "placeholder": "차수감소",
+          "hint": "선행 정점 u가 완료되었으므로 v의 진입 차수를 1 줄이는 대입 연산자"
+        },
+        {
+          "answers": [
+            "0"
+          ],
+          "placeholder": "진입차수조건",
+          "hint": "남은 선행 조건이 하나도 없을 때 큐에 넣습니다"
+        },
+        {
+          "answers": [
+            "!=",
+            "<"
+          ],
+          "placeholder": "사이클조건",
+          "hint": "정렬된 정점 수가 전체 정점 수 n과 다르거나 작으면 사이클이 있습니다"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "Kahn's Algorithm으로 위상 정렬을 끝냈는데 len(order) < n 이 나왔다. 이것이 뜻하는 바는?",
+        "options": [
+          "그래프가 연결되어 있지 않은(Disconnected) DAG이다.",
+          "그래프 안에 방향 사이클(Cycle)이 존재하여 위상 정렬이 불가능하다.",
+          "간선이 하나도 없다."
+        ],
+        "answer": 1,
+        "explain": "연결 요소가 여러 개라도 사이클이 없는 DAG라면 모든 정점의 진입 차수가 0이 되어 len(order) == n이 됩니다. n보다 작다면 반드시 사이클이 존재합니다."
+      },
+      {
+        "q": "PyTorch Autograd가 loss.backward()를 실행할 때 연산 그래프(DAG)를 위상 정렬의 '역순'으로 순회하는 이유는?",
+        "options": [
+          "메모리를 더 많이 쓰기 위해서다.",
+          "어떤 노드의 gradient를 계산하려면 그 노드의 출력을 사용하는 모든 후속 노드들의 gradient가 먼저 도착해야 하기 때문이다.",
+          "순전파와 같은 순서로 돌아도 결과는 완전히 같다."
+        ],
+        "answer": 1,
+        "explain": "다변수 체인 룰에서 한 노드가 여러 곳으로 분기(fan-out)될 때, 모든 자식 경로의 gradient를 합산한 뒤에야 부모로 역전파할 수 있으므로 역위상 순서가 필수입니다."
+      }
+    ]
+  },
+  "13": {
+    "drill": {
+      "title": "직접 쳐보기 · Coin Change 1D DP & O(N log N) LIS",
+      "template": "# 1) Coin Change: 금액 a를 만드는 최소 동전 수 갱신\ndp = [amount + 1] * (amount + 1)\ndp[0] = {{0}}\nfor a in range(1, amount + 1):\n    for c in coins:\n        if a >= c:\n            dp[a] = {{1}}(dp[a], dp[a - c] + 1)\n\n# 2) LIS: tails에서 x가 들어갈 첫 위치 찾기\nidx = {{2}}(tails, x)",
+      "blanks": [
+        {
+          "answers": [
+            "0"
+          ],
+          "placeholder": "기저값",
+          "hint": "금액 0원을 만드는 데 필요한 동전 개수"
+        },
+        {
+          "answers": [
+            "min"
+          ],
+          "placeholder": "최적화함수",
+          "hint": "최소 동전 개수를 구하므로 기존 값과 새 후보 중 선택하는 내장 함수"
+        },
+        {
+          "answers": [
+            "bisect_left"
+          ],
+          "placeholder": "이분탐색함수",
+          "hint": "정렬된 tails에서 x 이상의 값이 처음 나오는 인덱스를 찾는 bisect 함수"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "동전 종류가 [1, 3, 4]이고 목표 금액이 6원일 때, Greedy(큰 동전 우선)와 DP의 결과 차이는?",
+        "options": [
+          "둘 다 2개(3+3)를 찾는다.",
+          "Greedy는 3개(4+1+1)로 오답을 내지만, DP는 모든 조합을 비교해 최적 2개(3+3)를 찾는다.",
+          "DP는 이 문제를 풀 수 없다."
+        ],
+        "answer": 1,
+        "explain": "동전이 배수 관계(예: 10, 50, 100, 500)가 아니면 Greedy는 반례가 존재하며 DP로 최적 부분 구조를 풀어야 합니다."
+      },
+      {
+        "q": "재귀 기반 Top-down 메모이제이션 대비 반복문 기반 Bottom-up DP가 실무/대규모 입력에서 가지는 장점이 아닌 것은?",
+        "options": [
+          "파이썬 재귀 깊이 제한(RecursionError) 걱정이 없다.",
+          "직전 행/변수만 남겨 공간복잡도를 O(N) → O(1) 등으로 압축하기 쉽다.",
+          "항상 도달 불가능한 불필요한 부분 문제까지 건너뛰어 계산한다."
+        ],
+        "answer": 2,
+        "explain": "필요한 부분 문제만 선택적으로 방문하는 것은 Top-down의 장점입니다. Bottom-up은 테이블 전체를 채우는 대신 재귀 오버헤드가 없고 공간 압축이 쉽습니다."
+      }
+    ]
+  },
+  "14": {
+    "drill": {
+      "title": "직접 쳐보기 · 0/1 배낭 역순 압축 & Edit Distance 전이",
+      "template": "# 1) 0/1 Knapsack 1D 공간 압축 (중복 사용 방지 역순 루프)\nfor w, v in zip(weights, values):\n    for cap in range(W, w - 1, {{0}}):\n        dp[cap] = max(dp[cap], dp[cap - w] + v)\n\n# 2) Edit Distance: 문자가 다를 때 삭제·삽입·치환 중 최솟값 + 1\ndp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[{{1}}][{{2}}])",
+      "blanks": [
+        {
+          "answers": [
+            "-1"
+          ],
+          "placeholder": "역순스텝",
+          "hint": "W에서 w까지 1씩 감소하며 순회하기 위한 range의 step 인자"
+        },
+        {
+          "answers": [
+            "i - 1",
+            "i-1"
+          ],
+          "placeholder": "행인덱스",
+          "hint": "치환(Replace) 연산은 두 문자열에서 한 글자씩 동시에 소모합니다"
+        },
+        {
+          "answers": [
+            "j - 1",
+            "j-1"
+          ],
+          "placeholder": "열인덱스",
+          "hint": "대각선 왼쪽 위 칸의 열 인덱스"
+        }
+      ]
+    },
+    "quizzes": [
+      {
+        "q": "0/1 Knapsack을 1D 배열 dp[cap]으로 압축했을 때, cap을 작은 값→큰 값(정방향)으로 순회하면 어떤 일이 벌어질까?",
+        "options": [
+          "IndexError가 발생한다.",
+          "현재 물건을 이미 넣은 dp[cap - w]를 같은 루프에서 다시 참조해, 한 물건을 여러 번 넣는 '무한 배낭'이 되어버린다.",
+          "결과는 똑같고 속도만 느려진다."
+        ],
+        "answer": 1,
+        "explain": "역순으로 돌아야 dp[cap - w]가 '이전 물건들까지만 고려한 값'임이 보장됩니다. 반대로 무한 배낭(Unbounded Knapsack)은 일부러 정방향으로 돕니다!"
+      },
+      {
+        "q": "최대 겹치지 않는 회의 개수(구간 스케줄링)를 Greedy로 풀 때 올바른 정렬 기준은?",
+        "options": [
+          "회의 시작 시간 오름차순",
+          "회의 길이(end - start) 오름차순",
+          "회의 종료 시간(end) 오름차순"
+        ],
+        "answer": 2,
+        "explain": "가장 일찍 끝나는 회의를 선택해야 이후 남은 시간이 최대화되어, 다른 어떤 해보다 더 많은 회의를 배치할 수 있음이 교환 논증(Exchange Argument)으로 증명됩니다."
+      }
+    ]
+  }
+};
+
+    // State keys
+    const KEY_PROGRESS = "dsa_grad_progress_v1";
+    const KEY_NOTES = "dsa_grad_notes_v1";
+    const KEY_DRILLS = "dsa_grad_drills_v1";
+    const KEY_QUIZZES = "dsa_grad_quizzes_v1";
+    const KEY_SCALE = "ai_grad_scale_v1";
+    const KEY_LAST_DAY = "dsa_grad_last_day_v1";
+    const KEY_API = "ai_grad_gemini_api_key";
+    const KEY_MODEL = "ai_grad_gemini_model";
+
+    let progress = JSON.parse(localStorage.getItem(KEY_PROGRESS) || "{}");
+    let notes = JSON.parse(localStorage.getItem(KEY_NOTES) || "{}");
+    let drillState = JSON.parse(localStorage.getItem(KEY_DRILLS) || "{}");
+    let quizState = JSON.parse(localStorage.getItem(KEY_QUIZZES) || "{}");
+    let currentDay = Number(localStorage.getItem(KEY_LAST_DAY) || 1);
+    if (currentDay < 1 || currentDay > 14) currentDay = 1;
+
+    // Elements
+    const sidebarNav = document.getElementById("sidebarNav");
+    const dayContent = document.getElementById("dayContent");
+    const headerLoc = document.getElementById("headerLoc");
+    const totalPct = document.getElementById("totalPct");
+    const totalFraction = document.getElementById("totalFraction");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function getDayStats(dayObj) {
+      const total = dayObj.checklist.length;
+      let done = 0;
+      for (let i = 0; i < total; i++) {
+        if (progress[`d${dayObj.day}_${i}`]) done++;
+      }
+      return { done, total, isComplete: done === total && total > 0 };
+    }
+
+    function updateGlobalProgress() {
+      let done = 0, total = 0;
+      CURRICULUM.forEach(d => {
+        const s = getDayStats(d);
+        done += s.done;
+        total += s.total;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      totalPct.textContent = `${pct}%`;
+      totalFraction.textContent = `(${done}/${total})`;
+    }
+
+    function renderSidebar() {
+      const weeks = [1, 2];
+      sidebarNav.innerHTML = weeks.map(w => {
+        const days = CURRICULUM.filter(d => d.week === w);
+        const itemsHtml = days.map(d => {
+          const s = getDayStats(d);
+          const active = d.day === currentDay ? "active" : "";
+          const doneCls = s.isComplete ? "done" : "";
+          const numStr = String(d.day).padStart(2, "0");
+          return `
+            <button class="day-item ${active} ${doneCls}" data-day="${d.day}">
+              <span class="day-item-left">
+                <span class="day-num">${numStr}</span>
+                <span class="day-name">${d.title}</span>
+              </span>
+              <span class="day-count">${s.done}/${s.total}</span>
+            </button>
+          `;
+        }).join("");
+        return `
+          <div class="week-block">
+            <div class="week-label">
+              <span class="week-code">WEEK 0${w}</span>
+              <span class="week-title">${days[0].weekTitle}</span>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+
+      sidebarNav.querySelectorAll(".day-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectDay(Number(btn.dataset.day));
+          document.body.classList.remove("mobile-sidebar-open");
+        });
+      });
+    }
+
+    function renderDay() {
+      const d = CURRICULUM.find(x => x.day === currentDay);
+      const stats = getDayStats(d);
+      const dayPad = String(d.day).padStart(2, "0");
+
+      headerLoc.textContent = `WEEK 0${d.week} · DAY ${dayPad}`;
+      document.getElementById("tutorDayContext").textContent = `Day ${d.day} · ${d.title}`;
+
+      const conceptsHtml = d.concepts.map(c => `
+        <article class="concept-item">
+          <h3>${c.title}</h3>
+          <p>${c.body}</p>
+        </article>
+      `).join("");
+
+      const codesHtml = d.codes.map((c, idx) => `
+        <div class="code-card">
+          <div class="code-card-head">
+            <div class="code-meta">
+              <span class="code-lang">${c.lang}</span>
+              <span class="code-title">${c.title}</span>
+            </div>
+            <button class="copy-btn" data-code-idx="${idx}">복사</button>
+          </div>
+          <pre class="code-pre"><code>${escapeHtml(c.code)}</code></pre>
+        </div>
+      `).join("");
+
+      const checksHtml = d.checklist.map((item, idx) => {
+        const key = `d${d.day}_${idx}`;
+        const checked = !!progress[key];
+        return `
+          <div class="check-row ${checked ? "checked" : ""}" data-key="${key}" role="checkbox" aria-checked="${checked}" tabindex="0">
+            <span class="check-box">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="checklist-text">${item}</span>
+          </div>
+        `;
+      }).join("");
+
+      const savedNote = notes[`d${d.day}`] || "";
+      const inter = INTERACTIVE_DATA[d.day];
+      const dKey = `d${d.day}`;
+      const savedDrill = drillState[dKey] || { values: [], solved: false };
+
+      let drillHtml = "";
+      if (inter && inter.drill) {
+        const dr = inter.drill;
+        const bodyHtml = escapeHtml(dr.template).replace(/\{\{(\d+)\}\}/g, (_, iStr) => {
+          const idx = Number(iStr);
+          const blank = dr.blanks[idx];
+          const val = (savedDrill.values && savedDrill.values[idx]) ? savedDrill.values[idx] : "";
+          const size = Math.max(blank.answers[0].length + 3, 9);
+          const cls = savedDrill.solved ? "blank-input correct" : "blank-input";
+          return `<input type="text" class="${cls}" data-blank-idx="${idx}" value="${escapeHtml(val)}" placeholder="${escapeHtml(blank.placeholder)}" size="${size}" autocomplete="off" spellcheck="false" />`;
+        });
+        const hintsHtml = dr.blanks.map((b, i) => `<div><strong>빈칸 ${i + 1}:</strong> ${escapeHtml(b.hint)}</div>`).join("");
+        drillHtml = `
+          <div class="drill-card ${savedDrill.solved ? "solved" : ""}" id="drillCard">
+            <div class="drill-head">
+              <div class="drill-head-left">
+                <span class="drill-badge" id="drillBadge">${savedDrill.solved ? "SOLVED" : "DRILL"}</span>
+                <span class="drill-title">${escapeHtml(dr.title)}</span>
+              </div>
+              <div class="drill-actions">
+                <button class="drill-btn" id="drillHintBtn">힌트</button>
+                <button class="drill-btn" id="drillRevealBtn">정답 보기</button>
+                <button class="drill-btn" id="drillResetBtn">다시 풀기</button>
+                <button class="drill-btn primary" id="drillCheckBtn">채점하기</button>
+              </div>
+            </div>
+            <div class="drill-body" id="drillBody">${bodyHtml}</div>
+            <div class="drill-foot">
+              <span class="drill-feedback ${savedDrill.solved ? "ok" : ""}" id="drillFeedback">
+                ${savedDrill.solved ? "✓ 정답입니다! 핵심 문법을 정확히 입력했어요." : "빈칸에 직접 타이핑한 뒤 Enter 또는 [채점하기]를 눌러보세요."}
+              </span>
+              <div class="drill-hint-box" id="drillHintBox">${hintsHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      let quizSectionHtml = "";
+      if (inter && inter.quizzes) {
+        const qCards = inter.quizzes.map((qObj, qIdx) => {
+          const qKey = `d${d.day}_q${qIdx}`;
+          const picked = quizState[qKey];
+          const hasPicked = typeof picked === "number";
+          const isCorrect = hasPicked && picked === qObj.answer;
+          const optsHtml = qObj.options.map((opt, oIdx) => {
+            let cls = "quiz-opt";
+            if (hasPicked) {
+              if (oIdx === qObj.answer) cls += " is-correct";
+              else if (oIdx === picked) cls += " is-wrong";
+            }
+            return `
+              <button class="${cls}" data-qidx="${qIdx}" data-oidx="${oIdx}">
+                <span class="quiz-opt-idx">${String.fromCharCode(65 + oIdx)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join("");
+          return `
+            <div class="quiz-card ${isCorrect ? "answered-correct" : ""}" data-qcard="${qIdx}">
+              <div>
+                <div class="quiz-q-head">
+                  <span class="quiz-q-num">QUIZ 0${qIdx + 1}</span>
+                  <span class="quiz-status ${hasPicked ? (isCorrect ? "ok" : "err") : ""}" id="qStatus_${qIdx}">
+                    ${hasPicked ? (isCorrect ? "✓ 정답" : "✕ 다시 확인") : ""}
+                  </span>
+                </div>
+                <div class="quiz-question">${escapeHtml(qObj.q)}</div>
+                <div class="quiz-options">${optsHtml}</div>
+              </div>
+              <div class="quiz-explain ${hasPicked ? ("visible " + (isCorrect ? "ok" : "err")) : ""}" id="qExplain_${qIdx}">
+                <strong>${hasPicked ? (isCorrect ? "정답 해설 · " : "오답 해설 · ") : ""}</strong>${escapeHtml(qObj.explain)}
+              </div>
+            </div>
+          `;
+        }).join("");
+        const qSolvedCount = inter.quizzes.filter((qObj, idx) => quizState[`d${d.day}_q${idx}`] === qObj.answer).length;
+        quizSectionHtml = `
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title"><span class="section-num">03</span> 이해도 퀴즈</h2>
+              <span class="section-hint" id="dayQuizProgress">${qSolvedCount} / ${inter.quizzes.length} 정답</span>
+            </div>
+            <div class="quiz-grid">${qCards}</div>
+          </section>
+        `;
+      }
+
+      dayContent.innerHTML = `
+        <div class="day-kicker">WEEK 0${d.week} · DAY ${dayPad} <span>— ${d.weekTitle}</span></div>
+
+        <div class="day-title-row">
+          <h1 class="day-h1">${d.title}</h1>
+          <div class="done-stamp ${stats.isComplete ? "visible" : ""}" id="doneStamp" aria-label="완료 도장">
+            <span class="done-stamp-top">DONE</span>
+            <span class="done-stamp-line"></span>
+            <span class="done-stamp-sub">완료</span>
+          </div>
+        </div>
+
+        <div class="goal-bar">
+          <strong>오늘의 목표</strong>${d.goal}
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">01</span> 개념</h2>
+            <span class="section-hint">궁금한 용어를 드래그해 젬민이에게 물어보세요</span>
+          </div>
+          <div class="concepts-grid ${d.concepts.length === 1 ? "single" : ""}">
+            ${conceptsHtml}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">02</span> 실습</h2>
+            <span class="section-hint">아래 빈칸 실습에서 핵심 명령어와 코드를 직접 쳐보며 채점해 보세요</span>
+          </div>
+          <div class="code-stack">
+            ${codesHtml}
+          </div>
+          ${drillHtml}
+        </section>
+
+        ${quizSectionHtml}
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">04</span> 체크리스트</h2>
+            <span class="section-hint" id="dayCheckProgress">${stats.done} / ${stats.total} 완료</span>
+          </div>
+          <div class="checklist">
+            ${checksHtml}
+          </div>
+          <div class="done-criteria">
+            <strong>완료 기준</strong>${d.doneCriteria}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">05</span> 오늘의 3줄 요약</h2>
+            <span class="section-hint">입력하면 브라우저에 자동 저장됩니다</span>
+          </div>
+          <div class="notepad-wrap">
+            <svg class="peeking-cat" width="54" height="30" viewBox="0 0 54 30" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 29C8 22 10 16 12 13L11 5L18 10C22 8.8 32 8.8 36 10L43 5L42 13C44 16 46 22 46 29" fill="#FFFFFF"/>
+              <circle cx="20" cy="18" r="1.4" fill="#111827"/>
+              <circle cx="34" cy="18" r="1.4" fill="#111827"/>
+              <path d="M25.5 21.5C26.5 22.3 27.5 22.3 28.5 21.5"/>
+              <path d="M13 28.5C15 26 17 26 18 28.5" fill="#FFFFFF"/>
+              <path d="M36 28.5C37 26 39 26 41 28.5" fill="#FFFFFF"/>
+            </svg>
+            <textarea class="notepad" id="dayNote" placeholder="1. 오늘 패턴의 핵심 불변식 / 점화식&#10;2. 자주 실수하는 경계값·반례&#10;3. 시간·공간 복잡도 요약">${escapeHtml(savedNote)}</textarea>
+          </div>
+        </section>
+
+        <div class="day-nav-footer">
+          <button class="nav-day-btn" id="prevDayBtn" ${d.day === 1 ? "disabled" : ""}>← 이전 Day</button>
+          <button class="nav-day-btn" id="nextDayBtn" ${d.day === 14 ? "disabled" : ""}>다음 Day →</button>
+        </div>
+      `;
+
+      // Bind copy buttons
+      dayContent.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = d.codes[Number(btn.dataset.codeIdx)].code;
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = "복사됨";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = "복사";
+              btn.classList.remove("copied");
+            }, 1400);
+          });
+        });
+      });
+
+      // Bind Interactive Drill
+      if (inter && inter.drill) {
+        const dr = inter.drill;
+        const inputs = Array.from(dayContent.querySelectorAll(".blank-input"));
+        const drillCard = document.getElementById("drillCard");
+        const drillBadge = document.getElementById("drillBadge");
+        const drillFeedback = document.getElementById("drillFeedback");
+        const drillHintBox = document.getElementById("drillHintBox");
+
+        const normalize = s => s.trim().replace(/['"]/g, "");
+        const checkDrill = () => {
+          let allOk = true;
+          let okCount = 0;
+          const values = inputs.map((inp, idx) => {
+            const val = inp.value;
+            const accepted = dr.blanks[idx].answers.map(normalize);
+            const isOk = accepted.includes(normalize(val));
+            inp.classList.remove("correct", "wrong");
+            void inp.offsetWidth;
+            inp.classList.add(isOk ? "correct" : "wrong");
+            if (isOk) okCount++;
+            else allOk = false;
+            return val;
+          });
+          drillState[dKey] = { values, solved: allOk };
+          localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          drillCard.classList.toggle("solved", allOk);
+          drillBadge.textContent = allOk ? "SOLVED" : "DRILL";
+          drillFeedback.className = "drill-feedback " + (allOk ? "ok" : "err");
+          drillFeedback.textContent = allOk
+            ? "✓ 정답입니다! 핵심 문법을 정확히 입력했어요."
+            : `${okCount}/${dr.blanks.length} 정답 · 빨간 빈칸을 다시 확인하거나 [힌트]를 눌러보세요.`;
+        };
+
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener("input", () => {
+            inp.classList.remove("wrong");
+            const vals = inputs.map(i => i.value);
+            drillState[dKey] = { values: vals, solved: false };
+            localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          });
+          inp.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (idx < inputs.length - 1) inputs[idx + 1].focus();
+              else checkDrill();
+            }
+          });
+        });
+
+        document.getElementById("drillCheckBtn").addEventListener("click", checkDrill);
+        document.getElementById("drillHintBtn").addEventListener("click", () => {
+          drillHintBox.classList.toggle("visible");
+        });
+        document.getElementById("drillRevealBtn").addEventListener("click", () => {
+          inputs.forEach((inp, idx) => { inp.value = dr.blanks[idx].answers[0]; });
+          checkDrill();
+        });
+        document.getElementById("drillResetBtn").addEventListener("click", () => {
+          inputs.forEach(inp => { inp.value = ""; inp.classList.remove("correct", "wrong"); });
+          drillState[dKey] = { values: [], solved: false };
+          localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          drillCard.classList.remove("solved");
+          drillBadge.textContent = "DRILL";
+          drillFeedback.className = "drill-feedback";
+          drillFeedback.textContent = "빈칸에 직접 타이핑한 뒤 Enter 또는 [채점하기]를 눌러보세요.";
+          if (inputs[0]) inputs[0].focus();
+        });
+      }
+
+      // Bind Concept Quiz
+      if (inter && inter.quizzes) {
+        dayContent.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.dataset.qidx);
+            const oIdx = Number(btn.dataset.oidx);
+            const qObj = inter.quizzes[qIdx];
+            const qKey = `d${d.day}_q${qIdx}`;
+            quizState[qKey] = oIdx;
+            localStorage.setItem(KEY_QUIZZES, JSON.stringify(quizState));
+
+            const isCorrect = oIdx === qObj.answer;
+            const card = dayContent.querySelector(`.quiz-card[data-qcard="${qIdx}"]`);
+            card.classList.toggle("answered-correct", isCorrect);
+
+            card.querySelectorAll(".quiz-opt").forEach((ob, idx) => {
+              ob.classList.remove("is-correct", "is-wrong");
+              if (idx === qObj.answer) ob.classList.add("is-correct");
+              else if (idx === oIdx) ob.classList.add("is-wrong");
+            });
+
+            const stEl = document.getElementById(`qStatus_${qIdx}`);
+            stEl.className = "quiz-status " + (isCorrect ? "ok" : "err");
+            stEl.textContent = isCorrect ? "✓ 정답" : "✕ 다시 확인";
+
+            const expEl = document.getElementById(`qExplain_${qIdx}`);
+            expEl.className = "quiz-explain visible " + (isCorrect ? "ok" : "err");
+            expEl.innerHTML = `<strong>${isCorrect ? "정답 해설 · " : "오답 해설 · "}</strong>${escapeHtml(qObj.explain)}`;
+
+            const qSolvedCount = inter.quizzes.filter((q, i) => quizState[`d${d.day}_q${i}`] === q.answer).length;
+            document.getElementById("dayQuizProgress").textContent = `${qSolvedCount} / ${inter.quizzes.length} 정답`;
+          });
+        });
+      }
+
+      // Bind checklist
+      dayContent.querySelectorAll(".check-row").forEach(row => {
+        const toggle = () => {
+          const k = row.dataset.key;
+          progress[k] = !progress[k];
+          localStorage.setItem(KEY_PROGRESS, JSON.stringify(progress));
+          row.classList.toggle("checked", progress[k]);
+          row.setAttribute("aria-checked", String(progress[k]));
+
+          const ns = getDayStats(d);
+          document.getElementById("dayCheckProgress").textContent = `${ns.done} / ${ns.total} 완료`;
+          document.getElementById("doneStamp").classList.toggle("visible", ns.isComplete);
+          updateGlobalProgress();
+          renderSidebar();
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", e => {
+          if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+        });
+      });
+
+      // Bind notepad
+      const noteEl = document.getElementById("dayNote");
+      noteEl.addEventListener("input", () => {
+        notes[`d${d.day}`] = noteEl.value;
+        localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
+      });
+
+      // Bind prev/next
+      document.getElementById("prevDayBtn").addEventListener("click", () => {
+        if (currentDay > 1) selectDay(currentDay - 1);
+      });
+      document.getElementById("nextDayBtn").addEventListener("click", () => {
+        if (currentDay < 14) selectDay(currentDay + 1);
+      });
+    }
+
+    function selectDay(dayNum) {
+      currentDay = dayNum;
+      localStorage.setItem(KEY_LAST_DAY, String(dayNum));
+      renderSidebar();
+      renderDay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Sidebar toggle
+    document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
+      if (window.innerWidth <= 960) {
+        document.body.classList.toggle("mobile-sidebar-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    // Font Scale
+    function applyScale(scale) {
+      document.documentElement.setAttribute("data-scale", scale);
+      localStorage.setItem(KEY_SCALE, scale);
+      document.querySelectorAll(".scale-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.scale === scale);
+      });
+    }
+    document.querySelectorAll(".scale-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyScale(btn.dataset.scale));
+    });
+    applyScale(localStorage.getItem(KEY_SCALE) || "md");
+
+    // 15-min Debugging Timer
+    let timerSec = 15 * 60;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+    const timerDot = document.getElementById("timerDot");
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggleBtn.textContent = "▶";
+        timerDot.classList.remove("running");
+      } else {
+        if (timerSec <= 0) timerSec = 15 * 60;
+        timerToggleBtn.textContent = "❚❚";
+        timerDot.classList.add("running");
+        timerInterval = setInterval(() => {
+          timerSec--;
+          renderTimer();
+          if (timerSec <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerToggleBtn.textContent = "▶";
+            timerDot.classList.remove("running");
+            showToast("15분 완료! 이제 젬민이에게 물어보거나 검색해 보세요.");
+          }
+        }, 1000);
+      }
+    });
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSec = 15 * 60;
+      timerToggleBtn.textContent = "▶";
+      timerDot.classList.remove("running");
+      renderTimer();
+    });
+
+    // Export / Import / Reset
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = { version: 2, exportedAt: new Date().toISOString(), progress, notes, drillState, quizState };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `dsa-grad-roadmap-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("백업 파일(.json)이 다운로드되었습니다.");
+    });
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.progress) progress = data.progress;
+          if (data.notes) notes = data.notes;
+          if (data.drillState) drillState = data.drillState;
+          if (data.quizState) quizState = data.quizState;
+          localStorage.setItem(KEY_PROGRESS, JSON.stringify(progress));
+          localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
+          localStorage.setItem(KEY_DRILLS, JSON.stringify(drillState));
+          localStorage.setItem(KEY_QUIZZES, JSON.stringify(quizState));
+          updateGlobalProgress();
+          renderSidebar();
+          renderDay();
+          showToast("진도와 메모를 성공적으로 복원했습니다!");
+        } catch {
+          showToast("올바른 백업 JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("모든 체크리스트 진도와 3줄 요약 메모를 초기화할까요?")) return;
+      progress = {};
+      notes = {};
+      drillState = {};
+      quizState = {};
+      localStorage.removeItem(KEY_PROGRESS);
+      localStorage.removeItem(KEY_NOTES);
+      localStorage.removeItem(KEY_DRILLS);
+      localStorage.removeItem(KEY_QUIZZES);
+      updateGlobalProgress();
+      renderSidebar();
+      renderDay();
+      showToast("초기화되었습니다.");
+    });
+
+    // API Key Modal
+    const apiModal = document.getElementById("apiModal");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const modelSelect = document.getElementById("modelSelect");
+    const apiStatusDot = document.getElementById("apiStatusDot");
+
+    function updateApiIndicator() {
+      const hasKey = !!(localStorage.getItem(KEY_API) || "").trim();
+      apiStatusDot.classList.toggle("ready", hasKey);
+    }
+
+    function openApiModal() {
+      apiKeyInput.value = localStorage.getItem(KEY_API) || "";
+      modelSelect.value = localStorage.getItem(KEY_MODEL) || "gemini-3.5-flash-lite";
+      apiModal.classList.add("open");
+      setTimeout(() => apiKeyInput.focus(), 50);
+    }
+    function closeApiModal() {
+      apiModal.classList.remove("open");
+    }
+
+    document.getElementById("openApiModalBtn").addEventListener("click", openApiModal);
+    document.getElementById("drawerApiBtn").addEventListener("click", openApiModal);
+    document.getElementById("closeApiModalBtn").addEventListener("click", closeApiModal);
+    apiModal.addEventListener("click", e => { if (e.target === apiModal) closeApiModal(); });
+
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      const key = apiKeyInput.value.trim();
+      const model = modelSelect.value;
+      if (key) localStorage.setItem(KEY_API, key);
+      else localStorage.removeItem(KEY_API);
+      localStorage.setItem(KEY_MODEL, model);
+      updateApiIndicator();
+      closeApiModal();
+      showToast(key ? "Gemini API 키가 저장되었습니다." : "API 키가 비워졌습니다.");
+    });
+
+    document.getElementById("removeApiKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(KEY_API);
+      apiKeyInput.value = "";
+      updateApiIndicator();
+      closeApiModal();
+      showToast("API 키를 삭제했습니다.");
+    });
+
+    // Tutor (젬민이) & Drag-to-Ask
+    const askFloatBtn = document.getElementById("askFloatBtn");
+    const tutorDrawer = document.getElementById("tutorDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const quoteBanner = document.getElementById("quoteBanner");
+    const quoteTextEl = document.getElementById("quoteText");
+    const chatMessagesEl = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const chatSendBtn = document.getElementById("chatSendBtn");
+
+    let activeQuote = "";
+    let chatHistory = [];
+    let isAsking = false;
+
+    function openTutor() {
+      tutorDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      if (chatMessagesEl.children.length === 0) {
+        addBotMessage("안녕! CS·AI 대학원 선배 젬민이야. 자료구조·알고리즘 개념이나 코드에서 헷갈리는 부분을 드래그하거나 시간복잡도·반례를 바로 물어봐!");
+      }
+    }
+    function closeTutor() {
+      tutorDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("openTutorBtn").addEventListener("click", openTutor);
+    document.getElementById("closeTutorBtn").addEventListener("click", closeTutor);
+    drawerBackdrop.addEventListener("click", closeTutor);
+
+    document.getElementById("clearQuoteBtn").addEventListener("click", () => {
+      activeQuote = "";
+      quoteBanner.classList.remove("visible");
+    });
+
+    document.getElementById("clearChatBtn").addEventListener("click", () => {
+      chatHistory = [];
+      chatMessagesEl.innerHTML = "";
+      addBotMessage("대화를 새로 시작했어! 지금 보고 있는 Day에서 궁금한 게 있으면 편하게 물어봐.");
+    });
+
+    // Detect text selection in main content
+    document.addEventListener("mouseup", () => {
+      setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) {
+          askFloatBtn.classList.remove("visible");
+          return;
+        }
+        const text = sel.toString().trim();
+        if (text.length < 2 || text.length > 600) {
+          askFloatBtn.classList.remove("visible");
+          return;
+        }
+        const anchorNode = sel.anchorNode;
+        const container = anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode;
+        if (!container || !document.getElementById("mainWrap").contains(container)) {
+          askFloatBtn.classList.remove("visible");
+          return;
+        }
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+
+        askFloatBtn.style.left = `${Math.min(Math.max(rect.left + rect.width / 2, 90), window.innerWidth - 90)}px`;
+        askFloatBtn.style.top = `${Math.max(rect.top - 10, 60)}px`;
+        askFloatBtn.dataset.selected = text;
+        askFloatBtn.classList.add("visible");
+      }, 10);
+    });
+
+    document.addEventListener("mousedown", e => {
+      if (!askFloatBtn.contains(e.target)) {
+        askFloatBtn.classList.remove("visible");
+      }
+    });
+
+    askFloatBtn.addEventListener("click", () => {
+      activeQuote = askFloatBtn.dataset.selected || "";
+      askFloatBtn.classList.remove("visible");
+      if (activeQuote) {
+        quoteTextEl.textContent = activeQuote;
+        quoteBanner.classList.add("visible");
+      }
+      openTutor();
+      chatInput.focus();
+    });
+
+    document.querySelectorAll(".chip-btn").forEach(chip => {
+      chip.addEventListener("click", () => {
+        sendToGemmini(chip.dataset.quick);
+      });
+    });
+
+    function addUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.innerHTML = `<div class="msg-label">나</div><div class="msg-bubble">${escapeHtml(text)}</div>`;
+      chatMessagesEl.appendChild(div);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function formatSimpleMarkdown(text) {
+      let html = escapeHtml(text);
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return html;
+    }
+
+    function addBotMessage(text) {
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML = `<div class="msg-label">젬민이</div><div class="msg-bubble">${formatSimpleMarkdown(text)}</div>`;
+      chatMessagesEl.appendChild(div);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      return div;
+    }
+
+    async function sendToGemmini(userText) {
+      if (isAsking) return;
+      const q = (userText || chatInput.value).trim();
+      if (!q) return;
+
+      const apiKey = (localStorage.getItem(KEY_API) || "").trim();
+      if (!apiKey) {
+        const warn = document.createElement("div");
+        warn.className = "api-warn-card";
+        warn.innerHTML = `
+          <div><strong>Gemini API 키가 아직 설정되지 않았어요.</strong><br/>Google AI Studio에서 무료 키를 발급받아 등록하면 바로 질문할 수 있습니다.</div>
+          <button type="button">API 키 설정하기</button>
+        `;
+        warn.querySelector("button").addEventListener("click", openApiModal);
+        chatMessagesEl.appendChild(warn);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        return;
+      }
+
+      const displayPrompt = activeQuote ? `[선택: "${activeQuote.slice(0, 80)}${activeQuote.length > 80 ? "..." : ""}"]\n${q}` : q;
+      addUserMessage(displayPrompt);
+      chatInput.value = "";
+      chatInput.style.height = "auto";
+
+      const d = CURRICULUM.find(x => x.day === currentDay);
+      const systemText = `너는 AI·CS 대학원에 막 입학한 후배의 자료구조·알고리즘 기초를 잡아주는 친절하고 명쾌한 대학원 선배 '젬민이'야.
+현재 후배가 공부 중인 커리큘럼은 [Day ${d.day}: ${d.title}] (목표: ${d.goal})이야.
+답변 규칙:
+1. 한국어로 친근하지만 핵심 원리(불변식, 시간/공간 복잡도, 경계 조건)를 정확하게 설명해줘.
+2. 불필요하게 길게 쓰지 말고 3~6문장 또는 짧은 불릿과 아주 작은 입력 예시로 직관적으로 답해줘.
+3. 가능하면 파이썬 실전 주의점이나 AI/시스템 연구(예: 캐시, 그래프, 시퀀스 처리)와 연결되는 한 줄을 덧붙여줘.`;
+
+      const fullUserMsg = activeQuote
+        ? `후배가 본문/코드에서 드래그한 내용: "${activeQuote}"\n후배의 질문: ${q}`
+        : q;
+
+      chatHistory.push({ role: "user", parts: [{ text: fullUserMsg }] });
+      activeQuote = "";
+      quoteBanner.classList.remove("visible");
+
+      isAsking = true;
+      chatSendBtn.disabled = true;
+      const loadingEl = addBotMessage("젬민이가 답변을 정리하고 있어요...");
+
+      try {
+        let model = localStorage.getItem(KEY_MODEL) || "gemini-3.5-flash-lite"; if (model.startsWith("gemini-2.5")) { model = "gemini-3.5-flash-lite"; localStorage.setItem(KEY_MODEL, model); }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemText }] },
+            contents: chatHistory.slice(-10),
+            generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "답변을 생성하지 못했어요. 다시 시도해 줄래?";
+        loadingEl.querySelector(".msg-bubble").innerHTML = formatSimpleMarkdown(reply);
+        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+      } catch (err) {
+        chatHistory.pop();
+        loadingEl.querySelector(".msg-bubble").innerHTML =
+          `오류가 발생했어요: <code>${escapeHtml(err.message)}</code><br/>API 키가 올바른지 우측 상단 <strong>API 키</strong> 버튼에서 확인해 주세요.`;
+      } finally {
+        isAsking = false;
+        chatSendBtn.disabled = false;
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+    }
+
+    chatSendBtn.addEventListener("click", () => sendToGemmini());
+    chatInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendToGemmini();
+      }
+    });
+
+    // Init
+    updateApiIndicator();
+    updateGlobalProgress();
+    renderSidebar();
+    renderDay();
+  </script>
+</body>
+</html>
